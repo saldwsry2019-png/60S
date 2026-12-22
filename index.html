@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>تحدي الحروف العشرة — ٦٠ ثانية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #F8FAFF;
+      --royal: #1D4ED8;
+      --indigo: #4338CA;
+      --gold: #F59E0B;
+      --emerald: #059669;
+      --crimson: #E11D48;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0F172A;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 85% 50% at 50% -12%, rgba(59, 130, 246, 0.16), transparent 68%),
+        radial-gradient(ellipse 65% 45% at 92% 92%, rgba(251, 191, 36, 0.18), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 8% 85%, rgba(16, 185, 129, 0.12), transparent 65%);
+    }
+
+    /* Subtle festive studio dot pattern */
+    .festive-bg {
+      background-image: radial-gradient(rgba(30, 58, 138, 0.06) 1.25px, transparent 1.25px);
+      background-size: 28px 28px;
+    }
+
+    /* Elevated bright cards */
+    .bright-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 52%, #4F46E5 100%);
+      box-shadow: 0 20px 45px rgba(37, 99, 235, 0.26);
+    }
+
+    .cat-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .cat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.1);
+    }
+    .cat-card:active { transform: scale(0.98); }
+
+    /* Role Tabs (3 Interfaces) */
+    .role-pill {
+      transition: all 0.2s ease;
+      border: 1.5px solid #E2E8F0;
+      background: #FFFFFF;
+      color: #334155;
+    }
+    .role-pill:hover {
+      border-color: #93C5FD;
+      background: #EFF6FF;
+    }
+    .role-pill.active-host {
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+    }
+    .role-pill.active-reader {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      border-color: #D97706;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+    }
+    .role-pill.active-audience {
+      background: linear-gradient(135deg, #059669, #047857);
+      border-color: #047857;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.28);
+    }
+
+    /* Difficulty Cards */
+    .diff-card {
+      border: 2px solid #E2E8F0;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+    .diff-card:hover { transform: translateY(-2px); border-color: #CBD5E1; }
+    .diff-card.selected-easy {
+      background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+      border-color: #10B981;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.18);
+    }
+    .diff-card.selected-medium {
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border-color: #F59E0B;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.18);
+    }
+    .diff-card.selected-hard {
+      background: linear-gradient(135deg, #FFF1F2, #FFE4E6);
+      border-color: #F43F5E;
+      box-shadow: 0 10px 24px rgba(244, 63, 94, 0.18);
+    }
+    .diff-card.selected-mixed {
+      background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+      border-color: #8B5CF6;
+      box-shadow: 0 10px 24px rgba(139, 92, 246, 0.18);
+    }
+
+    /* Letter Tiles (Random 10-letter strip) */
+    .letter-tile {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      border-radius: 0.9rem;
+      background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+      border: 2px solid #93C5FD;
+      color: #1E3A8A;
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.08);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+    .letter-tile.active {
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+      border-color: #B45309;
+      color: #FFFFFF;
+      transform: scale(1.13) translateY(-4px);
+      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.45);
+      z-index: 10;
+    }
+    .letter-tile.solved {
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      border-color: #047857;
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.3);
+    }
+    .letter-tile.skipped {
+      background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+    .letter-tile.forfeited {
+      background: linear-gradient(180deg, #FFE4E6 0%, #FECDD3 100%);
+      border-color: #F43F5E;
+      color: #9F1239;
+      opacity: 0.8;
+    }
+
+    /* Animations */
+    @keyframes wordPop {
+      0% { transform: scale(0.88); opacity: 0; }
+      65% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .word-pop { animation: wordPop 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes tickBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .tick-bounce { animation: tickBounce 0.28s ease-out; }
+
+    @keyframes countZoom {
+      0% { transform: scale(0.45); opacity: 0; }
+      55% { transform: scale(1.14); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .count-zoom { animation: countZoom 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .timer-ring-circle {
+      transition: stroke-dashoffset 0.25s linear, stroke 0.3s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Adrenaline Vignette */
+    #panicOverlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    #panicOverlay.warn {
+      opacity: 0.55;
+      box-shadow: inset 0 0 85px rgba(245, 158, 11, 0.38);
+    }
+    #panicOverlay.critical {
+      opacity: 1;
+      animation: panicPulse 0.52s ease-in-out infinite alternate;
+    }
+    @keyframes panicPulse {
+      from { box-shadow: inset 0 0 60px rgba(225, 29, 72, 0.25); }
+      to { box-shadow: inset 0 0 140px rgba(225, 29, 72, 0.62); }
+    }
+
+    #actionFlash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Action Buttons */
+    .btn-primary-gradient {
+      background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.32);
+    }
+    .btn-primary-gradient:hover { filter: brightness(1.06); transform: translateY(-2px); }
+    .btn-primary-gradient:active { transform: scale(0.98); }
+
+    .btn-correct {
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      border: 2px solid #047857;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.32);
+    }
+    .btn-correct:hover { filter: brightness(1.06); transform: translateY(-2px); }
+    .btn-correct:active { transform: scale(0.97); }
+
+    .btn-pass {
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+      border: 2px solid #D97706;
+      box-shadow: 0 10px 22px rgba(245, 158, 11, 0.3);
+    }
+    .btn-pass:hover { filter: brightness(1.05); transform: translateY(-2px); }
+    .btn-pass:active { transform: scale(0.97); }
+
+    .btn-foul {
+      background: linear-gradient(180deg, #FFF1F2 0%, #FFE4E6 100%);
+      border: 2px solid #FDA4AF;
+      color: #BE123C;
+    }
+    .btn-foul:hover { background: #FFE4E6; border-color: #F43F5E; }
+    .btn-foul:active { transform: scale(0.97); }
+
+    .word-blur {
+      filter: blur(18px);
+      user-select: none;
+      transition: filter 0.18s ease;
+    }
+  </style>
+</head>
+<body class="festive-bg selection:bg-amber-200">
+  <div id="panicOverlay"></div>
+  <div id="actionFlash"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/90 bg-white/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button id="homeLogoBtn" type="button" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-amber-500 flex items-center justify-center shadow-md text-white font-black text-lg">
+          ٦٠
+        </div>
+        <div class="text-right leading-tight">
+          <h1 class="text-base sm:text-lg font-black text-slate-900 tracking-tight">تحدي الحروف العشرة</h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block">١٢ تصنيفاً • ١٨٠٠ كلمة • حروف عشوائية</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="rulesBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 transition flex items-center gap-1.5">
+          <span>📜</span>
+          <span>القوانين</span>
+        </button>
+        <button id="soundToggleBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs sm:text-sm font-bold text-amber-800 transition flex items-center gap-1.5" aria-label="تبديل الصوت">
+          <span id="soundIcon">🔊</span>
+          <span class="hidden sm:inline" id="soundLabel">الصوت شغال</span>
+        </button>
+        <button id="fullscreenBtn" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-700 transition" title="ملء الشاشة" aria-label="ملء الشاشة">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 sm:py-7 space-y-5">
+
+    <!-- ==================== GLOBAL 3-INTERFACE ROLE BAR (FIREBASE 4-DIGIT SYNC) ==================== -->
+    <div class="bright-card rounded-2xl p-3 sm:p-3.5 space-y-2.5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-xs sm:text-sm font-extrabold text-slate-700">اختر دور جهازك:</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 flex-1 max-w-2xl" id="roleSwitcher">
+          <button type="button" data-role="host" class="role-pill active-host rounded-xl px-2 py-2.5 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5">
+            <span>👨🏻‍✈️</span>
+            <span>الهوست </span>
+          </button>
+          <button type="button" data-role="reader" class="role-pill rounded-xl px-2 py-2.5 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5">
+            <span>📖</span>
+            <span>قارئ الكلمات</span>
+          </button>
+          <button type="button" data-role="audience" class="role-pill rounded-xl px-2 py-2.5 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5">
+            <span>📺</span>
+            <span>شاشة الجمهور</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Firebase Live 4-Digit Room Bar -->
+      <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="hostRoomBar" class="flex flex-wrap items-center gap-2 w-full justify-between">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-extrabold text-slate-600">كود الغرفة:</span>
+            <button id="copyRoomCodeBtn" type="button" dir="ltr" class="px-3 py-1 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-base tracking-widest shadow-sm transition">
+              <span id="hostRoomCodeDisplay">4821</span> 📋
+            </button>
+            <span id="hostSyncBadge" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-bold">
+              🟡 جاري فتح الغرفة على Firebase...
+            </span>
+            <button id="retryRoomBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
+              🔄 إعادة المحاولة
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="shareReaderWaBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold transition">
+              💬 رابط القارئ
+            </button>
+            <button id="shareAudienceWaBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold transition">
+              📺 رابط الجمهور
+            </button>
+          </div>
+        </div>
+
+        <div id="clientRoomBar" class="hidden flex flex-wrap items-center justify-between gap-2 w-full">
+          <span id="clientSyncBadge" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-bold">
+            ⏳ أدخل كود الغرفة (٤ أرقام) من جوال الهوست
+          </span>
+          <button id="changeRoomBtn" type="button" class="hidden px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold transition">
+            تغيير الكود
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 0: CLIENT CONNECT / WAIT SCREEN (READER & AUDIENCE) ==================== -->
+    <section id="viewClientWait" class="hidden space-y-5">
+      <div class="bright-card rounded-3xl p-6 sm:p-10 text-center max-w-xl mx-auto space-y-5">
+        <div id="waitRoleIcon" class="w-20 h-20 mx-auto rounded-3xl bg-amber-50 border-2 border-amber-200 flex items-center justify-center text-4xl shadow-sm">
+          📖
+        </div>
+        <div class="space-y-1.5">
+          <h2 id="waitRoleTitle" class="text-2xl sm:text-3xl font-black text-slate-900">واجهة قارئ الكلمات</h2>
+          <p id="waitRoleDesc" class="text-sm sm:text-base text-slate-600 font-medium leading-relaxed">
+            أدخل كود الغرفة (٤ أرقام) الظاهر على جوال الهوست؛ وستظهر لك الكلمة تلقائياً وتنتقل للتالية فور ضغط الهوست «صح!» أو «تجاوز».
+          </p>
+        </div>
+
+        <div id="waitConnectedBanner" class="hidden rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-4 text-emerald-800 font-extrabold text-sm sm:text-base space-y-1">
+          <div>🟢 متصل بغرفة الهوست (<span id="waitConnectedCode" dir="ltr" class="font-black tracking-widest">----</span>)</div>
+          <div class="text-xs font-bold text-emerald-700">بانتظار بدء الجولة من جوال الهوست...</div>
+        </div>
+
+        <div id="waitConnectForm" class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-3">
+          <label class="block text-xs font-extrabold text-slate-600">كود غرفة الهوست (٤ أرقام)</label>
+          <div class="flex gap-2">
+            <input id="directRoomInput" type="text" inputmode="numeric" dir="ltr" maxlength="6" placeholder="4821" class="flex-1 px-4 py-3 rounded-xl bg-white border-2 border-slate-200 focus:border-blue-500 focus:outline-none text-center text-3xl font-black tracking-[0.3em] text-slate-900" />
+            <button id="directConnectBtn" type="button" class="btn-primary-gradient px-6 py-3 rounded-xl font-black text-base shrink-0">
+              اتصال 🔗
+            </button>
+          </div>
+          <p id="waitErrorMsg" class="hidden text-xs text-rose-600 font-extrabold"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: CATEGORIES LOBBY ==================== -->
+    <section id="viewLobby" class="space-y-6">
+      <!-- Bright Energetic Hero Banner -->
+      <div class="hero-banner rounded-3xl p-5 sm:p-7 text-white relative overflow-hidden">
+        <div class="absolute -left-16 -top-16 w-60 h-60 rounded-full bg-amber-300/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -right-12 -bottom-16 w-60 h-60 rounded-full bg-sky-300/20 blur-3xl pointer-events-none"></div>
+
+        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-amber-200 text-xs font-extrabold">
+              <span>⚡</span>
+              <span>٦٠ ثانية • ١٠ حروف عشوائية • ١٨٠٠ كلمة عربية</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black leading-snug">
+              تحدي المجالس والضيوف — <span class="text-amber-300">ارفع الأدرينالين!</span>
+            </h2>
+            <p class="text-blue-100 text-sm sm:text-base max-w-2xl">
+              اضغط على أي تصنيف لاختيار مستوى الصعوبة وبدء التحدي، أو بدّل بين واجهة الهوست، قارئ الكلمات، وشاشة الجمهور في أي لحظة.
+            </p>
+          </div>
+
+          <!-- Mode Switcher (1 Team vs 2 Teams) -->
+          <div class="flex flex-col gap-2 shrink-0 bg-white/15 backdrop-blur-md p-3 rounded-2xl border border-white/20">
+            <span class="text-xs font-bold text-blue-100 text-center">نظام اللعب</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="modeSoloBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-400 text-slate-950 shadow">
+                فريق واحد
+              </button>
+              <button id="modeTeamsBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white/15 text-white hover:bg-white/25">
+                فريقين 🏆
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Names (shown only in 2-team mode) -->
+        <div id="teamSetupPanel" class="hidden relative mt-4 pt-4 border-t border-white/20 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex items-center gap-2 bg-white/15 rounded-xl px-3 py-2 border border-white/25">
+            <span class="w-3 h-3 rounded-full bg-sky-300 shrink-0"></span>
+            <input id="teamAInput" type="text" value="فريق الصقور" maxlength="18" class="bg-transparent text-white placeholder-blue-200 font-bold text-sm w-full focus:outline-none" placeholder="اسم الفريق الأول" />
+            <span class="text-xs font-black text-amber-200 shrink-0" id="lobbyScoreA">٠ نقطة</span>
+          </div>
+          <div class="flex items-center gap-2 bg-white/15 rounded-xl px-3 py-2 border border-white/25">
+            <span class="w-3 h-3 rounded-full bg-amber-300 shrink-0"></span>
+            <input id="teamBInput" type="text" value="فريق النجوم" maxlength="18" class="bg-transparent text-white placeholder-blue-200 font-bold text-sm w-full focus:outline-none" placeholder="اسم الفريق الثاني" />
+            <span class="text-xs font-black text-amber-200 shrink-0" id="lobbyScoreB">٠ نقطة</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Header + Round Code Join -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-xl font-black text-slate-900">اختر التصنيف للدخول</h3>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold">١٢ تصنيفاً متنوعاً + العشوائي المشكّل • ١٥٠ سؤالاً في كل تصنيف</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="resetPoolBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs sm:text-sm font-bold transition">
+            🔄 تصفير الأسئلة
+          </button>
+        </div>
+      </div>
+
+      <!-- 11 Category Cards Grid -->
+      <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CATEGORY DIFFICULTY SCREEN ==================== -->
+    <section id="viewCategoryDetail" class="hidden space-y-5">
+      <button id="backToCatsBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-extrabold text-sm shadow-sm transition">
+        <span>→</span>
+        <span>رجوع للتصنيفات</span>
+      </button>
+
+      <div class="bright-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <!-- Selected Category Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+          <div class="flex items-center gap-4">
+            <div id="detailCatEmoji" class="w-16 h-16 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-4xl shadow-sm shrink-0">
+              🕌
+            </div>
+            <div>
+              <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 mb-1" id="detailCatCount">٩٠ سؤال</span>
+              <h2 id="detailCatName" class="text-2xl sm:text-3xl font-black text-slate-900">ديني</h2>
+              <p id="detailCatSub" class="text-sm text-slate-500 font-medium">قرآن وسيرة وفقه وتاريخ إسلامي</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-right">
+            <div class="text-xs font-bold text-slate-500">المتبقي بدون تكرار</div>
+            <div id="poolStatusBadge" class="text-base font-black text-blue-700 mt-0.5">٣٠ من ٣٠ سؤال</div>
+          </div>
+        </div>
+
+        <!-- Difficulty Selection INSIDE Category -->
+        <div class="space-y-3">
+          <h3 class="text-lg font-black text-slate-900">اختر مستوى الصعوبة</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="difficultyGrid">
+            <button type="button" data-diff="easy" class="diff-card rounded-2xl p-4 text-center space-y-1.5">
+              <div class="text-2xl">🟢</div>
+              <div class="font-black text-lg text-slate-900">سهل</div>
+              <div class="text-xs font-bold text-slate-500">٥٠ سؤال • خفيف وسريع</div>
+            </button>
+            <button type="button" data-diff="medium" class="diff-card rounded-2xl p-4 text-center space-y-1.5">
+              <div class="text-2xl">🟡</div>
+              <div class="font-black text-lg text-slate-900">متوسط</div>
+              <div class="text-xs font-bold text-slate-500">٥٠ سؤال • حماس وتفكير</div>
+            </button>
+            <button type="button" data-diff="hard" class="diff-card rounded-2xl p-4 text-center space-y-1.5">
+              <div class="text-2xl">🔴</div>
+              <div class="font-black text-lg text-slate-900">صعب</div>
+              <div class="text-xs font-bold text-slate-500">٥٠ سؤال • للمحترفين</div>
+            </button>
+            <button type="button" data-diff="mixed" class="diff-card rounded-2xl p-4 text-center space-y-1.5">
+              <div class="text-2xl">🎲</div>
+              <div class="font-black text-lg text-slate-900">مشكل الصعوبات</div>
+              <div class="text-xs font-bold text-slate-500">عشوائي من الكل</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Round Duration Selector (Host Control) -->
+        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-slate-900">⏱️ مدة الجولة (بالثواني)</h3>
+              <p class="text-xs font-bold text-slate-500">اختر مدة جاهزة أو اكتب أي رقم ثواني تبيه (مثلاً 45 أو 114 أو 180)</p>
+            </div>
+            <div class="flex items-center gap-1.5" id="durationPresets">
+              <button type="button" data-dur="30" class="dur-preset-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:border-blue-400 transition">٣٠ ث</button>
+              <button type="button" data-dur="60" class="dur-preset-btn px-3 py-1.5 rounded-xl bg-blue-600 border border-blue-600 text-white text-xs font-extrabold transition">٦٠ ث</button>
+              <button type="button" data-dur="90" class="dur-preset-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:border-blue-400 transition">٩٠ ث</button>
+              <button type="button" data-dur="120" class="dur-preset-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:border-blue-400 transition">١٢٠ ث</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="durMinusBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-black text-sm transition shrink-0">-٥</button>
+            <div class="relative flex-1">
+              <input id="customDurationInput" type="text" inputmode="numeric" value="60" placeholder="مثلاً 114" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-amber-300 focus:border-blue-500 focus:outline-none text-center text-xl font-black text-slate-900 tabular-nums">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400 pointer-events-none">ثانية</span>
+            </div>
+            <button id="durPlusBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-black text-sm transition shrink-0">+٥</button>
+          </div>
+        </div>
+
+        <!-- Role Notice + Start CTA -->
+        <div class="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-sm text-slate-700">
+            <span class="font-black text-blue-800">الواجهة الحالية: </span>
+            <span id="detailRoleSummary" class="font-bold">🎛️ واجهة الهوست (تحكم كامل بالحروف والأزرار)</span>
+          </div>
+          <div class="text-xs font-bold text-slate-500">
+            الحروف العشر ستظهر بترتيب عشوائي بدون تكرار كلمات الجولة السابقة 🔀
+          </div>
+        </div>
+
+        <button id="startGameBtn" type="button" class="btn-primary-gradient w-full py-4 px-8 rounded-2xl text-lg sm:text-xl font-black transition flex items-center justify-center gap-3">
+          <span>🚀</span>
+          <span id="startGameBtnLabel">ابدأ الجولة الآن (٦٠ ثانية)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: LIVE GAME STAGE (ADAPTS TO 3 INTERFACES!) ==================== -->
+    <section id="viewGame" class="hidden space-y-4">
+      <!-- Stage Top Info Bar -->
+      <div class="bright-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="stageRoleBadge" class="px-3 py-1 rounded-xl bg-blue-600 text-white text-xs font-extrabold">🎛️ الهوست</span>
+          <span id="stageTeamBadge" class="hidden px-3 py-1 rounded-xl bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-extrabold"></span>
+          <span id="stageCatBadge" class="px-3 py-1 rounded-xl bg-amber-100 border border-amber-200 text-amber-900 text-xs sm:text-sm font-extrabold"></span>
+          <span id="stageDiffBadge" class="px-3 py-1 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm font-bold"></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div id="stageScoreChip" class="text-center px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="text-xs text-emerald-700 font-bold">الإجابات: </span>
+            <span id="stageSolvedCount" class="text-base font-black text-emerald-600">٠</span>
+            <span class="text-xs text-slate-400 font-bold"> / ١٠</span>
+          </div>
+          <button id="pauseBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 transition">
+            ⏸ إيقاف
+          </button>
+          <button id="quitRoundBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs sm:text-sm font-bold text-rose-700 transition">
+            إنهاء
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Arena Card -->
+      <div id="singleStageCard" class="bright-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-blue-600 via-amber-400 to-emerald-500"></div>
+
+        <div class="flex flex-col items-center text-center space-y-5">
+
+          <!-- Circular 60-Second Countdown Clock -->
+          <div class="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center">
+            <svg class="w-full h-full" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="8"></circle>
+              <circle id="timerRing" class="timer-ring-circle" cx="60" cy="60" r="52" fill="none" stroke="#2563EB" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.72" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="timerNumber" class="text-5xl sm:text-6xl font-black text-blue-700 tabular-nums leading-none">60</span>
+              <span class="text-[11px] font-bold text-slate-400 mt-1">ثانية</span>
+            </div>
+          </div>
+
+          <!-- ===== INTERFACE 1 & 2: WORD BOX (HOST & READER) ===== -->
+          <div id="wordPanel" class="w-full max-w-2xl rounded-3xl bg-gradient-to-b from-blue-50/80 to-white border-2 border-blue-200 p-5 sm:p-8 shadow-lg relative">
+            <div class="flex items-center justify-between mb-3 gap-2 flex-wrap">
+              <!-- Current Letter badge (hidden in Reader mode!) -->
+              <div id="currentLetterPill" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-600 text-white text-xs sm:text-sm font-extrabold shadow-sm">
+                <span>الحرف الحالي:</span>
+                <span id="currentLetterBadge" class="text-base sm:text-lg font-black text-amber-300">و</span>
+              </div>
+
+              <!-- Reader Mode Label (shown ONLY in Reader mode!) -->
+              <div id="readerModePill" class="hidden inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs sm:text-sm font-extrabold">
+                <span>📖 وضع قارئ الكلمات — لمّح بكلمة واحدة فقط!</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="toggleHintBtn" type="button" class="px-3 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-extrabold text-amber-800 transition">
+                  💡 تلميح مقترح
+                </button>
+                <button id="privacyBlurBtn" type="button" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-600 transition">
+                  👁 إخفاء
+                </button>
+              </div>
+            </div>
+
+            <div id="wordDisplay" class="text-5xl sm:text-7xl font-black text-slate-900 tracking-wide py-4 sm:py-6 select-none">
+              الكلمة
+            </div>
+
+            <div id="hintBox" class="hidden mt-2 inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-sm font-bold">
+              <span>تلميح مقترح:</span>
+              <span id="hintText" class="font-black"></span>
+            </div>
+
+            <div id="loopNotice" class="hidden mt-2 text-xs font-extrabold text-amber-600">
+              🔁 عودة تلقائية للحروف التي تم تجاوزها!
+            </div>
+
+            <!-- Reader-only live sync status (ZERO buttons — controlled 100% by Host!) -->
+            <div id="readerSyncFooter" class="hidden mt-4 pt-3 border-t border-slate-100 flex items-center justify-center gap-2 text-xs font-extrabold text-emerald-700">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>متزامن تلقائياً مع الهوست — ستنتقل الكلمة التالية فور ضغط الهوست</span>
+            </div>
+          </div>
+
+          <!-- ===== INTERFACE 3: AUDIENCE / TV BOARD (NO SECRET WORD!) ===== -->
+          <div id="audiencePanel" class="hidden w-full max-w-2xl rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-blue-50 border-2 border-emerald-200 p-6 sm:p-8 shadow-lg space-y-3">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-600 text-white text-xs sm:text-sm font-extrabold">
+              <span>📺 شاشة الجمهور والمتخمّن</span>
+            </div>
+            <div class="text-slate-500 text-sm sm:text-base font-bold">الحرف المطلوب الآن:</div>
+            <div id="audienceBigLetter" class="w-28 h-28 sm:w-36 sm:h-36 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 to-amber-500 border-4 border-amber-200 text-white text-6xl sm:text-7xl font-black flex items-center justify-center shadow-xl">
+              و
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold">
+              الكلمة مخفية عن هذه الشاشة — اسمع التلميح وقل الكلمة التي تبدأ بهذا الحرف!
+            </p>
+          </div>
+
+          <!-- ===== 10 RANDOM LETTERS STRIP (SHOWN IN HOST & AUDIENCE ONLY; HIDDEN IN READER!) ===== -->
+          <div id="lettersSection" class="w-full pt-1">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-bold mb-2 px-1">
+              <span>شريط الحروف العشرة (ترتيب عشوائي 🔀)</span>
+              <span id="remainingLettersInfo">المتبقي: ١٠ حروف</span>
+            </div>
+            <div id="lettersBar" class="grid grid-cols-5 sm:grid-cols-10 gap-2 sm:gap-2.5">
+              <!-- 10 random letter tiles injected by JS -->
+            </div>
+          </div>
+
+          <!-- ===== HOST CONTROL BUTTONS (SHOWN IN HOST ONLY; HIDDEN IN READER & AUDIENCE!) ===== -->
+          <div id="hostControlsSection" class="w-full max-w-2xl space-y-2.5 pt-2">
+            <div class="grid grid-cols-12 gap-3">
+              <button id="btnCorrect" type="button" class="btn-correct col-span-7 sm:col-span-6 py-4 sm:py-5 rounded-2xl text-white font-black text-xl sm:text-2xl transition flex items-center justify-center gap-2.5">
+                <span>✓</span>
+                <span>صح!</span>
+              </button>
+              <button id="btnPass" type="button" class="btn-pass col-span-5 sm:col-span-4 py-4 sm:py-5 rounded-2xl text-slate-950 font-black text-lg sm:text-xl transition flex items-center justify-center gap-2">
+                <span>⏭</span>
+                <span>تجاوز</span>
+              </button>
+              <button id="btnFoul" type="button" class="btn-foul col-span-12 sm:col-span-2 py-3 sm:py-5 rounded-2xl font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-1.5" title="مخالفة">
+                <span>✕</span>
+                <span>مخالفة</span>
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden sm:block">
+              اختصارات الهوست: <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">مسافة</kbd> صح • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">P</kbd> تجاوز • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">X</kbd> مخالفة
+            </p>
+          </div>
+        </div>
+
+        <!-- 3-2-1 Ready Countdown Overlay -->
+        <div id="readyOverlay" class="hidden absolute inset-0 z-20 bg-white/95 backdrop-blur-md flex flex-col items-center justify-center text-center p-6">
+          <div id="readyTeamLabel" class="text-lg sm:text-xl font-black text-blue-700 mb-2"></div>
+          <div class="text-slate-600 text-sm sm:text-base font-bold mb-3">استعدوا... الجولة بتبدأ الآن!</div>
+          <div id="readyCountNum" class="text-8xl sm:text-9xl font-black text-amber-500 count-zoom">٣</div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="pauseOverlay" class="hidden absolute inset-0 z-20 bg-white/95 backdrop-blur-md flex flex-col items-center justify-center text-center p-6 space-y-4">
+          <div class="text-5xl">⏸️</div>
+          <h3 class="text-2xl sm:text-3xl font-black text-slate-900">اللعبة متوقفة مؤقتاً</h3>
+          <p class="text-slate-500 text-sm font-semibold">الكلمة مخفية لحين استئناف الجولة</p>
+          <button id="resumeBtn" type="button" class="btn-primary-gradient px-8 py-3.5 rounded-2xl font-black text-lg transition">
+            ▶ استئناف الجولة
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: ROUND SUMMARY ==================== -->
+    <section id="viewSummary" class="hidden space-y-5">
+      <div class="bright-card rounded-3xl p-6 sm:p-8 text-center space-y-4">
+        <div id="summaryEmoji" class="text-6xl sm:text-7xl">🏆</div>
+        <h2 id="summaryTitle" class="text-2xl sm:text-4xl font-black text-slate-900">انتهت الجولة!</h2>
+        <p id="summarySubtitle" class="text-slate-600 text-sm sm:text-base font-semibold"></p>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-3 gap-3 max-w-xl mx-auto pt-2">
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5">
+            <div id="sumSolved" class="text-3xl font-black text-emerald-600">٠</div>
+            <div class="text-xs font-bold text-emerald-800 mt-0.5">إجابات صحيحة</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5">
+            <div id="sumTimeLeft" class="text-3xl font-black text-amber-600">٠</div>
+            <div class="text-xs font-bold text-amber-800 mt-0.5">ثواني متبقية</div>
+          </div>
+          <div class="rounded-2xl bg-blue-50 border border-blue-200 p-3.5">
+            <div id="sumPoints" class="text-3xl font-black text-blue-700">٠</div>
+            <div class="text-xs font-bold text-blue-900 mt-0.5">نقاط الجولة</div>
+          </div>
+        </div>
+
+        <!-- Two-Team Scoreboard -->
+        <div id="summaryTeamBoard" class="hidden max-w-xl mx-auto pt-3">
+          <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+            <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+              <div id="sumTeamAName" class="text-xs font-bold text-blue-700">فريق الصقور</div>
+              <div id="sumTeamAScore" class="text-2xl font-black text-slate-900 mt-1">٠</div>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <div id="sumTeamBName" class="text-xs font-bold text-amber-700">فريق النجوم</div>
+              <div id="sumTeamBScore" class="text-2xl font-black text-slate-900 mt-1">٠</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10 Words Breakdown -->
+        <div class="pt-3 text-right">
+          <h3 class="text-sm font-extrabold text-slate-600 mb-3 text-center">تفاصيل الكلمات العشر في هذه الجولة</h3>
+          <div id="summaryWordsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+        </div>
+
+        <!-- Host Custom Duration Quick Adjuster -->
+        <div id="summaryDurationBox" class="max-w-xl mx-auto flex items-center justify-center gap-2.5 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5">
+          <span class="text-xs sm:text-sm font-extrabold text-slate-700">⏱️ مدة الجولة التالية:</span>
+          <input id="summaryDurationInput" type="text" inputmode="numeric" value="60" dir="ltr" class="w-20 px-2.5 py-1 rounded-xl bg-white border border-amber-300 focus:border-blue-500 focus:outline-none text-center text-base font-black text-slate-900 tabular-nums">
+          <span class="text-xs font-extrabold text-slate-500">ثانية</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-xl mx-auto">
+          <button id="nextRoundBtn" type="button" class="btn-primary-gradient w-full sm:flex-1 py-4 px-6 rounded-2xl text-lg font-black transition">
+            ⚡ الجولة التالية (١٠ كلمات جديدة)
+          </button>
+          <button id="backLobbyBtn" type="button" class="w-full sm:w-auto py-4 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-bold transition">
+            تغيير التصنيف
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RULES MODAL ==================== -->
+  <div id="rulesModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bright-card rounded-3xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="text-xl font-black text-slate-900">📜 قوانين تحدي الحروف العشرة</h3>
+        <button id="closeRulesBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      </div>
+      <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+        <li class="flex gap-2.5"><span class="text-blue-600 font-black">١.</span><span>لديكم <strong>٦٠ ثانية</strong> لتخمين <strong>١٠ كلمات</strong> تبدأ بـ ١٠ حروف <strong>عشوائية</strong> (مثل و، ر، م، ق...) غير مرتبة أبجدياً.</span></li>
+        <li class="flex gap-2.5"><span class="text-blue-600 font-black">٢.</span><span><strong>واجهة الهوست (🎛️):</strong> يتحكم بالجولة كاملة، ويرى الكلمة والحروف وأزرار (صح / تجاوز / مخالفة).</span></li>
+        <li class="flex gap-2.5"><span class="text-blue-600 font-black">٣.</span><span><strong>واجهة قارئ الكلمات (📖):</strong> مخصصة للشخص الذي يقرأ الكلمة ويلمّح بكلمة واحدة فقط، بدون شريط الحروف وبدون أزرار التحكم.</span></li>
+        <li class="flex gap-2.5"><span class="text-blue-600 font-black">٤.</span><span><strong>واجهة الجمهور / التلفزيون (📺):</strong> تعرض العداد والحروف العشرة للضيوف والمتخمّن بدون إظهار الكلمة السرية!</span></li>
+        <li class="flex gap-2.5"><span class="text-blue-600 font-black">٥.</span><span>يمكن ربط نافذتين على نفس الجهاز تلقائياً، أو إدخال <strong>كود الجولة</strong> على جوال ثانٍ لفتح نفس الكلمات العشر بالضبط.</span></li>
+      </ul>
+      <button id="rulesGotItBtn" type="button" class="btn-primary-gradient w-full py-3.5 rounded-2xl font-black text-base">
+        فهمت، يلا نلعب! 🔥
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    // ==================== EMBEDDED 900-WORD ARABIC BANK (10 CATEGORIES) ====================
+    const CATEGORIES = {"religious": {"id": "religious", "name": "ديني", "subtitle": "قرآن وسيرة وفقه وتاريخ إسلامي", "emoji": "🕌", "color": "#059669", "bg": "from-emerald-50 to-teal-100/70", "border": "border-emerald-200", "levels": {"easy": [{"w": "أذان", "h": "نداء", "l": "أ"}, {"w": "إمام", "h": "صلاة", "l": "أ"}, {"w": "إسلام", "h": "دين", "l": "أ"}, {"w": "بدر", "h": "غزوة", "l": "ب"}, {"w": "بقرة", "h": "سورة", "l": "ب"}, {"w": "بركة", "h": "خير", "l": "ب"}, {"w": "توبة", "h": "رجوع", "l": "ت"}, {"w": "تسبيح", "h": "ذكر", "l": "ت"}, {"w": "تراويح", "h": "رمضان", "l": "ت"}, {"w": "جنة", "h": "نعيم", "l": "ج"}, {"w": "جمعة", "h": "عيد", "l": "ج"}, {"w": "جبريل", "h": "وحي", "l": "ج"}, {"w": "حج", "h": "فريضة", "l": "ح"}, {"w": "حلال", "h": "مباح", "l": "ح"}, {"w": "حمد", "h": "شكر", "l": "ح"}, {"w": "دعاء", "h": "مناجاة", "l": "د"}, {"w": "دين", "h": "شريعة", "l": "د"}, {"w": "رمضان", "h": "صيام", "l": "ر"}, {"w": "ركوع", "h": "صلاة", "l": "ر"}, {"w": "رسول", "h": "نبي", "l": "ر"}, {"w": "زكاة", "h": "صدقة", "l": "ز"}, {"w": "زمزم", "h": "بئر", "l": "ز"}, {"w": "سجود", "h": "خشوع", "l": "س"}, {"w": "سحور", "h": "فجر", "l": "س"}, {"w": "صيام", "h": "إمساك", "l": "ص"}, {"w": "صلاة", "h": "عمود", "l": "ص"}, {"w": "صدقة", "h": "عطاء", "l": "ص"}, {"w": "قرآن", "h": "مصحف", "l": "ق"}, {"w": "قبلة", "h": "اتجاه", "l": "ق"}, {"w": "كعبة", "h": "طواف", "l": "ك"}, {"w": "مصحف", "h": "قرآن", "l": "م"}, {"w": "مسجد", "h": "صلاة", "l": "م"}, {"w": "مؤذن", "h": "أذان", "l": "م"}, {"w": "ملائكة", "h": "نور", "l": "م"}, {"w": "نبي", "h": "رسالة", "l": "ن"}, {"w": "نية", "h": "قلب", "l": "ن"}, {"w": "نور", "h": "هداية", "l": "ن"}, {"w": "هجرة", "h": "المدينة", "l": "هـ"}, {"w": "هدى", "h": "رشاد", "l": "هـ"}, {"w": "وضوء", "h": "طهارة", "l": "و"}, {"w": "وحي", "h": "جبريل", "l": "و"}, {"w": "وتر", "h": "ليل", "l": "و"}, {"w": "يوم", "h": "قيامة", "l": "ي"}, {"w": "يقين", "h": "إيمان", "l": "ي"}, {"w": "إحسان", "h": "إتقان", "l": "أ"}, {"w": "أمانة", "h": "صدق", "l": "أ"}, {"w": "توحيد", "h": "عبادة", "l": "ت"}, {"w": "فجر", "h": "صلاة", "l": "ف"}, {"w": "مكة", "h": "حرم", "l": "م"}, {"w": "ذبح", "h": "أضحية", "l": "ذ"}], "medium": [{"w": "أحد", "h": "غزوة", "l": "أ"}, {"w": "أنصار", "h": "المدينة", "l": "أ"}, {"w": "إحرام", "h": "ميقات", "l": "أ"}, {"w": "براق", "h": "إسراء", "l": "ب"}, {"w": "بلال", "h": "مؤذن", "l": "ب"}, {"w": "بيعة", "h": "عهد", "l": "ب"}, {"w": "تيمم", "h": "تراب", "l": "ت"}, {"w": "تهجد", "h": "ليل", "l": "ت"}, {"w": "تلاوة", "h": "قراءة", "l": "ت"}, {"w": "جهاد", "h": "بذل", "l": "ج"}, {"w": "جمرات", "h": "منى", "l": "ج"}, {"w": "حديبية", "h": "صلح", "l": "ح"}, {"w": "حنين", "h": "غزوة", "l": "ح"}, {"w": "حكمة", "h": "بصيرة", "l": "ح"}, {"w": "خندق", "h": "أحزاب", "l": "خ"}, {"w": "خشوع", "h": "طمأنينة", "l": "خ"}, {"w": "خليفة", "h": "حاكم", "l": "خ"}, {"w": "ذبيح", "h": "إسماعيل", "l": "ذ"}, {"w": "ذكر", "h": "تسبيح", "l": "ذ"}, {"w": "رضوان", "h": "بيعة", "l": "ر"}, {"w": "رقية", "h": "شفاء", "l": "ر"}, {"w": "سعي", "h": "صفا", "l": "س"}, {"w": "سدرة", "h": "منتهى", "l": "س"}, {"w": "شفاعة", "h": "يوم", "l": "ش"}, {"w": "صحابة", "h": "أصحاب", "l": "ص"}, {"w": "صراط", "h": "جسر", "l": "ص"}, {"w": "طواف", "h": "سبعة", "l": "ط"}, {"w": "عمرة", "h": "مكة", "l": "ع"}, {"w": "غار", "h": "حراء", "l": "غ"}, {"w": "فطرة", "h": "زكاة", "l": "ف"}, {"w": "ميقات", "h": "إحرام", "l": "م"}, {"w": "منبر", "h": "خطبة", "l": "م"}, {"w": "محراب", "h": "إمام", "l": "م"}, {"w": "مغفرة", "h": "عفو", "l": "م"}, {"w": "نفقة", "h": "إنفاق", "l": "ن"}, {"w": "نسك", "h": "شعيرة", "l": "ن"}, {"w": "نذور", "h": "وفاء", "l": "ن"}, {"w": "هلال", "h": "رمضان", "l": "هـ"}, {"w": "وقف", "h": "صدقة", "l": "و"}, {"w": "ورع", "h": "تقوى", "l": "و"}, {"w": "وسيلة", "h": "قربة", "l": "و"}, {"w": "يتيم", "h": "كفالة", "l": "ي"}, {"w": "قصر", "h": "سفر", "l": "ق"}, {"w": "قيام", "h": "ليل", "l": "ق"}, {"w": "كفارة", "h": "يمين", "l": "ك"}, {"w": "لحد", "h": "قبر", "l": "ل"}, {"w": "ذمة", "h": "عهد", "l": "ذ"}, {"w": "معراج", "h": "سماء", "l": "م"}, {"w": "إسراء", "h": "أقصى", "l": "أ"}, {"w": "فريضة", "h": "واجب", "l": "ف"}], "hard": [{"w": "أعراف", "h": "سورة", "l": "أ"}, {"w": "إسرافيل", "h": "صور", "l": "أ"}, {"w": "إجماع", "h": "أصول", "l": "أ"}, {"w": "برزخ", "h": "قبر", "l": "ب"}, {"w": "بقيع", "h": "مقبرة", "l": "ب"}, {"w": "براءة", "h": "التوبة", "l": "ب"}, {"w": "تواتر", "h": "حديث", "l": "ت"}, {"w": "تشريق", "h": "أيام", "l": "ت"}, {"w": "تورية", "h": "معاريض", "l": "ت"}, {"w": "جالوت", "h": "داود", "l": "ج"}, {"w": "جودي", "h": "سفينة", "l": "ج"}, {"w": "حطيم", "h": "الكعبة", "l": "ح"}, {"w": "حنيفية", "h": "إبراهيم", "l": "ح"}, {"w": "حواريون", "h": "عيسى", "l": "ح"}, {"w": "خوارج", "h": "فرقة", "l": "خ"}, {"w": "خمس", "h": "غنائم", "l": "خ"}, {"w": "دجال", "h": "فتنة", "l": "د"}, {"w": "ذمّة", "h": "عهد", "l": "ذ"}, {"w": "رباط", "h": "ثغور", "l": "ر"}, {"w": "رجعة", "h": "طلاق", "l": "ر"}, {"w": "زقوم", "h": "شجرة", "l": "ز"}, {"w": "ساباط", "h": "مدائن", "l": "س"}, {"w": "سلسبيل", "h": "عين", "l": "س"}, {"w": "شعيب", "h": "مدين", "l": "ش"}, {"w": "صمد", "h": "توحيد", "l": "ص"}, {"w": "طاغوت", "h": "باطل", "l": "ط"}, {"w": "عاشوراء", "h": "محرم", "l": "ع"}, {"w": "غسلين", "h": "عذاب", "l": "غ"}, {"w": "فرقان", "h": "مسمى", "l": "ف"}, {"w": "قنوت", "h": "وتر", "l": "ق"}, {"w": "مواقيت", "h": "إحرام", "l": "م"}, {"w": "مضاربة", "h": "فقه", "l": "م"}, {"w": "مرابطة", "h": "ثغور", "l": "م"}, {"w": "غبن", "h": "فقه", "l": "غ"}, {"w": "ناسخ", "h": "منسوخ", "l": "ن"}, {"w": "نوازل", "h": "فقه", "l": "ن"}, {"w": "نصاب", "h": "زكاة", "l": "ن"}, {"w": "هدي", "h": "حج", "l": "هـ"}, {"w": "ولاء", "h": "براء", "l": "و"}, {"w": "وصية", "h": "ميراث", "l": "و"}, {"w": "وقفية", "h": "أوقاف", "l": "و"}, {"w": "يمين", "h": "غموس", "l": "ي"}, {"w": "كلالة", "h": "ميراث", "l": "ك"}, {"w": "لعان", "h": "فقه", "l": "ل"}, {"w": "متواتر", "h": "سند", "l": "م"}, {"w": "موقوف", "h": "حديث", "l": "م"}, {"w": "إيلاء", "h": "فقه", "l": "أ"}, {"w": "ظهار", "h": "كفارة", "l": "ظ"}, {"w": "استسقاء", "h": "مطر", "l": "أ"}, {"w": "قسامة", "h": "فقه", "l": "ق"}]}}, "sports": {"id": "sports", "name": "رياضي", "subtitle": "كرة قدم وبطولات وألعاب عالمية", "emoji": "⚽", "color": "#0284C7", "bg": "from-sky-50 to-blue-100/70", "border": "border-sky-200", "levels": {"easy": [{"w": "أهداف", "h": "تسجيل", "l": "أ"}, {"w": "أولمبياد", "h": "حلقات", "l": "أ"}, {"w": "بطولة", "h": "كأس", "l": "ب"}, {"w": "بطاقة", "h": "حمراء", "l": "ب"}, {"w": "بلنتي", "h": "جزاء", "l": "ب"}, {"w": "تمريرة", "h": "كرة", "l": "ت"}, {"w": "تسلل", "h": "راية", "l": "ت"}, {"w": "تدريب", "h": "لياقة", "l": "ت"}, {"w": "جول", "h": "هدف", "l": "ج"}, {"w": "جري", "h": "سرعة", "l": "ج"}, {"w": "جمهور", "h": "مدرجات", "l": "ج"}, {"w": "حارس", "h": "مرمى", "l": "ح"}, {"w": "حكم", "h": "صافرة", "l": "ح"}, {"w": "حذاء", "h": "ملعب", "l": "ح"}, {"w": "دفاع", "h": "خط", "l": "د"}, {"w": "دوري", "h": "موسم", "l": "د"}, {"w": "دكة", "h": "بدلاء", "l": "د"}, {"w": "ركنية", "h": "زاوية", "l": "ر"}, {"w": "رياضة", "h": "نشاط", "l": "ر"}, {"w": "رمية", "h": "تماس", "l": "ر"}, {"w": "سباحة", "h": "مسبح", "l": "س"}, {"w": "سلة", "h": "رمية", "l": "س"}, {"w": "شوط", "h": "نصف", "l": "ش"}, {"w": "شباك", "h": "مرمى", "l": "ش"}, {"w": "صافرة", "h": "بداية", "l": "ص"}, {"w": "طائرة", "h": "شبكة", "l": "ط"}, {"w": "فريق", "h": "لاعبون", "l": "ف"}, {"w": "فوز", "h": "انتصار", "l": "ف"}, {"w": "كأس", "h": "تتويج", "l": "ك"}, {"w": "ملعب", "h": "عشب", "l": "م"}, {"w": "مهاجم", "h": "أهداف", "l": "م"}, {"w": "مدافع", "h": "حماية", "l": "م"}, {"w": "مدرب", "h": "خطة", "l": "م"}, {"w": "مباراة", "h": "ملعب", "l": "م"}, {"w": "نادي", "h": "فريق", "l": "ن"}, {"w": "نهائي", "h": "بطولة", "l": "ن"}, {"w": "نقطة", "h": "ترتيب", "l": "ن"}, {"w": "هدف", "h": "شباك", "l": "هـ"}, {"w": "هجوم", "h": "تسجيل", "l": "هـ"}, {"w": "وسط", "h": "ملعب", "l": "و"}, {"w": "وقت", "h": "إضافي", "l": "و"}, {"w": "يد", "h": "كرة", "l": "ي"}, {"w": "لياقة", "h": "جسم", "l": "ل"}, {"w": "لاعب", "h": "فريق", "l": "ل"}, {"w": "كرة", "h": "قدم", "l": "ك"}, {"w": "قميص", "h": "رقم", "l": "ق"}, {"w": "فوزي", "h": "انتصار", "l": "ف"}, {"w": "غرفة", "h": "ملابس", "l": "غ"}, {"w": "عشب", "h": "أخضر", "l": "ع"}, {"w": "ذهاب", "h": "مباراة", "l": "ذ"}], "medium": [{"w": "أسيست", "h": "صناعة", "l": "أ"}, {"w": "إحماء", "h": "تمدد", "l": "أ"}, {"w": "إصابة", "h": "علاج", "l": "أ"}, {"w": "برازيل", "h": "سامبا", "l": "ب"}, {"w": "بطل", "h": "تتويج", "l": "ب"}, {"w": "بوكسنج", "h": "ملاكمة", "l": "ب"}, {"w": "تنس", "h": "مضرب", "l": "ت"}, {"w": "تتويج", "h": "منصة", "l": "ت"}, {"w": "تكتيك", "h": "خطة", "l": "ت"}, {"w": "جودو", "h": "حزام", "l": "ج"}, {"w": "جولف", "h": "حفرة", "l": "ج"}, {"w": "حائط", "h": "صد", "l": "ح"}, {"w": "حلبة", "h": "ملاكمة", "l": "ح"}, {"w": "خطأ", "h": "فاول", "l": "خ"}, {"w": "خصم", "h": "منافس", "l": "خ"}, {"w": "ديربي", "h": "مدينة", "l": "د"}, {"w": "دراجة", "h": "سباق", "l": "د"}, {"w": "رأسية", "h": "ضربة", "l": "ر"}, {"w": "رماية", "h": "قوس", "l": "ر"}, {"w": "رفع", "h": "أثقال", "l": "ر"}, {"w": "زلزال", "h": "هتاف", "l": "ز"}, {"w": "سباق", "h": "مضمار", "l": "س"}, {"w": "سرعة", "h": "عدو", "l": "س"}, {"w": "شطرنج", "h": "رقعة", "l": "ش"}, {"w": "صفقة", "h": "انتقال", "l": "ص"}, {"w": "ضربة", "h": "حرة", "l": "ض"}, {"w": "طرد", "h": "أحمر", "l": "ط"}, {"w": "عارضة", "h": "خشبة", "l": "ع"}, {"w": "فروسية", "h": "خيل", "l": "ف"}, {"w": "كابتن", "h": "شارة", "l": "ك"}, {"w": "مراوغة", "h": "مهارة", "l": "م"}, {"w": "مرتدة", "h": "هجمة", "l": "م"}, {"w": "ذهبية", "h": "ميدالية", "l": "ذ"}, {"w": "منصة", "h": "تتويج", "l": "م"}, {"w": "نشيد", "h": "وطني", "l": "ن"}, {"w": "نصف", "h": "نهائي", "l": "ن"}, {"w": "هاتريك", "h": "ثلاثية", "l": "هـ"}, {"w": "هلال", "h": "آسيا", "l": "هـ"}, {"w": "وثب", "h": "طويل", "l": "و"}, {"w": "وزن", "h": "ثقيل", "l": "و"}, {"w": "يورو", "h": "أوروبا", "l": "ي"}, {"w": "ليغا", "h": "إسبانيا", "l": "ل"}, {"w": "ملاكمة", "h": "قفاز", "l": "م"}, {"w": "مصارعة", "h": "حلبة", "l": "م"}, {"w": "كارت", "h": "أصفر", "l": "ك"}, {"w": "قائم", "h": "مرمى", "l": "ق"}, {"w": "غريم", "h": "تقليدي", "l": "غ"}, {"w": "عداء", "h": "مضمار", "l": "ع"}, {"w": "ظهير", "h": "أيمن", "l": "ظ"}, {"w": "صدارة", "h": "جدول", "l": "ص"}], "hard": [{"w": "أوفسايد", "h": "تسلل", "l": "أ"}, {"w": "إسكواش", "h": "زجاج", "l": "أ"}, {"w": "إنتر", "h": "ميلانو", "l": "أ"}, {"w": "بوندسليغا", "h": "ألمانيا", "l": "ب"}, {"w": "بيسبول", "h": "مضرب", "l": "ب"}, {"w": "بولو", "h": "خيول", "l": "ب"}, {"w": "تايكوندو", "h": "كوريا", "l": "ت"}, {"w": "ترياثلون", "h": "ثلاثي", "l": "ت"}, {"w": "تجديف", "h": "مجداف", "l": "ت"}, {"w": "جمباز", "h": "مرونة", "l": "ج"}, {"w": "جائزة", "h": "فورمولا", "l": "ج"}, {"w": "حواجز", "h": "وثب", "l": "ح"}, {"w": "حزام", "h": "أسود", "l": "ح"}, {"w": "خماسي", "h": "حديث", "l": "خ"}, {"w": "خطف", "h": "أثقال", "l": "خ"}, {"w": "دورتموند", "h": "أصفر", "l": "د"}, {"w": "دفاعي", "h": "ارتكاز", "l": "د"}, {"w": "رجبي", "h": "بيضاوية", "l": "ر"}, {"w": "رالي", "h": "داكار", "l": "ر"}, {"w": "ريشة", "h": "طائرة", "l": "ر"}, {"w": "زلاجة", "h": "جليد", "l": "ز"}, {"w": "سوبر", "h": "كأس", "l": "س"}, {"w": "سهم", "h": "نبالة", "l": "س"}, {"w": "شراع", "h": "يخت", "l": "ش"}, {"w": "صانع", "h": "ألعاب", "l": "ص"}, {"w": "طاولة", "h": "تنس", "l": "ط"}, {"w": "عشاري", "h": "قوى", "l": "ع"}, {"w": "غطس", "h": "منصة", "l": "غ"}, {"w": "فولفسبورغ", "h": "ألمانيا", "l": "ف"}, {"w": "كريكيت", "h": "مضرب", "l": "ك"}, {"w": "ماراثون", "h": "مسافة", "l": "م"}, {"w": "مونديال", "h": "عالمي", "l": "م"}, {"w": "مبارزة", "h": "سيف", "l": "م"}, {"w": "مجداف", "h": "قارب", "l": "م"}, {"w": "نبالة", "h": "سهم", "l": "ن"}, {"w": "نوكأوت", "h": "قاضية", "l": "ن"}, {"w": "هوكي", "h": "جليد", "l": "هـ"}, {"w": "هاف", "h": "تايم", "l": "هـ"}, {"w": "ونغ", "h": "جناح", "l": "و"}, {"w": "ويمبلدون", "h": "تنس", "l": "و"}, {"w": "يوفنتوس", "h": "إيطاليا", "l": "ي"}, {"w": "ليبرون", "h": "سلة", "l": "ل"}, {"w": "كالتشيو", "h": "إيطاليا", "l": "ك"}, {"w": "كوبا", "h": "أمريكا", "l": "ك"}, {"w": "قوس", "h": "نشاب", "l": "ق"}, {"w": "غوص", "h": "أعماق", "l": "غ"}, {"w": "عرقلة", "h": "انزلاق", "l": "ع"}, {"w": "ظل", "h": "مهاجم", "l": "ظ"}, {"w": "صالة", "h": "مغلقة", "l": "ص"}, {"w": "إرسالية", "h": "تنس", "l": "أ"}]}}, "kitchen": {"id": "kitchen", "name": "مطبخ", "subtitle": "أكلات وبهارات وأدوات ومشروبات", "emoji": "🍽️", "color": "#D97706", "bg": "from-amber-50 to-orange-100/70", "border": "border-amber-200", "levels": {"easy": [{"w": "أرز", "h": "كبسة", "l": "أ"}, {"w": "إبريق", "h": "شاي", "l": "أ"}, {"w": "بصل", "h": "تقطيع", "l": "ب"}, {"w": "بطاطس", "h": "قلي", "l": "ب"}, {"w": "برتقال", "h": "عصير", "l": "ب"}, {"w": "تمر", "h": "نخل", "l": "ت"}, {"w": "تفاح", "h": "فاكهة", "l": "ت"}, {"w": "ثوم", "h": "نكهة", "l": "ث"}, {"w": "جبن", "h": "فطور", "l": "ج"}, {"w": "جزر", "h": "برتقالي", "l": "ج"}, {"w": "حليب", "h": "كالسيوم", "l": "ح"}, {"w": "خبز", "h": "فرن", "l": "خ"}, {"w": "خيار", "h": "سلطة", "l": "خ"}, {"w": "دجاج", "h": "شواء", "l": "د"}, {"w": "ذرة", "h": "فشار", "l": "ذ"}, {"w": "رز", "h": "أبيض", "l": "ر"}, {"w": "زيت", "h": "قلي", "l": "ز"}, {"w": "زبدة", "h": "طبخ", "l": "ز"}, {"w": "سكر", "h": "تحلية", "l": "س"}, {"w": "سمك", "h": "بحر", "l": "س"}, {"w": "سكين", "h": "تقطيع", "l": "س"}, {"w": "شاي", "h": "كوب", "l": "ش"}, {"w": "شوربة", "h": "ساخنة", "l": "ش"}, {"w": "صحن", "h": "تقديم", "l": "ص"}, {"w": "طماطم", "h": "صلصة", "l": "ط"}, {"w": "عسل", "h": "نحل", "l": "ع"}, {"w": "فرن", "h": "خبز", "l": "ف"}, {"w": "قهوة", "h": "هيل", "l": "ق"}, {"w": "ملح", "h": "تتبيل", "l": "م"}, {"w": "ملعقة", "h": "أكل", "l": "م"}, {"w": "ماء", "h": "شرب", "l": "م"}, {"w": "موز", "h": "أصفر", "l": "م"}, {"w": "ذبيحة", "h": "وليمة", "l": "ذ"}, {"w": "مكرونة", "h": "صلصة", "l": "م"}, {"w": "نعناع", "h": "شاي", "l": "ن"}, {"w": "نار", "h": "طبخ", "l": "ن"}, {"w": "هيل", "h": "قهوة", "l": "هـ"}, {"w": "ورق", "h": "عنب", "l": "و"}, {"w": "وجبة", "h": "غداء", "l": "و"}, {"w": "يقطين", "h": "قرع", "l": "ي"}, {"w": "ليمون", "h": "حامض", "l": "ل"}, {"w": "لحم", "h": "شواء", "l": "ل"}, {"w": "لبن", "h": "بارد", "l": "ل"}, {"w": "كيك", "h": "حلوى", "l": "ك"}, {"w": "كوب", "h": "شاي", "l": "ك"}, {"w": "قدر", "h": "طبخ", "l": "ق"}, {"w": "قشطة", "h": "عسل", "l": "ق"}, {"w": "فول", "h": "فطور", "l": "ف"}, {"w": "فراولة", "h": "حمراء", "l": "ف"}, {"w": "عصير", "h": "طازج", "l": "ع"}], "medium": [{"w": "أفوكادو", "h": "أخضر", "l": "أ"}, {"w": "إدام", "h": "مرق", "l": "أ"}, {"w": "بامية", "h": "خضار", "l": "ب"}, {"w": "باذنجان", "h": "مسقعة", "l": "ب"}, {"w": "بهارات", "h": "تتبيل", "l": "ب"}, {"w": "تبولة", "h": "بقدونس", "l": "ت"}, {"w": "تتبيلة", "h": "نكهة", "l": "ت"}, {"w": "ثلاجة", "h": "تبريد", "l": "ث"}, {"w": "جريش", "h": "قمح", "l": "ج"}, {"w": "جرجير", "h": "ورقيات", "l": "ج"}, {"w": "حمص", "h": "طحينة", "l": "ح"}, {"w": "حلبة", "h": "أعشاب", "l": "ح"}, {"w": "خس", "h": "سلطة", "l": "خ"}, {"w": "خلاط", "h": "عصر", "l": "خ"}, {"w": "دلة", "h": "قهوة", "l": "د"}, {"w": "رمان", "h": "حبوب", "l": "ر"}, {"w": "ريحان", "h": "عطر", "l": "ر"}, {"w": "زعتر", "h": "مناقيش", "l": "ز"}, {"w": "زنجبيل", "h": "دافئ", "l": "ز"}, {"w": "سمن", "h": "بري", "l": "س"}, {"w": "سماق", "h": "حامض", "l": "س"}, {"w": "شاورما", "h": "سيخ", "l": "ش"}, {"w": "شوفان", "h": "فطور", "l": "ش"}, {"w": "صينية", "h": "فرن", "l": "ص"}, {"w": "طحينة", "h": "سمسم", "l": "ط"}, {"w": "عجينة", "h": "دقيق", "l": "ع"}, {"w": "غلاية", "h": "ماء", "l": "غ"}, {"w": "فلفل", "h": "حار", "l": "ف"}, {"w": "قرصان", "h": "شعبي", "l": "ق"}, {"w": "كبسة", "h": "سعودية", "l": "ك"}, {"w": "مندي", "h": "حفرة", "l": "م"}, {"w": "مظبي", "h": "حجر", "l": "م"}, {"w": "مرقوق", "h": "عجين", "l": "م"}, {"w": "مقلوبة", "h": "باذنجان", "l": "م"}, {"w": "نارجيل", "h": "جوز", "l": "ن"}, {"w": "نخالة", "h": "خبز", "l": "ن"}, {"w": "هريس", "h": "قمح", "l": "هـ"}, {"w": "وافل", "h": "فطور", "l": "و"}, {"w": "يانسون", "h": "دافئ", "l": "ي"}, {"w": "لوز", "h": "مكسرات", "l": "ل"}, {"w": "لوبيا", "h": "خضار", "l": "ل"}, {"w": "كنافة", "h": "قشطة", "l": "ك"}, {"w": "كباب", "h": "مشوي", "l": "ك"}, {"w": "قرفة", "h": "دارسين", "l": "ق"}, {"w": "فلافل", "h": "حمص", "l": "ف"}, {"w": "فتوش", "h": "سلطة", "l": "ف"}, {"w": "غداء", "h": "وجبة", "l": "غ"}, {"w": "عدس", "h": "شوربة", "l": "ع"}, {"w": "طعمية", "h": "مقلية", "l": "ط"}, {"w": "صاج", "h": "خبز", "l": "ص"}], "hard": [{"w": "أوريجانو", "h": "بيتزا", "l": "أ"}, {"w": "إسبرسو", "h": "كافيين", "l": "أ"}, {"w": "بشاميل", "h": "صلصة", "l": "ب"}, {"w": "بروكلي", "h": "أخضر", "l": "ب"}, {"w": "بستو", "h": "ريحان", "l": "ب"}, {"w": "تيراميسو", "h": "إيطالي", "l": "ت"}, {"w": "تندوري", "h": "هندي", "l": "ت"}, {"w": "جوزة", "h": "طيب", "l": "ج"}, {"w": "جوافة", "h": "استوائية", "l": "ج"}, {"w": "حبق", "h": "نعناع", "l": "ح"}, {"w": "حنيني", "h": "شتوي", "l": "ح"}, {"w": "خردل", "h": "أصفر", "l": "خ"}, {"w": "خميرة", "h": "تخمير", "l": "خ"}, {"w": "دبس", "h": "رمان", "l": "د"}, {"w": "رافيولي", "h": "معكرونة", "l": "ر"}, {"w": "روزماري", "h": "إكليل", "l": "ر"}, {"w": "زعفران", "h": "فاخر", "l": "ز"}, {"w": "زيتون", "h": "عصر", "l": "ز"}, {"w": "سوشي", "h": "ياباني", "l": "س"}, {"w": "سوفليه", "h": "شوكولاتة", "l": "س"}, {"w": "شمر", "h": "أعشاب", "l": "ش"}, {"w": "صنوبر", "h": "مكسرات", "l": "ص"}, {"w": "طاجن", "h": "مغربي", "l": "ط"}, {"w": "عصيدة", "h": "تراثية", "l": "ع"}, {"w": "غراتان", "h": "جبن", "l": "غ"}, {"w": "فاهيتا", "h": "مكسيكي", "l": "ف"}, {"w": "فستق", "h": "حلبي", "l": "ف"}, {"w": "قرنفل", "h": "مسمار", "l": "ق"}, {"w": "كركم", "h": "أصفر", "l": "ك"}, {"w": "كراث", "h": "ورقي", "l": "ك"}, {"w": "مضغوط", "h": "قدر", "l": "م"}, {"w": "مسخن", "h": "سماق", "l": "م"}, {"w": "معمول", "h": "تمر", "l": "م"}, {"w": "موهيتو", "h": "نعناع", "l": "م"}, {"w": "نودلز", "h": "آسيوي", "l": "ن"}, {"w": "نشاء", "h": "ذرة", "l": "ن"}, {"w": "هليون", "h": "خضار", "l": "هـ"}, {"w": "وسابي", "h": "حار", "l": "و"}, {"w": "يخنة", "h": "لحم", "l": "ي"}, {"w": "لازانيا", "h": "طبقات", "l": "ل"}, {"w": "لقيمات", "h": "دبس", "l": "ل"}, {"w": "كاري", "h": "هندي", "l": "ك"}, {"w": "كمون", "h": "بهار", "l": "ك"}, {"w": "كزبرة", "h": "خضراء", "l": "ك"}, {"w": "قشد", "h": "تمر", "l": "ق"}, {"w": "فطر", "h": "مشروم", "l": "ف"}, {"w": "غريبة", "h": "بسكويت", "l": "غ"}, {"w": "عريكة", "h": "جنوبية", "l": "ع"}, {"w": "طرشي", "h": "مخلل", "l": "ط"}, {"w": "صلصة", "h": "طماطم", "l": "ص"}]}}, "general": {"id": "general", "name": "عامي ومنوّع", "subtitle": "ثقافة عامة وحياة يومية وكلمات دارجة", "emoji": "✨", "color": "#7C3AED", "bg": "from-violet-50 to-purple-100/70", "border": "border-violet-200", "levels": {"easy": [{"w": "أسد", "h": "غابة", "l": "أ"}, {"w": "أرنب", "h": "جزر", "l": "أ"}, {"w": "باب", "h": "مفتاح", "l": "ب"}, {"w": "بحر", "h": "موج", "l": "ب"}, {"w": "بيت", "h": "سكن", "l": "ب"}, {"w": "تلفاز", "h": "شاشة", "l": "ت"}, {"w": "تاج", "h": "ملك", "l": "ت"}, {"w": "جبل", "h": "قمة", "l": "ج"}, {"w": "جمل", "h": "صحراء", "l": "ج"}, {"w": "جوال", "h": "اتصال", "l": "ج"}, {"w": "حصان", "h": "فارس", "l": "ح"}, {"w": "حديقة", "h": "أشجار", "l": "ح"}, {"w": "خاتم", "h": "إصبع", "l": "خ"}, {"w": "دب", "h": "قطبي", "l": "د"}, {"w": "دراجة", "h": "عجلتين", "l": "د"}, {"w": "رسالة", "h": "بريد", "l": "ر"}, {"w": "رمل", "h": "شاطئ", "l": "ر"}, {"w": "زهرة", "h": "عطر", "l": "ز"}, {"w": "ساعة", "h": "وقت", "l": "س"}, {"w": "سيارة", "h": "طريق", "l": "س"}, {"w": "شمس", "h": "نهار", "l": "ش"}, {"w": "شجرة", "h": "ظل", "l": "ش"}, {"w": "صقر", "h": "طير", "l": "ص"}, {"w": "طائرة", "h": "سماء", "l": "ط"}, {"w": "عصفور", "h": "تغريد", "l": "ع"}, {"w": "فراشة", "h": "ألوان", "l": "ف"}, {"w": "قمر", "h": "ليل", "l": "ق"}, {"w": "كتاب", "h": "قراءة", "l": "ك"}, {"w": "مطر", "h": "غيم", "l": "م"}, {"w": "نجم", "h": "سماء", "l": "ن"}, {"w": "مفتاح", "h": "قفل", "l": "م"}, {"w": "مدرسة", "h": "تعليم", "l": "م"}, {"w": "مكتب", "h": "عمل", "l": "م"}, {"w": "ملابس", "h": "لبس", "l": "م"}, {"w": "نافذة", "h": "زجاج", "l": "ن"}, {"w": "نهر", "h": "ماء", "l": "ن"}, {"w": "هدية", "h": "مفاجأة", "l": "هـ"}, {"w": "هواء", "h": "تنفس", "l": "هـ"}, {"w": "وردة", "h": "حديقة", "l": "و"}, {"w": "ورقة", "h": "كتابة", "l": "و"}, {"w": "يد", "h": "أصابع", "l": "ي"}, {"w": "يوم", "h": "أسبوع", "l": "ي"}, {"w": "ليل", "h": "ظلام", "l": "ل"}, {"w": "لعبة", "h": "مرح", "l": "ل"}, {"w": "كرسي", "h": "جلوس", "l": "ك"}, {"w": "قلم", "h": "كتابة", "l": "ق"}, {"w": "غيمة", "h": "مطر", "l": "غ"}, {"w": "عين", "h": "نظر", "l": "ع"}, {"w": "طريق", "h": "سفر", "l": "ط"}, {"w": "صديق", "h": "رفيق", "l": "ص"}], "medium": [{"w": "أخطبوط", "h": "أذرع", "l": "أ"}, {"w": "أرجوحة", "h": "أطفال", "l": "أ"}, {"w": "بوصلة", "h": "اتجاه", "l": "ب"}, {"w": "بركان", "h": "حمم", "l": "ب"}, {"w": "بصمة", "h": "إصبع", "l": "ب"}, {"w": "تلسكوب", "h": "نجوم", "l": "ت"}, {"w": "تمثال", "h": "نحت", "l": "ت"}, {"w": "ثعلب", "h": "مكر", "l": "ث"}, {"w": "جواز", "h": "سفر", "l": "ج"}, {"w": "جسر", "h": "عبور", "l": "ج"}, {"w": "حقيبة", "h": "سفر", "l": "ح"}, {"w": "حرباء", "h": "تلوّن", "l": "ح"}, {"w": "خريطة", "h": "مواقع", "l": "خ"}, {"w": "خيمة", "h": "بر", "l": "خ"}, {"w": "دولفين", "h": "ذكي", "l": "د"}, {"w": "رادار", "h": "كشف", "l": "ر"}, {"w": "ريشة", "h": "رسم", "l": "ر"}, {"w": "زلزال", "h": "هزة", "l": "ز"}, {"w": "زمرد", "h": "أخضر", "l": "ز"}, {"w": "سفينة", "h": "إبحار", "l": "س"}, {"w": "سراب", "h": "صحراء", "l": "س"}, {"w": "شلال", "h": "انحدار", "l": "ش"}, {"w": "شمعة", "h": "ضوء", "l": "ش"}, {"w": "صاروخ", "h": "فضاء", "l": "ص"}, {"w": "طاووس", "h": "ريش", "l": "ط"}, {"w": "عنكبوت", "h": "خيوط", "l": "ع"}, {"w": "غواصة", "h": "أعماق", "l": "غ"}, {"w": "فانوس", "h": "إضاءة", "l": "ف"}, {"w": "قنديل", "h": "بحر", "l": "ق"}, {"w": "كهف", "h": "جبل", "l": "ك"}, {"w": "مصباح", "h": "إنارة", "l": "م"}, {"w": "منظار", "h": "تقريب", "l": "م"}, {"w": "مظلة", "h": "مطر", "l": "م"}, {"w": "مرآة", "h": "انعكاس", "l": "م"}, {"w": "نفق", "h": "جبل", "l": "ن"}, {"w": "نسيم", "h": "هواء", "l": "ن"}, {"w": "هرم", "h": "آثار", "l": "هـ"}, {"w": "هاتف", "h": "اتصال", "l": "هـ"}, {"w": "وسادة", "h": "نوم", "l": "و"}, {"w": "واحة", "h": "صحراء", "l": "و"}, {"w": "ياقوت", "h": "أحمر", "l": "ي"}, {"w": "لوحة", "h": "فن", "l": "ل"}, {"w": "لؤلؤ", "h": "محار", "l": "ل"}, {"w": "كنز", "h": "ذهب", "l": "ك"}, {"w": "قطار", "h": "سكة", "l": "ق"}, {"w": "غابة", "h": "أشجار", "l": "غ"}, {"w": "عطر", "h": "رائحة", "l": "ع"}, {"w": "طابع", "h": "بريد", "l": "ط"}, {"w": "صندوق", "h": "حفظ", "l": "ص"}, {"w": "شاطئ", "h": "رمل", "l": "ش"}], "hard": [{"w": "أوركسترا", "h": "موسيقى", "l": "أ"}, {"w": "إسفنج", "h": "امتصاص", "l": "أ"}, {"w": "بطريق", "h": "قطب", "l": "ب"}, {"w": "بندول", "h": "ساعة", "l": "ب"}, {"w": "بلور", "h": "شفاف", "l": "ب"}, {"w": "تضاريس", "h": "جغرافيا", "l": "ت"}, {"w": "توازن", "h": "اتزان", "l": "ت"}, {"w": "ثريا", "h": "سقف", "l": "ث"}, {"w": "جاذبية", "h": "نيوتن", "l": "ج"}, {"w": "جلمود", "h": "صخر", "l": "ج"}, {"w": "حفريات", "h": "آثار", "l": "ح"}, {"w": "حوصلة", "h": "طائر", "l": "ح"}, {"w": "خوارزمية", "h": "برمجة", "l": "خ"}, {"w": "خزف", "h": "فخار", "l": "خ"}, {"w": "ديناصور", "h": "منقرض", "l": "د"}, {"w": "رنين", "h": "صدى", "l": "ر"}, {"w": "رطوبة", "h": "جو", "l": "ر"}, {"w": "زئبق", "h": "سائل", "l": "ز"}, {"w": "زبرجد", "h": "جوهرة", "l": "ز"}, {"w": "سديم", "h": "مجرة", "l": "س"}, {"w": "سندان", "h": "حداد", "l": "س"}, {"w": "شهاب", "h": "سماء", "l": "ش"}, {"w": "شفق", "h": "قطبي", "l": "ش"}, {"w": "صدى", "h": "صوت", "l": "ص"}, {"w": "طيف", "h": "ألوان", "l": "ط"}, {"w": "عنبر", "h": "عطر", "l": "ع"}, {"w": "غلاف", "h": "جوي", "l": "غ"}, {"w": "فسيفساء", "h": "فن", "l": "ف"}, {"w": "قرطاس", "h": "ورق", "l": "ق"}, {"w": "كهرمان", "h": "حجر", "l": "ك"}, {"w": "منارة", "h": "سفن", "l": "م"}, {"w": "مخطوطة", "h": "قديمة", "l": "م"}, {"w": "مجهر", "h": "تكبير", "l": "م"}, {"w": "ميثاق", "h": "عهد", "l": "م"}, {"w": "نيزك", "h": "فضاء", "l": "ن"}, {"w": "ندى", "h": "صباح", "l": "ن"}, {"w": "هالة", "h": "ضوء", "l": "هـ"}, {"w": "هيكل", "h": "عظمي", "l": "هـ"}, {"w": "وتد", "h": "خيمة", "l": "و"}, {"w": "وشاح", "h": "رقبة", "l": "و"}, {"w": "ينبوع", "h": "ماء", "l": "ي"}, {"w": "لغز", "h": "حل", "l": "ل"}, {"w": "ليزر", "h": "شعاع", "l": "ل"}, {"w": "كوكبة", "h": "نجوم", "l": "ك"}, {"w": "قافلة", "h": "إبل", "l": "ق"}, {"w": "غسق", "h": "ليل", "l": "غ"}, {"w": "عتبة", "h": "باب", "l": "ع"}, {"w": "طاحونة", "h": "هواء", "l": "ط"}, {"w": "صومعة", "h": "حبوب", "l": "ص"}, {"w": "شراع", "h": "رياح", "l": "ش"}]}}, "geography": {"id": "geography", "name": "دول ومعالم", "subtitle": "عواصم وبلدان ومعالم مشهورة", "emoji": "🌍", "color": "#DB2777", "bg": "from-pink-50 to-rose-100/70", "border": "border-pink-200", "levels": {"easy": [{"w": "أردن", "h": "البتراء", "l": "أ"}, {"w": "إمارات", "h": "أبوظبي", "l": "أ"}, {"w": "إيطاليا", "h": "روما", "l": "أ"}, {"w": "بحرين", "h": "المنامة", "l": "ب"}, {"w": "باريس", "h": "إيفل", "l": "ب"}, {"w": "بغداد", "h": "دجلة", "l": "ب"}, {"w": "تونس", "h": "خضراء", "l": "ت"}, {"w": "تركيا", "h": "إسطنبول", "l": "ت"}, {"w": "جدة", "h": "عروس", "l": "ج"}, {"w": "جزائر", "h": "مليون", "l": "ج"}, {"w": "حائل", "h": "شمال", "l": "ح"}, {"w": "خبر", "h": "شرقية", "l": "خ"}, {"w": "دبي", "h": "خليفة", "l": "د"}, {"w": "دمشق", "h": "شام", "l": "د"}, {"w": "دوحة", "h": "قطر", "l": "د"}, {"w": "رياض", "h": "عاصمة", "l": "ر"}, {"w": "روما", "h": "كولوسيوم", "l": "ر"}, {"w": "سعودية", "h": "مملكة", "l": "س"}, {"w": "سوريا", "h": "شام", "l": "س"}, {"w": "سودان", "h": "نيل", "l": "س"}, {"w": "شام", "h": "تاريخ", "l": "ش"}, {"w": "صين", "h": "سور", "l": "ص"}, {"w": "طائف", "h": "ورد", "l": "ط"}, {"w": "عمان", "h": "مسقط", "l": "ع"}, {"w": "فرنسا", "h": "باريس", "l": "ف"}, {"w": "قطر", "h": "دوحة", "l": "ق"}, {"w": "قاهرة", "h": "أهرامات", "l": "ق"}, {"w": "كويت", "h": "أبراج", "l": "ك"}, {"w": "لندن", "h": "بيغ", "l": "ل"}, {"w": "مكة", "h": "حرم", "l": "م"}, {"w": "مصر", "h": "نيل", "l": "م"}, {"w": "مغرب", "h": "رباط", "l": "م"}, {"w": "مدينة", "h": "منورة", "l": "م"}, {"w": "مسقط", "h": "عمان", "l": "م"}, {"w": "نيل", "h": "نهر", "l": "ن"}, {"w": "نيويورك", "h": "تمثال", "l": "ن"}, {"w": "هند", "h": "تاج", "l": "هـ"}, {"w": "هولندا", "h": "طواحين", "l": "هـ"}, {"w": "واشنطن", "h": "أمريكا", "l": "و"}, {"w": "وادي", "h": "نهر", "l": "و"}, {"w": "يمن", "h": "صنعاء", "l": "ي"}, {"w": "يابان", "h": "طوكيو", "l": "ي"}, {"w": "ليبيا", "h": "طرابلس", "l": "ل"}, {"w": "كوريا", "h": "سيول", "l": "ك"}, {"w": "قدس", "h": "أقصى", "l": "ق"}, {"w": "غزة", "h": "فلسطين", "l": "غ"}, {"w": "عراق", "h": "دجلة", "l": "ع"}, {"w": "ضفة", "h": "نهر", "l": "ض"}, {"w": "صحراء", "h": "رمال", "l": "ص"}, {"w": "شمال", "h": "اتجاه", "l": "ش"}], "medium": [{"w": "أبها", "h": "عسير", "l": "أ"}, {"w": "إسبانيا", "h": "مدريد", "l": "أ"}, {"w": "ألمانيا", "h": "برلين", "l": "أ"}, {"w": "برازيل", "h": "أمازون", "l": "ب"}, {"w": "بيروت", "h": "أرز", "l": "ب"}, {"w": "بتراء", "h": "وردية", "l": "ب"}, {"w": "تبوك", "h": "شمال", "l": "ت"}, {"w": "طوكيو", "h": "يابان", "l": "ط"}, {"w": "جازان", "h": "جنوب", "l": "ج"}, {"w": "جنيف", "h": "سويسرا", "l": "ج"}, {"w": "حجاز", "h": "غربية", "l": "ح"}, {"w": "خرطوم", "h": "نيلين", "l": "خ"}, {"w": "درعية", "h": "تأسيس", "l": "د"}, {"w": "دنمارك", "h": "كوبنهاغن", "l": "د"}, {"w": "رباط", "h": "مغرب", "l": "ر"}, {"w": "روسيا", "h": "موسكو", "l": "ر"}, {"w": "زنجبار", "h": "توابل", "l": "ز"}, {"w": "سويسرا", "h": "ألب", "l": "س"}, {"w": "سيول", "h": "كوريا", "l": "س"}, {"w": "شارقة", "h": "ثقافة", "l": "ش"}, {"w": "صنعاء", "h": "يمن", "l": "ص"}, {"w": "طنجة", "h": "مضيق", "l": "ط"}, {"w": "علا", "h": "مرايا", "l": "ع"}, {"w": "فلسطين", "h": "قدس", "l": "ف"}, {"w": "فيينا", "h": "نمسا", "l": "ف"}, {"w": "قبرص", "h": "جزيرة", "l": "ق"}, {"w": "كندا", "h": "قيقب", "l": "ك"}, {"w": "لبنان", "h": "جبل", "l": "ل"}, {"w": "مدريد", "h": "إسبانيا", "l": "م"}, {"w": "نجران", "h": "أخدود", "l": "ن"}, {"w": "موسكو", "h": "روسيا", "l": "م"}, {"w": "ميلانو", "h": "إيطاليا", "l": "م"}, {"w": "منامة", "h": "بحرين", "l": "م"}, {"w": "ميونخ", "h": "ألمانيا", "l": "م"}, {"w": "نمسا", "h": "فيينا", "l": "ن"}, {"w": "نرويج", "h": "أوسلو", "l": "ن"}, {"w": "هملايا", "h": "قمم", "l": "هـ"}, {"w": "هاواي", "h": "جزر", "l": "هـ"}, {"w": "وارسو", "h": "بولندا", "l": "و"}, {"w": "وناسة", "h": "سياحة", "l": "و"}, {"w": "يونان", "h": "أثينا", "l": "ي"}, {"w": "قازان", "h": "روسيا", "l": "ق"}, {"w": "كازابلانكا", "h": "مغرب", "l": "ك"}, {"w": "زاغرب", "h": "كرواتيا", "l": "ز"}, {"w": "غرناطة", "h": "أندلس", "l": "غ"}, {"w": "عسير", "h": "أبها", "l": "ع"}, {"w": "ضباء", "h": "تبوك", "l": "ض"}, {"w": "صلالة", "h": "خريف", "l": "ص"}, {"w": "شرم", "h": "الشيخ", "l": "ش"}, {"w": "سنغافورة", "h": "آسيا", "l": "س"}], "hard": [{"w": "أيسلندا", "h": "ينابيع", "l": "أ"}, {"w": "أرجنتين", "h": "تانغو", "l": "أ"}, {"w": "أثينا", "h": "إغريق", "l": "أ"}, {"w": "بودابست", "h": "مجر", "l": "ب"}, {"w": "براغ", "h": "تشيك", "l": "ب"}, {"w": "بوينس", "h": "أيرس", "l": "ب"}, {"w": "تاج", "h": "محل", "l": "ت"}, {"w": "تشيلي", "h": "أنديز", "l": "ت"}, {"w": "جاكرتا", "h": "إندونيسيا", "l": "ج"}, {"w": "جبل", "h": "طارق", "l": "ج"}, {"w": "حضر", "h": "موت", "l": "ح"}, {"w": "خليج", "h": "العقبة", "l": "خ"}, {"w": "دبلن", "h": "أيرلندا", "l": "د"}, {"w": "داكار", "h": "سنغال", "l": "د"}, {"w": "ريكيافيك", "h": "أيسلندا", "l": "ر"}, {"w": "رومانيا", "h": "بوخارست", "l": "ر"}, {"w": "زيورخ", "h": "بنوك", "l": "ز"}, {"w": "سمرقند", "h": "أوزبكستان", "l": "س"}, {"w": "ستوكهولم", "h": "سويد", "l": "س"}, {"w": "شيكاغو", "h": "رياح", "l": "ش"}, {"w": "صقلية", "h": "جزيرة", "l": "ص"}, {"w": "طشقند", "h": "أوزبكستان", "l": "ط"}, {"w": "عقبة", "h": "بحر", "l": "ع"}, {"w": "فلورنسا", "h": "نهضة", "l": "ف"}, {"w": "فنلندا", "h": "هلسنكي", "l": "ف"}, {"w": "قرطبة", "h": "أندلس", "l": "ق"}, {"w": "كيب", "h": "تاون", "l": "ك"}, {"w": "لشبونة", "h": "برتغال", "l": "ل"}, {"w": "مراكش", "h": "حمراء", "l": "م"}, {"w": "نيروبي", "h": "كينيا", "l": "ن"}, {"w": "مالديف", "h": "جزر", "l": "م"}, {"w": "مكسيك", "h": "أزتيك", "l": "م"}, {"w": "مانيلا", "h": "فلبين", "l": "م"}, {"w": "مونتريال", "h": "كندا", "l": "م"}, {"w": "نيبال", "h": "إيفرست", "l": "ن"}, {"w": "نيوزيلندا", "h": "أوقيانوسيا", "l": "ن"}, {"w": "هلسنكي", "h": "فنلندا", "l": "هـ"}, {"w": "هافانا", "h": "كوبا", "l": "هـ"}, {"w": "ويلز", "h": "بريطانيا", "l": "و"}, {"w": "وهران", "h": "جزائر", "l": "و"}, {"w": "يوكوهاما", "h": "يابان", "l": "ي"}, {"w": "ليما", "h": "بيرو", "l": "ل"}, {"w": "كيوتو", "h": "يابان", "l": "ك"}, {"w": "قندهار", "h": "أفغانستان", "l": "ق"}, {"w": "غانا", "h": "أفريقيا", "l": "غ"}, {"w": "عدن", "h": "ميناء", "l": "ع"}, {"w": "طرابلس", "h": "بحر", "l": "ط"}, {"w": "صوفيا", "h": "بلغاريا", "l": "ص"}, {"w": "شنغهاي", "h": "صين", "l": "ش"}, {"w": "سراييفو", "h": "بوسنة", "l": "س"}]}}, "heritage": {"id": "heritage", "name": "تراث ومجالس", "subtitle": "سوالف خليجية وقهوة وبادية وتراث", "emoji": "⛺", "color": "#B45309", "bg": "from-orange-50 to-amber-100/70", "border": "border-orange-200", "levels": {"easy": [{"w": "إبل", "h": "صحراء", "l": "أ"}, {"w": "أصالة", "h": "تراث", "l": "أ"}, {"w": "بشت", "h": "مشلح", "l": "ب"}, {"w": "بخور", "h": "عود", "l": "ب"}, {"w": "بادية", "h": "صحراء", "l": "ب"}, {"w": "تمرة", "h": "قدوع", "l": "ت"}, {"w": "ثوب", "h": "شماغ", "l": "ث"}, {"w": "جمر", "h": "مبخرة", "l": "ج"}, {"w": "جلسة", "h": "مجلس", "l": "ج"}, {"w": "جمل", "h": "سفينة", "l": "ج"}, {"w": "حطب", "h": "نار", "l": "ح"}, {"w": "حناء", "h": "زينة", "l": "ح"}, {"w": "خيمة", "h": "شعر", "l": "خ"}, {"w": "دلة", "h": "قهوة", "l": "د"}, {"w": "ديوانية", "h": "ضيوف", "l": "د"}, {"w": "ربابة", "h": "وتر", "l": "ر"}, {"w": "رطب", "h": "نخيل", "l": "ر"}, {"w": "زولية", "h": "فرش", "l": "ز"}, {"w": "سدو", "h": "نسيج", "l": "س"}, {"w": "سيف", "h": "عرضة", "l": "س"}, {"w": "شماغ", "h": "عقال", "l": "ش"}, {"w": "شبة", "h": "نار", "l": "ش"}, {"w": "صقر", "h": "مقناص", "l": "ص"}, {"w": "ضيافة", "h": "كرم", "l": "ض"}, {"w": "عقال", "h": "رأس", "l": "ع"}, {"w": "عود", "h": "طيب", "l": "ع"}, {"w": "فنجان", "h": "قهوة", "l": "ف"}, {"w": "قصيدة", "h": "شعر", "l": "ق"}, {"w": "مجلس", "h": "ترحيب", "l": "م"}, {"w": "نخل", "h": "تمر", "l": "ن"}, {"w": "مبخرة", "h": "عود", "l": "م"}, {"w": "مسند", "h": "جلسة", "l": "م"}, {"w": "مقهى", "h": "قهوة", "l": "م"}, {"w": "مقناص", "h": "صقر", "l": "م"}, {"w": "ناقة", "h": "إبل", "l": "ن"}, {"w": "نار", "h": "شبة", "l": "ن"}, {"w": "هيل", "h": "دلة", "l": "هـ"}, {"w": "هجن", "h": "سباق", "l": "هـ"}, {"w": "وجار", "h": "نار", "l": "و"}, {"w": "وادي", "h": "سيل", "l": "و"}, {"w": "يمنى", "h": "كرم", "l": "ي"}, {"w": "ليلة", "h": "سمر", "l": "ل"}, {"w": "لبن", "h": "إبل", "l": "ل"}, {"w": "كرم", "h": "ضيافة", "l": "ك"}, {"w": "قهوة", "h": "عربية", "l": "ق"}, {"w": "غترة", "h": "بيضاء", "l": "غ"}, {"w": "عباية", "h": "تراث", "l": "ع"}, {"w": "طيب", "h": "بخور", "l": "ط"}, {"w": "صينية", "h": "ضيافة", "l": "ص"}, {"w": "شعر", "h": "نبطي", "l": "ش"}], "medium": [{"w": "أثل", "h": "شجر", "l": "أ"}, {"w": "أركان", "h": "تراث", "l": "أ"}, {"w": "برقع", "h": "تراثي", "l": "ب"}, {"w": "بئر", "h": "ماء", "l": "ب"}, {"w": "بيداء", "h": "صحراء", "l": "ب"}, {"w": "تكية", "h": "مسند", "l": "ت"}, {"w": "تراث", "h": "أجداد", "l": "ت"}, {"w": "جنبية", "h": "خنجر", "l": "ج"}, {"w": "جيب", "h": "بر", "l": "ج"}, {"w": "جحلة", "h": "فخار", "l": "ج"}, {"w": "حدا", "h": "إبل", "l": "ح"}, {"w": "حوش", "h": "بيت", "l": "ح"}, {"w": "خيل", "h": "عربية", "l": "خ"}, {"w": "دكة", "h": "جلسة", "l": "د"}, {"w": "دربيل", "h": "منظار", "l": "د"}, {"w": "رسن", "h": "خيل", "l": "ر"}, {"w": "روضة", "h": "ربيع", "l": "ر"}, {"w": "زهاب", "h": "زاد", "l": "ز"}, {"w": "سمر", "h": "حطب", "l": "س"}, {"w": "سواني", "h": "ماء", "l": "س"}, {"w": "شداد", "h": "راحلة", "l": "ش"}, {"w": "شيلة", "h": "صوت", "l": "ش"}, {"w": "صميل", "h": "لبن", "l": "ص"}, {"w": "طين", "h": "بيوت", "l": "ط"}, {"w": "عرضة", "h": "سعودية", "l": "ع"}, {"w": "عزبة", "h": "بر", "l": "ع"}, {"w": "فروة", "h": "شتاء", "l": "ف"}, {"w": "قربة", "h": "ماء", "l": "ق"}, {"w": "مشب", "h": "نار", "l": "م"}, {"w": "نجر", "h": "هاون", "l": "ن"}, {"w": "محماس", "h": "تحميص", "l": "م"}, {"w": "معاميل", "h": "قهوة", "l": "م"}, {"w": "مرباع", "h": "ربيع", "l": "م"}, {"w": "منقلة", "h": "جمر", "l": "م"}, {"w": "نفود", "h": "رمال", "l": "ن"}, {"w": "نجد", "h": "وسطى", "l": "ن"}, {"w": "هودج", "h": "راحلة", "l": "هـ"}, {"w": "همة", "h": "عزيمة", "l": "هـ"}, {"w": "زامل", "h": "تراث", "l": "ز"}, {"w": "ونيت", "h": "بر", "l": "و"}, {"w": "ياقة", "h": "ثوب", "l": "ي"}, {"w": "لجام", "h": "خيل", "l": "ل"}, {"w": "كشتة", "h": "بر", "l": "ك"}, {"w": "ذلول", "h": "راحلة", "l": "ذ"}, {"w": "غدير", "h": "مطر", "l": "غ"}, {"w": "عنان", "h": "فرس", "l": "ع"}, {"w": "طاسة", "h": "ماء", "l": "ط"}, {"w": "صقار", "h": "طيور", "l": "ص"}, {"w": "ثمام", "h": "نبات", "l": "ث"}, {"w": "سراج", "h": "ضوء", "l": "س"}], "hard": [{"w": "أقط", "h": "مضير", "l": "أ"}, {"w": "إدلال", "h": "قهوة", "l": "أ"}, {"w": "بشتختة", "h": "صندوق", "l": "ب"}, {"w": "برزة", "h": "مجلس", "l": "ب"}, {"w": "بيارق", "h": "رايات", "l": "ب"}, {"w": "تباشير", "h": "مطر", "l": "ت"}, {"w": "تلي", "h": "تطريز", "l": "ت"}, {"w": "جصة", "h": "تمر", "l": "ج"}, {"w": "جرن", "h": "طحن", "l": "ج"}, {"w": "جفير", "h": "سهام", "l": "ج"}, {"w": "حوير", "h": "ناقة", "l": "ح"}, {"w": "حماسة", "h": "قهوة", "l": "ح"}, {"w": "خلال", "h": "رطب", "l": "خ"}, {"w": "دريشة", "h": "نافذة", "l": "د"}, {"w": "دحة", "h": "شمال", "l": "د"}, {"w": "راوية", "h": "ماء", "l": "ر"}, {"w": "رجوم", "h": "جبال", "l": "ر"}, {"w": "زبيريات", "h": "نعال", "l": "ز"}, {"w": "سفرة", "h": "خوص", "l": "س"}, {"w": "سامري", "h": "فلكلور", "l": "س"}, {"w": "شعيب", "h": "وادي", "l": "ش"}, {"w": "شلفا", "h": "رمح", "l": "ش"}, {"w": "صاع", "h": "كيل", "l": "ص"}, {"w": "طروش", "h": "مسافرون", "l": "ط"}, {"w": "عسس", "h": "حراسة", "l": "ع"}, {"w": "غضارة", "h": "إناء", "l": "غ"}, {"w": "فرنجي", "h": "سيف", "l": "ف"}, {"w": "قليب", "h": "بئر", "l": "ق"}, {"w": "مهباش", "h": "قهوة", "l": "م"}, {"w": "وسم", "h": "مطر", "l": "و"}, {"w": "مركاب", "h": "جمر", "l": "م"}, {"w": "مشد", "h": "خيل", "l": "م"}, {"w": "مظلة", "h": "سعف", "l": "م"}, {"w": "مسقاة", "h": "نخل", "l": "م"}, {"w": "نطع", "h": "جلد", "l": "ن"}, {"w": "نشاما", "h": "أجواد", "l": "ن"}, {"w": "هجين", "h": "سباق", "l": "هـ"}, {"w": "هوبال", "h": "غناء", "l": "هـ"}, {"w": "وراد", "h": "بئر", "l": "و"}, {"w": "وشم", "h": "إبل", "l": "و"}, {"w": "يعرب", "h": "عرب", "l": "ي"}, {"w": "لقاح", "h": "نخل", "l": "ل"}, {"w": "كندورة", "h": "خليجي", "l": "ك"}, {"w": "قطين", "h": "بئر", "l": "ق"}, {"w": "غبطة", "h": "فرح", "l": "غ"}, {"w": "ذود", "h": "إبل", "l": "ذ"}, {"w": "طربوش", "h": "تراث", "l": "ط"}, {"w": "صوف", "h": "سدو", "l": "ص"}, {"w": "شبرية", "h": "خنجر", "l": "ش"}, {"w": "سبيب", "h": "خيل", "l": "س"}]}}, "science": {"id": "science", "name": "علوم وفضاء", "subtitle": "كواكب واختراعات وطب وفيزياء", "emoji": "🚀", "color": "#4F46E5", "bg": "from-indigo-50 to-blue-100/70", "border": "border-indigo-200", "levels": {"easy": [{"w": "أرض", "h": "كوكب", "l": "أ"}, {"w": "أكسجين", "h": "تنفس", "l": "أ"}, {"w": "برق", "h": "رعد", "l": "ب"}, {"w": "بخار", "h": "ماء", "l": "ب"}, {"w": "بطارية", "h": "طاقة", "l": "ب"}, {"w": "تجربة", "h": "مختبر", "l": "ت"}, {"w": "تلسكوب", "h": "فضاء", "l": "ت"}, {"w": "جاذبية", "h": "سقوط", "l": "ج"}, {"w": "جسم", "h": "إنسان", "l": "ج"}, {"w": "جلد", "h": "حماية", "l": "ج"}, {"w": "حرارة", "h": "دافئ", "l": "ح"}, {"w": "حديد", "h": "معدن", "l": "ح"}, {"w": "خلية", "h": "حياة", "l": "خ"}, {"w": "دم", "h": "شريان", "l": "د"}, {"w": "دواء", "h": "علاج", "l": "د"}, {"w": "رعد", "h": "صوت", "l": "ر"}, {"w": "رئة", "h": "تنفس", "l": "ر"}, {"w": "زحل", "h": "حلقات", "l": "ز"}, {"w": "سمع", "h": "أذن", "l": "س"}, {"w": "سماء", "h": "نجوم", "l": "س"}, {"w": "شمس", "h": "ضوء", "l": "ش"}, {"w": "شريان", "h": "قلب", "l": "ش"}, {"w": "صوت", "h": "موجة", "l": "ص"}, {"w": "ضوء", "h": "سرعة", "l": "ض"}, {"w": "عقل", "h": "تفكير", "l": "ع"}, {"w": "فضاء", "h": "كواكب", "l": "ف"}, {"w": "قلب", "h": "نبض", "l": "ق"}, {"w": "كهرباء", "h": "تيار", "l": "ك"}, {"w": "مغناطيس", "h": "جذب", "l": "م"}, {"w": "نبات", "h": "أوراق", "l": "ن"}, {"w": "مريخ", "h": "أحمر", "l": "م"}, {"w": "ماء", "h": "سائل", "l": "م"}, {"w": "مختبر", "h": "تجارب", "l": "م"}, {"w": "مرض", "h": "علاج", "l": "م"}, {"w": "نجم", "h": "سماء", "l": "ن"}, {"w": "نفس", "h": "هواء", "l": "ن"}, {"w": "هواء", "h": "أكسجين", "l": "هـ"}, {"w": "هضم", "h": "معدة", "l": "هـ"}, {"w": "وريد", "h": "دم", "l": "و"}, {"w": "وزن", "h": "ميزان", "l": "و"}, {"w": "يد", "h": "عظام", "l": "ي"}, {"w": "ليزر", "h": "ضوء", "l": "ل"}, {"w": "كوكب", "h": "فضاء", "l": "ك"}, {"w": "قمر", "h": "ليل", "l": "ق"}, {"w": "غبار", "h": "نجوم", "l": "غ"}, {"w": "عظم", "h": "هيكل", "l": "ع"}, {"w": "طبيعة", "h": "بيئة", "l": "ط"}, {"w": "صخر", "h": "أرض", "l": "ص"}, {"w": "شجرة", "h": "أكسجين", "l": "ش"}, {"w": "سائل", "h": "ماء", "l": "س"}], "medium": [{"w": "أشعة", "h": "تصوير", "l": "أ"}, {"w": "إنزيم", "h": "هضم", "l": "أ"}, {"w": "بكتيريا", "h": "مجهر", "l": "ب"}, {"w": "بروتين", "h": "عضلات", "l": "ب"}, {"w": "بلازما", "h": "حالة", "l": "ب"}, {"w": "تفاعل", "h": "كيمياء", "l": "ت"}, {"w": "تبخر", "h": "سائل", "l": "ت"}, {"w": "جينات", "h": "وراثة", "l": "ج"}, {"w": "جهاز", "h": "هضمي", "l": "ج"}, {"w": "جرثومة", "h": "عدوى", "l": "ج"}, {"w": "حمض", "h": "قاعدة", "l": "ح"}, {"w": "حفاز", "h": "تفاعل", "l": "ح"}, {"w": "خسوف", "h": "قمر", "l": "خ"}, {"w": "ذرة", "h": "نواة", "l": "ذ"}, {"w": "دوران", "h": "محور", "l": "د"}, {"w": "راديو", "h": "موجات", "l": "ر"}, {"w": "رطوبة", "h": "هواء", "l": "ر"}, {"w": "زهرة", "h": "كوكب", "l": "ز"}, {"w": "سحابة", "h": "تكثف", "l": "س"}, {"w": "سرعة", "h": "مسافة", "l": "س"}, {"w": "شحنة", "h": "موجبة", "l": "ش"}, {"w": "شهاب", "h": "سماء", "l": "ش"}, {"w": "ضغط", "h": "جوي", "l": "ض"}, {"w": "طاقة", "h": "حركية", "l": "ط"}, {"w": "عدسة", "h": "تكبير", "l": "ع"}, {"w": "غاز", "h": "هواء", "l": "غ"}, {"w": "فلك", "h": "نجوم", "l": "ف"}, {"w": "كسوف", "h": "شمس", "l": "ك"}, {"w": "مجرة", "h": "درب", "l": "م"}, {"w": "نيزك", "h": "فضاء", "l": "ن"}, {"w": "مناعة", "h": "جسم", "l": "م"}, {"w": "محيط", "h": "ملح", "l": "م"}, {"w": "معدن", "h": "صلب", "l": "م"}, {"w": "موجة", "h": "صوت", "l": "م"}, {"w": "نواة", "h": "ذرة", "l": "ن"}, {"w": "نبض", "h": "قلب", "l": "ن"}, {"w": "هرمون", "h": "غدة", "l": "هـ"}, {"w": "هيدروجين", "h": "غاز", "l": "هـ"}, {"w": "وقود", "h": "طاقة", "l": "و"}, {"w": "وراثة", "h": "صفات", "l": "و"}, {"w": "يورانيوم", "h": "مشع", "l": "ي"}, {"w": "لقاح", "h": "وقاية", "l": "ل"}, {"w": "كربون", "h": "عنصر", "l": "ك"}, {"w": "قطب", "h": "مغناطيس", "l": "ق"}, {"w": "غلاف", "h": "جوي", "l": "غ"}, {"w": "عضلة", "h": "حركة", "l": "ع"}, {"w": "ذبذبة", "h": "موجة", "l": "ذ"}, {"w": "صدأ", "h": "حديد", "l": "ص"}, {"w": "شمسية", "h": "طاقة", "l": "ش"}, {"w": "سبيكة", "h": "معادن", "l": "س"}], "hard": [{"w": "أدرينالين", "h": "هرمون", "l": "أ"}, {"w": "إلكترون", "h": "سالب", "l": "أ"}, {"w": "بروتون", "h": "نواة", "l": "ب"}, {"w": "بنسلين", "h": "مضاد", "l": "ب"}, {"w": "بؤرة", "h": "عدسة", "l": "ب"}, {"w": "تأين", "h": "ذرة", "l": "ت"}, {"w": "تخثر", "h": "دم", "l": "ت"}, {"w": "جلوكوز", "h": "سكر", "l": "ج"}, {"w": "جمجمة", "h": "دماغ", "l": "ج"}, {"w": "جيوفيزياء", "h": "أرض", "l": "ج"}, {"w": "حوصلة", "h": "رئوية", "l": "ح"}, {"w": "حجم", "h": "كتلة", "l": "ح"}, {"w": "خوارزمية", "h": "حساب", "l": "خ"}, {"w": "دينامو", "h": "توليد", "l": "د"}, {"w": "ذوبان", "h": "محلول", "l": "ذ"}, {"w": "راديوم", "h": "إشعاع", "l": "ر"}, {"w": "ريبوسوم", "h": "خلية", "l": "ر"}, {"w": "زئبق", "h": "عنصر", "l": "ز"}, {"w": "سبائك", "h": "معادن", "l": "س"}, {"w": "سيتوبلازم", "h": "خلية", "l": "س"}, {"w": "شبكية", "h": "عين", "l": "ش"}, {"w": "شعاع", "h": "ليزر", "l": "ش"}, {"w": "صوديوم", "h": "ملح", "l": "ص"}, {"w": "طيف", "h": "كهرومغناطيسي", "l": "ط"}, {"w": "عطارد", "h": "أقرب", "l": "ع"}, {"w": "غدة", "h": "درقية", "l": "غ"}, {"w": "فوتون", "h": "ضوء", "l": "ف"}, {"w": "كوارك", "h": "جسيم", "l": "ك"}, {"w": "ميتوكوندريا", "h": "طاقة", "l": "م"}, {"w": "نيوترون", "h": "متعادل", "l": "ن"}, {"w": "زمكان", "h": "نسبية", "l": "ز"}, {"w": "مضاد", "h": "حيوي", "l": "م"}, {"w": "محلول", "h": "كيمياء", "l": "م"}, {"w": "مطياف", "h": "ضوء", "l": "م"}, {"w": "نيتروجين", "h": "هواء", "l": "ن"}, {"w": "ناقل", "h": "عصبي", "l": "ن"}, {"w": "هيليوم", "h": "بالون", "l": "هـ"}, {"w": "هيموجلوبين", "h": "دم", "l": "هـ"}, {"w": "وتر", "h": "مفصل", "l": "و"}, {"w": "وليد", "h": "خلية", "l": "و"}, {"w": "يخضور", "h": "نبات", "l": "ي"}, {"w": "ليثيوم", "h": "بطارية", "l": "ل"}, {"w": "كروموسوم", "h": "جينات", "l": "ك"}, {"w": "قصور", "h": "ذاتي", "l": "ق"}, {"w": "غضروف", "h": "مفصل", "l": "غ"}, {"w": "عصبون", "h": "دماغ", "l": "ع"}, {"w": "طفرة", "h": "وراثية", "l": "ط"}, {"w": "صمام", "h": "قلب", "l": "ص"}, {"w": "شوارد", "h": "أيونات", "l": "ش"}, {"w": "سديم", "h": "كوني", "l": "س"}]}}, "animals": {"id": "animals", "name": "حيوانات وطبيعة", "subtitle": "كائنات برية وبحرية وطيور وغابات", "emoji": "🦁", "color": "#16A34A", "bg": "from-green-50 to-emerald-100/70", "border": "border-green-200", "levels": {"easy": [{"w": "أسد", "h": "زئير", "l": "أ"}, {"w": "أرنب", "h": "قفز", "l": "أ"}, {"w": "بطة", "h": "بحيرة", "l": "ب"}, {"w": "بقرة", "h": "حليب", "l": "ب"}, {"w": "ببغاء", "h": "تقليد", "l": "ب"}, {"w": "تمساح", "h": "نهر", "l": "ت"}, {"w": "ثعلب", "h": "ذيل", "l": "ث"}, {"w": "جمل", "h": "سنام", "l": "ج"}, {"w": "جرادة", "h": "قفز", "l": "ج"}, {"w": "حصان", "h": "صهيل", "l": "ح"}, {"w": "حمامة", "h": "سلام", "l": "ح"}, {"w": "حوت", "h": "محيط", "l": "ح"}, {"w": "خروف", "h": "صوف", "l": "خ"}, {"w": "دب", "h": "عسل", "l": "د"}, {"w": "دجاجة", "h": "بيض", "l": "د"}, {"w": "ذئب", "h": "عواء", "l": "ذ"}, {"w": "زرافة", "h": "رقبة", "l": "ز"}, {"w": "سمكة", "h": "زعانف", "l": "س"}, {"w": "سلحفاة", "h": "بطيئة", "l": "س"}, {"w": "شبل", "h": "أسد", "l": "ش"}, {"w": "صقر", "h": "مخالب", "l": "ص"}, {"w": "ضفدع", "h": "نقيق", "l": "ض"}, {"w": "طاووس", "h": "ألوان", "l": "ط"}, {"w": "عصفور", "h": "عش", "l": "ع"}, {"w": "غزال", "h": "رشاقة", "l": "غ"}, {"w": "فيل", "h": "خرطوم", "l": "ف"}, {"w": "قطة", "h": "مواء", "l": "ق"}, {"w": "كلب", "h": "وفاء", "l": "ك"}, {"w": "نمر", "h": "مخطط", "l": "ن"}, {"w": "نحلة", "h": "عسل", "l": "ن"}, {"w": "ماعز", "h": "حليب", "l": "م"}, {"w": "مهر", "h": "حصان", "l": "م"}, {"w": "محار", "h": "لؤلؤ", "l": "م"}, {"w": "مها", "h": "عربي", "l": "م"}, {"w": "نملة", "h": "عمل", "l": "ن"}, {"w": "نسر", "h": "سماء", "l": "ن"}, {"w": "هدهد", "h": "تاج", "l": "هـ"}, {"w": "هرة", "h": "قطة", "l": "هـ"}, {"w": "وزة", "h": "بحيرة", "l": "و"}, {"w": "وحيد", "h": "قرن", "l": "و"}, {"w": "يمامة", "h": "طائر", "l": "ي"}, {"w": "لبؤة", "h": "أسد", "l": "ل"}, {"w": "كبش", "h": "صوف", "l": "ك"}, {"w": "قرد", "h": "موز", "l": "ق"}, {"w": "دودة", "h": "حرير", "l": "د"}, {"w": "ثديي", "h": "حيوان", "l": "ث"}, {"w": "طير", "h": "أجنحة", "l": "ط"}, {"w": "صوص", "h": "دجاجة", "l": "ص"}, {"w": "شاة", "h": "غنم", "l": "ش"}, {"w": "سحلية", "h": "ذيل", "l": "س"}], "medium": [{"w": "أفعى", "h": "سم", "l": "أ"}, {"w": "أخطبوط", "h": "حبر", "l": "أ"}, {"w": "بومة", "h": "ليل", "l": "ب"}, {"w": "بطريق", "h": "جليد", "l": "ب"}, {"w": "باندا", "h": "خيزران", "l": "ب"}, {"w": "تونة", "h": "سمك", "l": "ت"}, {"w": "ثور", "h": "قرون", "l": "ث"}, {"w": "جاموس", "h": "قطيع", "l": "ج"}, {"w": "جندب", "h": "حقل", "l": "ج"}, {"w": "حرباء", "h": "ألوان", "l": "ح"}, {"w": "حمار", "h": "وحشي", "l": "ح"}, {"w": "خفاش", "h": "كهف", "l": "خ"}, {"w": "دولفين", "h": "قفز", "l": "د"}, {"w": "ديك", "h": "فجر", "l": "د"}, {"w": "ذباب", "h": "أجنحة", "l": "ذ"}, {"w": "رنة", "h": "ثلج", "l": "ر"}, {"w": "راكون", "h": "قناع", "l": "ر"}, {"w": "زرزور", "h": "طائر", "l": "ز"}, {"w": "سنجاب", "h": "بندق", "l": "س"}, {"w": "سرطان", "h": "بحر", "l": "س"}, {"w": "شاهين", "h": "سرعة", "l": "ش"}, {"w": "صبار", "h": "صحراء", "l": "ص"}, {"w": "ضبع", "h": "مفترس", "l": "ض"}, {"w": "طائر", "h": "نورس", "l": "ط"}, {"w": "عقرب", "h": "صحراء", "l": "ع"}, {"w": "غراب", "h": "أسود", "l": "غ"}, {"w": "فهد", "h": "أسرع", "l": "ف"}, {"w": "قنفذ", "h": "أشواك", "l": "ق"}, {"w": "كنغر", "h": "جراب", "l": "ك"}, {"w": "نورس", "h": "شاطئ", "l": "ن"}, {"w": "ماموث", "h": "منقرض", "l": "م"}, {"w": "مرجان", "h": "بحر", "l": "م"}, {"w": "مكاو", "h": "ببغاء", "l": "م"}, {"w": "مدرع", "h": "درع", "l": "م"}, {"w": "نعامة", "h": "بيض", "l": "ن"}, {"w": "ظربان", "h": "رائحة", "l": "ظ"}, {"w": "هامستر", "h": "قفص", "l": "هـ"}, {"w": "هزار", "h": "تغريد", "l": "هـ"}, {"w": "وشق", "h": "بري", "l": "و"}, {"w": "وطواط", "h": "ليل", "l": "و"}, {"w": "يعسوب", "h": "حشرة", "l": "ي"}, {"w": "ليمور", "h": "ذيل", "l": "ل"}, {"w": "كركدن", "h": "قرن", "l": "ك"}, {"w": "قنديل", "h": "بحر", "l": "ق"}, {"w": "غوريلا", "h": "غابة", "l": "غ"}, {"w": "عندليب", "h": "صوت", "l": "ع"}, {"w": "طيطوى", "h": "طائر", "l": "ط"}, {"w": "إوزة", "h": "بحيرة", "l": "أ"}, {"w": "شمبانزي", "h": "ذكي", "l": "ش"}, {"w": "سمان", "h": "طائر", "l": "س"}], "hard": [{"w": "أوركا", "h": "حوت", "l": "أ"}, {"w": "إغوانا", "h": "سحلية", "l": "أ"}, {"w": "بجعة", "h": "منقار", "l": "ب"}, {"w": "ببر", "h": "غابة", "l": "ب"}, {"w": "بزاق", "h": "رخويات", "l": "ب"}, {"w": "تنين", "h": "كومودو", "l": "ت"}, {"w": "ثعبان", "h": "أناكوندا", "l": "ث"}, {"w": "جلم", "h": "بحري", "l": "ج"}, {"w": "جربوع", "h": "صحراء", "l": "ج"}, {"w": "حبار", "h": "أذرع", "l": "ح"}, {"w": "حجل", "h": "طائر", "l": "ح"}, {"w": "خلد", "h": "أنفاق", "l": "خ"}, {"w": "دعسوقة", "h": "نقاط", "l": "د"}, {"w": "دوري", "h": "طائر", "l": "د"}, {"w": "ذئبة", "h": "قطيع", "l": "ذ"}, {"w": "رخمة", "h": "نسر", "l": "ر"}, {"w": "رعاش", "h": "سمك", "l": "ر"}, {"w": "زقزاق", "h": "طائر", "l": "ز"}, {"w": "سلمندر", "h": "برمائي", "l": "س"}, {"w": "سوسن", "h": "زهرة", "l": "س"}, {"w": "شنشيلة", "h": "فراء", "l": "ش"}, {"w": "صدفة", "h": "لؤلؤ", "l": "ص"}, {"w": "ضب", "h": "صحراء", "l": "ض"}, {"w": "طوقان", "h": "منقار", "l": "ط"}, {"w": "عقاب", "h": "قمة", "l": "ع"}, {"w": "غرير", "h": "عسل", "l": "غ"}, {"w": "فلامنجو", "h": "وردي", "l": "ف"}, {"w": "قندس", "h": "سدود", "l": "ق"}, {"w": "كوالا", "h": "أستراليا", "l": "ك"}, {"w": "نمس", "h": "أفاعي", "l": "ن"}, {"w": "منك", "h": "فراء", "l": "م"}, {"w": "مارموت", "h": "جبل", "l": "م"}, {"w": "موراي", "h": "ثعبان", "l": "م"}, {"w": "مدغشقر", "h": "ليمور", "l": "م"}, {"w": "نضناض", "h": "شوك", "l": "ن"}, {"w": "زنبور", "h": "حشرة", "l": "ز"}, {"w": "هامة", "h": "بومة", "l": "هـ"}, {"w": "هيضب", "h": "ضبع", "l": "هـ"}, {"w": "ورل", "h": "صحراء", "l": "و"}, {"w": "وعل", "h": "جبل", "l": "و"}, {"w": "يربوع", "h": "قفز", "l": "ي"}, {"w": "لقلق", "h": "مهاجر", "l": "ل"}, {"w": "كسلان", "h": "بطيء", "l": "ك"}, {"w": "قطرس", "h": "محيط", "l": "ق"}, {"w": "غرنوق", "h": "طائر", "l": "غ"}, {"w": "عظاءة", "h": "زواحف", "l": "ع"}, {"w": "طمارين", "h": "قرد", "l": "ط"}, {"w": "صل", "h": "أفعى", "l": "ص"}, {"w": "شيهم", "h": "أشواك", "l": "ش"}, {"w": "سقنقور", "h": "رمل", "l": "س"}]}}, "history": {"id": "history", "name": "تاريخ وحضارة", "subtitle": "معارك وشخصيات وحضارات عظيمة", "emoji": "🏛️", "color": "#9333EA", "bg": "from-fuchsia-50 to-purple-100/70", "border": "border-fuchsia-200", "levels": {"easy": [{"w": "أهرام", "h": "فراعنة", "l": "أ"}, {"w": "أندلس", "h": "إسبانيا", "l": "أ"}, {"w": "بابل", "h": "حدائق", "l": "ب"}, {"w": "بطل", "h": "تاريخ", "l": "ب"}, {"w": "تاريخ", "h": "ماضي", "l": "ت"}, {"w": "تاج", "h": "حكم", "l": "ت"}, {"w": "جيش", "h": "معركة", "l": "ج"}, {"w": "جزيرة", "h": "عرب", "l": "ج"}, {"w": "حضارة", "h": "شعب", "l": "ح"}, {"w": "حصن", "h": "قلعة", "l": "ح"}, {"w": "خليفة", "h": "إسلام", "l": "خ"}, {"w": "دولة", "h": "حكم", "l": "د"}, {"w": "درع", "h": "حماية", "l": "د"}, {"w": "رمح", "h": "قتال", "l": "ر"}, {"w": "راية", "h": "علم", "l": "ر"}, {"w": "زمان", "h": "عصر", "l": "ز"}, {"w": "سلطان", "h": "حاكم", "l": "س"}, {"w": "سيف", "h": "فارس", "l": "س"}, {"w": "شعب", "h": "أمة", "l": "ش"}, {"w": "صحراء", "h": "قافلة", "l": "ص"}, {"w": "طريق", "h": "حرير", "l": "ط"}, {"w": "عصر", "h": "ذهبي", "l": "ع"}, {"w": "عرب", "h": "جزيرة", "l": "ع"}, {"w": "فارس", "h": "خيل", "l": "ف"}, {"w": "قلعة", "h": "أسوار", "l": "ق"}, {"w": "قصر", "h": "ملك", "l": "ق"}, {"w": "كتاب", "h": "مخطوطة", "l": "ك"}, {"w": "ملك", "h": "عرش", "l": "م"}, {"w": "معركة", "h": "نصر", "l": "م"}, {"w": "نيل", "h": "مصر", "l": "ن"}, {"w": "مملكة", "h": "حكم", "l": "م"}, {"w": "ذخيرة", "h": "جيش", "l": "ذ"}, {"w": "معبد", "h": "آثار", "l": "م"}, {"w": "مؤرخ", "h": "كتب", "l": "م"}, {"w": "نصر", "h": "معركة", "l": "ن"}, {"w": "نقش", "h": "حجر", "l": "ن"}, {"w": "هجرة", "h": "تاريخ", "l": "هـ"}, {"w": "هرم", "h": "جيزة", "l": "هـ"}, {"w": "وزير", "h": "سلطان", "l": "و"}, {"w": "وطن", "h": "أرض", "l": "و"}, {"w": "يونان", "h": "قديمة", "l": "ي"}, {"w": "لواء", "h": "راية", "l": "ل"}, {"w": "كنز", "h": "ذهب", "l": "ك"}, {"w": "قائد", "h": "جيش", "l": "ق"}, {"w": "غزوة", "h": "تاريخ", "l": "غ"}, {"w": "علم", "h": "راية", "l": "ع"}, {"w": "طاغية", "h": "ظلم", "l": "ط"}, {"w": "صلح", "h": "سلام", "l": "ص"}, {"w": "شجاع", "h": "فارس", "l": "ش"}, {"w": "سفينة", "h": "إبحار", "l": "س"}], "medium": [{"w": "أموي", "h": "دمشق", "l": "أ"}, {"w": "أغريق", "h": "يونان", "l": "أ"}, {"w": "بيزنطة", "h": "إمبراطورية", "l": "ب"}, {"w": "بصرة", "h": "تاريخ", "l": "ب"}, {"w": "تتار", "h": "غزو", "l": "ت"}, {"w": "تدمر", "h": "زنوبيا", "l": "ت"}, {"w": "جالوت", "h": "تاريخ", "l": "ج"}, {"w": "جرش", "h": "آثار", "l": "ج"}, {"w": "حطين", "h": "صلاح", "l": "ح"}, {"w": "حمورابي", "h": "شريعة", "l": "ح"}, {"w": "خالد", "h": "سيف", "l": "خ"}, {"w": "داحس", "h": "غبراء", "l": "د"}, {"w": "دجلة", "h": "عراق", "l": "د"}, {"w": "رومان", "h": "قيصر", "l": "ر"}, {"w": "رشيد", "h": "حجر", "l": "ر"}, {"w": "زنوبيا", "h": "تدمر", "l": "ز"}, {"w": "سومر", "h": "كتابة", "l": "س"}, {"w": "سبأ", "h": "بلقيس", "l": "س"}, {"w": "شام", "h": "فتوحات", "l": "ش"}, {"w": "صليبيون", "h": "حروب", "l": "ص"}, {"w": "طارق", "h": "أندلس", "l": "ط"}, {"w": "عباسي", "h": "بغداد", "l": "ع"}, {"w": "عثماني", "h": "خلافة", "l": "ع"}, {"w": "فينيقيا", "h": "أبجدية", "l": "ف"}, {"w": "قادسية", "h": "معركة", "l": "ق"}, {"w": "قرطاج", "h": "تونس", "l": "ق"}, {"w": "كسرى", "h": "فارس", "l": "ك"}, {"w": "مغول", "h": "تاريخ", "l": "م"}, {"w": "مماليك", "h": "مصر", "l": "م"}, {"w": "نبطي", "h": "بتراء", "l": "ن"}, {"w": "مرابطون", "h": "مغرب", "l": "م"}, {"w": "موحدون", "h": "أندلس", "l": "م"}, {"w": "زبيدة", "h": "عين", "l": "ز"}, {"w": "منجنيق", "h": "حصار", "l": "م"}, {"w": "بطليموس", "h": "مصر", "l": "ب"}, {"w": "نوبة", "h": "سودان", "l": "ن"}, {"w": "هكسوس", "h": "مصر", "l": "هـ"}, {"w": "هانيبال", "h": "قرطاج", "l": "هـ"}, {"w": "والٍ", "h": "إمارة", "l": "و"}, {"w": "وقعة", "h": "معركة", "l": "و"}, {"w": "يرموك", "h": "معركة", "l": "ي"}, {"w": "لخميين", "h": "حيرة", "l": "ل"}, {"w": "كوفة", "h": "عراق", "l": "ك"}, {"w": "قحطان", "h": "عرب", "l": "ق"}, {"w": "غزالي", "h": "علم", "l": "غ"}, {"w": "عباس", "h": "خلافة", "l": "ع"}, {"w": "طولون", "h": "مصر", "l": "ط"}, {"w": "صفين", "h": "تاريخ", "l": "ص"}, {"w": "شريعة", "h": "حمورابي", "l": "ش"}, {"w": "سمرقند", "h": "فتح", "l": "س"}], "hard": [{"w": "أخميني", "h": "فارس", "l": "أ"}, {"w": "إسكندر", "h": "مقدوني", "l": "أ"}, {"w": "برسوبوليس", "h": "فارس", "l": "ب"}, {"w": "بلاط", "h": "الشهداء", "l": "ب"}, {"w": "تيمور", "h": "لنك", "l": "ت"}, {"w": "توت", "h": "عنخ", "l": "ت"}, {"w": "جالينوس", "h": "طب", "l": "ج"}, {"w": "جنكيز", "h": "خان", "l": "ج"}, {"w": "حامورابي", "h": "بابل", "l": "ح"}, {"w": "حيرة", "h": "مناذرة", "l": "ح"}, {"w": "خوارزمي", "h": "جبر", "l": "خ"}, {"w": "ديوقليتيانوس", "h": "روما", "l": "د"}, {"w": "داريوس", "h": "ملك", "l": "د"}, {"w": "رمسيس", "h": "فرعون", "l": "ر"}, {"w": "رستم", "h": "قادسية", "l": "ر"}, {"w": "زرقاء", "h": "اليمامة", "l": "ز"}, {"w": "سقراط", "h": "فيلسوف", "l": "س"}, {"w": "سلجوق", "h": "دولة", "l": "س"}, {"w": "شجر", "h": "الدر", "l": "ش"}, {"w": "صقر", "h": "قريش", "l": "ص"}, {"w": "طليطلة", "h": "أندلس", "l": "ط"}, {"w": "عكاشة", "h": "صحابي", "l": "ع"}, {"w": "غساسنة", "h": "شام", "l": "غ"}, {"w": "فاطميون", "h": "قاهرة", "l": "ف"}, {"w": "قسطنطينية", "h": "فتح", "l": "ق"}, {"w": "قيروان", "h": "عقبة", "l": "ق"}, {"w": "كليوباترا", "h": "مصر", "l": "ك"}, {"w": "معتصم", "h": "عمورية", "l": "م"}, {"w": "نمرود", "h": "بابل", "l": "ن"}, {"w": "هولاكو", "h": "بغداد", "l": "هـ"}, {"w": "مأرب", "h": "سد", "l": "م"}, {"w": "معتزلة", "h": "تاريخ", "l": "م"}, {"w": "مغولستان", "h": "آسيا", "l": "م"}, {"w": "مسلة", "h": "فرعونية", "l": "م"}, {"w": "نيرون", "h": "روما", "l": "ن"}, {"w": "نبوخذ", "h": "بابل", "l": "ن"}, {"w": "هيرودوت", "h": "تاريخ", "l": "هـ"}, {"w": "هيلينية", "h": "حضارة", "l": "هـ"}, {"w": "ونشريس", "h": "مغرب", "l": "و"}, {"w": "وليد", "h": "أموي", "l": "و"}, {"w": "يزدجرد", "h": "فارس", "l": "ي"}, {"w": "لوثر", "h": "أوروبا", "l": "ل"}, {"w": "كورش", "h": "فارس", "l": "ك"}, {"w": "قلاوون", "h": "مماليك", "l": "ق"}, {"w": "غور", "h": "دولة", "l": "غ"}, {"w": "عمورية", "h": "معتصم", "l": "ع"}, {"w": "طبرق", "h": "تاريخ", "l": "ط"}, {"w": "صقلية", "h": "فتح", "l": "ص"}, {"w": "شامبليون", "h": "هيروغليفية", "l": "ش"}, {"w": "ساسانيون", "h": "فارس", "l": "س"}]}}, "tech": {"id": "tech", "name": "تقنية ومهن", "subtitle": "أجهزة وتطبيقات ومهن ووظائف", "emoji": "💻", "color": "#0D9488", "bg": "from-teal-50 to-cyan-100/70", "border": "border-teal-200", "levels": {"easy": [{"w": "إنترنت", "h": "شبكة", "l": "أ"}, {"w": "إيميل", "h": "بريد", "l": "أ"}, {"w": "برنامج", "h": "تطبيق", "l": "ب"}, {"w": "بطارية", "h": "شحن", "l": "ب"}, {"w": "تطبيق", "h": "جوال", "l": "ت"}, {"w": "تلفون", "h": "اتصال", "l": "ت"}, {"w": "جوال", "h": "ذكي", "l": "ج"}, {"w": "جهاز", "h": "حاسب", "l": "ج"}, {"w": "حاسوب", "h": "شاشة", "l": "ح"}, {"w": "حداد", "h": "حديد", "l": "ح"}, {"w": "خباز", "h": "فرن", "l": "خ"}, {"w": "دكتور", "h": "مستشفى", "l": "د"}, {"w": "رسام", "h": "لوحة", "l": "ر"}, {"w": "رابط", "h": "موقع", "l": "ر"}, {"w": "زر", "h": "ضغط", "l": "ز"}, {"w": "سائق", "h": "سيارة", "l": "س"}, {"w": "سماعة", "h": "صوت", "l": "س"}, {"w": "شاشة", "h": "عرض", "l": "ش"}, {"w": "شرطي", "h": "أمن", "l": "ش"}, {"w": "شاحن", "h": "كهرباء", "l": "ش"}, {"w": "طبيب", "h": "علاج", "l": "ط"}, {"w": "طيار", "h": "طائرة", "l": "ط"}, {"w": "عامل", "h": "بناء", "l": "ع"}, {"w": "فأرة", "h": "حاسوب", "l": "ف"}, {"w": "كاميرا", "h": "تصوير", "l": "ك"}, {"w": "كيبورد", "h": "كتابة", "l": "ك"}, {"w": "معلم", "h": "مدرسة", "l": "م"}, {"w": "مهندس", "h": "بناء", "l": "م"}, {"w": "نجار", "h": "خشب", "l": "ن"}, {"w": "واي", "h": "فاي", "l": "و"}, {"w": "موقع", "h": "إنترنت", "l": "م"}, {"w": "ملف", "h": "حفظ", "l": "م"}, {"w": "ميكروفون", "h": "صوت", "l": "م"}, {"w": "ذكي", "h": "جهاز", "l": "ذ"}, {"w": "نسخ", "h": "لصق", "l": "ن"}, {"w": "خياط", "h": "ملابس", "l": "خ"}, {"w": "هاتف", "h": "ذكي", "l": "هـ"}, {"w": "هندسة", "h": "تصميم", "l": "هـ"}, {"w": "ويندوز", "h": "نظام", "l": "و"}, {"w": "وظيفة", "h": "عمل", "l": "و"}, {"w": "يوتيوب", "h": "فيديو", "l": "ي"}, {"w": "لابتوب", "h": "محمول", "l": "ل"}, {"w": "كابل", "h": "توصيل", "l": "ك"}, {"w": "زوم", "h": "اجتماع", "l": "ز"}, {"w": "غسالة", "h": "ملابس", "l": "غ"}, {"w": "بناء", "h": "عمارة", "l": "ب"}, {"w": "طباخ", "h": "مطعم", "l": "ط"}, {"w": "صوت", "h": "سماعة", "l": "ص"}, {"w": "شبكة", "h": "واي", "l": "ش"}, {"w": "ساعة", "h": "ذكية", "l": "س"}], "medium": [{"w": "أيقونة", "h": "شاشة", "l": "أ"}, {"w": "ألياف", "h": "بصرية", "l": "أ"}, {"w": "برمجة", "h": "كود", "l": "ب"}, {"w": "بيانات", "h": "معلومات", "l": "ب"}, {"w": "بلوتوث", "h": "لاسلكي", "l": "ب"}, {"w": "تشفير", "h": "أمان", "l": "ت"}, {"w": "تحديث", "h": "نظام", "l": "ت"}, {"w": "جراح", "h": "عمليات", "l": "ج"}, {"w": "جرافيك", "h": "تصميم", "l": "ج"}, {"w": "حماية", "h": "فيروس", "l": "ح"}, {"w": "حلاق", "h": "مقص", "l": "ح"}, {"w": "خادم", "h": "سيرفر", "l": "خ"}, {"w": "دعم", "h": "فني", "l": "د"}, {"w": "ذاكرة", "h": "تخزين", "l": "ذ"}, {"w": "روبوت", "h": "آلي", "l": "ر"}, {"w": "راوتر", "h": "شبكة", "l": "ر"}, {"w": "سحابة", "h": "تخزين", "l": "س"}, {"w": "سباك", "h": "مواسير", "l": "س"}, {"w": "شريحة", "h": "اتصال", "l": "ش"}, {"w": "صيدلي", "h": "دواء", "l": "ص"}, {"w": "صحفي", "h": "أخبار", "l": "ص"}, {"w": "طابعة", "h": "ورق", "l": "ط"}, {"w": "عالم", "h": "أبحاث", "l": "ع"}, {"w": "فني", "h": "صيانة", "l": "ف"}, {"w": "قاضي", "h": "محكمة", "l": "ق"}, {"w": "كود", "h": "برمجة", "l": "ك"}, {"w": "محاسب", "h": "أرقام", "l": "م"}, {"w": "محامي", "h": "قانون", "l": "م"}, {"w": "مصور", "h": "عدسة", "l": "م"}, {"w": "نظام", "h": "تشغيل", "l": "ن"}, {"w": "متصفح", "h": "ويب", "l": "م"}, {"w": "مبرمج", "h": "أكواد", "l": "م"}, {"w": "ثريدي", "h": "تصميم", "l": "ث"}, {"w": "ذراع", "h": "تحكم", "l": "ذ"}, {"w": "نطاق", "h": "موقع", "l": "ن"}, {"w": "نشرة", "h": "أخبار", "l": "ن"}, {"w": "هاردسك", "h": "تخزين", "l": "هـ"}, {"w": "هيكلة", "h": "نظام", "l": "هـ"}, {"w": "واجهة", "h": "مستخدم", "l": "و"}, {"w": "وسائط", "h": "متعددة", "l": "و"}, {"w": "يوزر", "h": "حساب", "l": "ي"}, {"w": "لينكس", "h": "نظام", "l": "ل"}, {"w": "كاشير", "h": "محاسبة", "l": "ك"}, {"w": "قاعدة", "h": "بيانات", "l": "ق"}, {"w": "غرافيك", "h": "تصميم", "l": "غ"}, {"w": "عميل", "h": "خدمة", "l": "ع"}, {"w": "قبطان", "h": "سفينة", "l": "ق"}, {"w": "صيانة", "h": "أجهزة", "l": "ص"}, {"w": "شيف", "h": "مطبخ", "l": "ش"}, {"w": "فاحص", "h": "أعطال", "l": "ف"}], "hard": [{"w": "أتمتة", "h": "ذكية", "l": "أ"}, {"w": "أوكلوس", "h": "واقع", "l": "أ"}, {"w": "بلوكتشين", "h": "تشفير", "l": "ب"}, {"w": "بروتوكول", "h": "شبكة", "l": "ب"}, {"w": "بايثون", "h": "برمجة", "l": "ب"}, {"w": "ترانزستور", "h": "معالج", "l": "ت"}, {"w": "تطبيقات", "h": "سحابية", "l": "ت"}, {"w": "جدار", "h": "ناري", "l": "ج"}, {"w": "جيولوجي", "h": "صخور", "l": "ج"}, {"w": "حساس", "h": "إلكتروني", "l": "ح"}, {"w": "حوسبة", "h": "كمية", "l": "ح"}, {"w": "خوارزمية", "h": "ذكاء", "l": "خ"}, {"w": "دومين", "h": "نطاق", "l": "د"}, {"w": "ذكاء", "h": "اصطناعي", "l": "ذ"}, {"w": "رادار", "h": "موجات", "l": "ر"}, {"w": "رقمنة", "h": "تحول", "l": "ر"}, {"w": "سيرفر", "h": "استضافة", "l": "س"}, {"w": "سبراني", "h": "أمن", "l": "س"}, {"w": "شفرة", "h": "مصدرية", "l": "ش"}, {"w": "صوتيات", "h": "هندسة", "l": "ص"}, {"w": "ضوئي", "h": "ماسح", "l": "ض"}, {"w": "طيف", "h": "ترددي", "l": "ط"}, {"w": "عتاد", "h": "هاردوير", "l": "ع"}, {"w": "غلاف", "h": "برمجي", "l": "غ"}, {"w": "فيروس", "h": "حصان", "l": "ف"}, {"w": "قرص", "h": "صلب", "l": "ق"}, {"w": "كمبيوتر", "h": "كمي", "l": "ك"}, {"w": "لوجستي", "h": "إمداد", "l": "ل"}, {"w": "معالج", "h": "دقيق", "l": "م"}, {"w": "نانو", "h": "تقنية", "l": "ن"}, {"w": "مصفوفة", "h": "برمجة", "l": "م"}, {"w": "مشفّر", "h": "أمان", "l": "م"}, {"w": "محاكي", "h": "تجربة", "l": "م"}, {"w": "معماري", "h": "مباني", "l": "م"}, {"w": "نواة", "h": "نظام", "l": "ن"}, {"w": "نسخة", "h": "احتياطية", "l": "ن"}, {"w": "هاكر", "h": "اختراق", "l": "هـ"}, {"w": "هولوجرام", "h": "ثلاثي", "l": "هـ"}, {"w": "ويب", "h": "خادم", "l": "و"}, {"w": "وسم", "h": "كود", "l": "و"}, {"w": "يونكس", "h": "نظام", "l": "ي"}, {"w": "لوغاريتم", "h": "حساب", "l": "ل"}, {"w": "كلاود", "h": "سحابة", "l": "ك"}, {"w": "قطب", "h": "إلكتروني", "l": "ق"}, {"w": "غيمة", "h": "حاسوبية", "l": "غ"}, {"w": "عقدة", "h": "شبكة", "l": "ع"}, {"w": "طرفية", "h": "أوامر", "l": "ط"}, {"w": "صمام", "h": "إلكتروني", "l": "ص"}, {"w": "خوارزم", "h": "برمجة", "l": "خ"}, {"w": "سلسلة", "h": "كتل", "l": "س"}]}}, "literature": {"id": "literature", "name": "أدب وشعر ولغة", "subtitle": "شعراء وفصاحة وأمثال وبلاغة عربية", "emoji": "📚", "color": "#E11D48", "bg": "from-rose-50 to-pink-100/70", "border": "border-rose-200", "levels": {"easy": [{"w": "أدب", "h": "كتابة", "l": "أ"}, {"w": "أبجدية", "h": "حروف", "l": "أ"}, {"w": "إملاء", "h": "كتابة", "l": "أ"}, {"w": "بيت", "h": "شعر", "l": "ب"}, {"w": "بلاغة", "h": "فصاحة", "l": "ب"}, {"w": "بطل", "h": "قصة", "l": "ب"}, {"w": "تعبير", "h": "إنشاء", "l": "ت"}, {"w": "ترجمة", "h": "لغات", "l": "ت"}, {"w": "ثقافة", "h": "قراءة", "l": "ث"}, {"w": "جملة", "h": "كلمات", "l": "ج"}, {"w": "جريدة", "h": "أخبار", "l": "ج"}, {"w": "حرف", "h": "كلمة", "l": "ح"}, {"w": "حكاية", "h": "قصة", "l": "ح"}, {"w": "حكمة", "h": "مثل", "l": "ح"}, {"w": "خط", "h": "عربي", "l": "خ"}, {"w": "خاطرة", "h": "شعور", "l": "خ"}, {"w": "خطبة", "h": "منبر", "l": "خ"}, {"w": "ديوان", "h": "شعر", "l": "د"}, {"w": "دفتر", "h": "كتابة", "l": "د"}, {"w": "درس", "h": "شرح", "l": "د"}, {"w": "رواية", "h": "قصة", "l": "ر"}, {"w": "رسالة", "h": "بريد", "l": "ر"}, {"w": "رثاء", "h": "حزن", "l": "ر"}, {"w": "زجل", "h": "شعر", "l": "ز"}, {"w": "سطر", "h": "صفحة", "l": "س"}, {"w": "سؤال", "h": "جواب", "l": "س"}, {"w": "شعر", "h": "قافية", "l": "ش"}, {"w": "شاعر", "h": "قصيدة", "l": "ش"}, {"w": "شرح", "h": "تفسير", "l": "ش"}, {"w": "صفحة", "h": "كتاب", "l": "ص"}, {"w": "صحيفة", "h": "قراءة", "l": "ص"}, {"w": "ضمير", "h": "نحو", "l": "ض"}, {"w": "عنوان", "h": "كتاب", "l": "ع"}, {"w": "عبارة", "h": "جملة", "l": "ع"}, {"w": "غزل", "h": "حب", "l": "غ"}, {"w": "فصاحة", "h": "لسان", "l": "ف"}, {"w": "فعل", "h": "نحو", "l": "ف"}, {"w": "قصة", "h": "خيال", "l": "ق"}, {"w": "قصيدة", "h": "أبيات", "l": "ق"}, {"w": "قافية", "h": "نهاية", "l": "ق"}, {"w": "قراءة", "h": "كتاب", "l": "ق"}, {"w": "كتاب", "h": "مؤلف", "l": "ك"}, {"w": "كلمة", "h": "معنى", "l": "ك"}, {"w": "لغة", "h": "عربية", "l": "ل"}, {"w": "مثل", "h": "حكمة", "l": "م"}, {"w": "معنى", "h": "كلمة", "l": "م"}, {"w": "مقال", "h": "صحيفة", "l": "م"}, {"w": "نحو", "h": "إعراب", "l": "ن"}, {"w": "نثر", "h": "أدب", "l": "ن"}, {"w": "هجاء", "h": "ذم", "l": "هـ"}], "medium": [{"w": "أديب", "h": "كاتب", "l": "أ"}, {"w": "إعراب", "h": "نحو", "l": "أ"}, {"w": "استعارة", "h": "بلاغة", "l": "أ"}, {"w": "بديع", "h": "بلاغة", "l": "ب"}, {"w": "بيان", "h": "فصاحة", "l": "ب"}, {"w": "بحر", "h": "عروض", "l": "ب"}, {"w": "تشبيه", "h": "بلاغة", "l": "ت"}, {"w": "تشكيل", "h": "حركات", "l": "ت"}, {"w": "تراث", "h": "أدبي", "l": "ت"}, {"w": "جناس", "h": "بلاغة", "l": "ج"}, {"w": "جاحظ", "h": "بيان", "l": "ج"}, {"w": "حماس", "h": "شعر", "l": "ح"}, {"w": "حوار", "h": "مسرح", "l": "ح"}, {"w": "حاشية", "h": "كتاب", "l": "ح"}, {"w": "خنساء", "h": "رثاء", "l": "خ"}, {"w": "خطيب", "h": "فصيح", "l": "خ"}, {"w": "خيال", "h": "أدبي", "l": "خ"}, {"w": "دلالة", "h": "معنى", "l": "د"}, {"w": "دعابة", "h": "طرفة", "l": "د"}, {"w": "ذوق", "h": "أدبي", "l": "ذ"}, {"w": "رباعيات", "h": "شعر", "l": "ر"}, {"w": "راوي", "h": "حكاية", "l": "ر"}, {"w": "رمز", "h": "معنى", "l": "ر"}, {"w": "زخرف", "h": "قول", "l": "ز"}, {"w": "سجع", "h": "نثر", "l": "س"}, {"w": "سيرة", "h": "ذاتية", "l": "س"}, {"w": "شطر", "h": "بيت", "l": "ش"}, {"w": "شوقي", "h": "أمير", "l": "ش"}, {"w": "شاهد", "h": "شعري", "l": "ش"}, {"w": "صرف", "h": "كلمات", "l": "ص"}, {"w": "صورة", "h": "بلاغية", "l": "ص"}, {"w": "ضاد", "h": "لغة", "l": "ض"}, {"w": "طباق", "h": "تضاد", "l": "ط"}, {"w": "عروض", "h": "أوزان", "l": "ع"}, {"w": "عنترة", "h": "فارس", "l": "ع"}, {"w": "فهرس", "h": "كتاب", "l": "ف"}, {"w": "فرزدق", "h": "شاعر", "l": "ف"}, {"w": "قاموس", "h": "معاني", "l": "ق"}, {"w": "قيس", "h": "ليلى", "l": "ق"}, {"w": "كناية", "h": "بلاغة", "l": "ك"}, {"w": "كليلة", "h": "دمنة", "l": "ك"}, {"w": "لفظ", "h": "معنى", "l": "ل"}, {"w": "متنبي", "h": "شاعر", "l": "م"}, {"w": "معلقة", "h": "جاهلية", "l": "م"}, {"w": "مسرحية", "h": "تمثيل", "l": "م"}, {"w": "معجم", "h": "لغة", "l": "م"}, {"w": "نقد", "h": "أدبي", "l": "ن"}, {"w": "نابغة", "h": "ذبياني", "l": "ن"}, {"w": "همزة", "h": "وصل", "l": "هـ"}, {"w": "وزن", "h": "شعري", "l": "و"}], "hard": [{"w": "أرجوزة", "h": "شعر", "l": "أ"}, {"w": "إيجاز", "h": "بلاغة", "l": "أ"}, {"w": "إطناب", "h": "تفصيل", "l": "أ"}, {"w": "بحترى", "h": "شاعر", "l": "ب"}, {"w": "بديعيات", "h": "مديح", "l": "ب"}, {"w": "بلاغي", "h": "أسلوب", "l": "ب"}, {"w": "تورية", "h": "معنى", "l": "ت"}, {"w": "تفعيلة", "h": "عروض", "l": "ت"}, {"w": "تضمين", "h": "شعر", "l": "ت"}, {"w": "جرير", "h": "نقائض", "l": "ج"}, {"w": "جزل", "h": "لفظ", "l": "ج"}, {"w": "حريري", "h": "مقامات", "l": "ح"}, {"w": "حطيئة", "h": "هجاء", "l": "ح"}, {"w": "حوليات", "h": "زهير", "l": "ح"}, {"w": "خليل", "h": "عروض", "l": "خ"}, {"w": "خطابة", "h": "جاهلية", "l": "خ"}, {"w": "خمرية", "h": "شعر", "l": "خ"}, {"w": "ديوانية", "h": "أدب", "l": "د"}, {"w": "دريد", "h": "صمة", "l": "د"}, {"w": "ذو", "h": "الرمة", "l": "ذ"}, {"w": "رجز", "h": "بحر", "l": "ر"}, {"w": "روي", "h": "قافية", "l": "ر"}, {"w": "رصانة", "h": "أسلوب", "l": "ر"}, {"w": "زمخشري", "h": "تفسير", "l": "ز"}, {"w": "سيبويه", "h": "نحو", "l": "س"}, {"w": "سقط", "h": "الزند", "l": "س"}, {"w": "شنفرى", "h": "لامية", "l": "ش"}, {"w": "شوقيات", "h": "ديوان", "l": "ش"}, {"w": "شعرية", "h": "أسلوب", "l": "ش"}, {"w": "صعاليك", "h": "شعراء", "l": "ص"}, {"w": "صدر", "h": "بيت", "l": "ص"}, {"w": "ضرب", "h": "عروض", "l": "ض"}, {"w": "طرفة", "h": "معلقة", "l": "ط"}, {"w": "عجز", "h": "بيت", "l": "ع"}, {"w": "عكاظ", "h": "سوق", "l": "ع"}, {"w": "فسحة", "h": "معنى", "l": "ف"}, {"w": "فراهيدي", "h": "معجم", "l": "ف"}, {"w": "قصصي", "h": "سرد", "l": "ق"}, {"w": "قفانبك", "h": "امرؤ", "l": "ق"}, {"w": "كميت", "h": "شاعر", "l": "ك"}, {"w": "كسائي", "h": "نحو", "l": "ك"}, {"w": "لزوميات", "h": "معري", "l": "ل"}, {"w": "مقامات", "h": "همذاني", "l": "م"}, {"w": "موشح", "h": "أندلسي", "l": "م"}, {"w": "مبرد", "h": "كامل", "l": "م"}, {"w": "معلقات", "h": "سبع", "l": "م"}, {"w": "نقائض", "h": "شعر", "l": "ن"}, {"w": "نزار", "h": "قباني", "l": "ن"}, {"w": "همزية", "h": "بوصيري", "l": "هـ"}, {"w": "وافر", "h": "بحر", "l": "و"}]}}, "travel": {"id": "travel", "name": "سيارات وسفر", "subtitle": "مركبات وكشتات وطيران ومغامرات", "emoji": "🚗", "color": "#0284C7", "bg": "from-cyan-50 to-sky-100/70", "border": "border-cyan-200", "levels": {"easy": [{"w": "إطار", "h": "كفر", "l": "أ"}, {"w": "إشارة", "h": "مرور", "l": "أ"}, {"w": "أمتعة", "h": "سفر", "l": "أ"}, {"w": "بنزين", "h": "وقود", "l": "ب"}, {"w": "باص", "h": "ركاب", "l": "ب"}, {"w": "بحار", "h": "سفينة", "l": "ب"}, {"w": "تذكرة", "h": "طيران", "l": "ت"}, {"w": "تأشيرة", "h": "سفر", "l": "ت"}, {"w": "توقف", "h": "إشارة", "l": "ت"}, {"w": "جواز", "h": "سفر", "l": "ج"}, {"w": "جسر", "h": "طريق", "l": "ج"}, {"w": "جيب", "h": "بر", "l": "ج"}, {"w": "حقيبة", "h": "ملابس", "l": "ح"}, {"w": "حزام", "h": "أمان", "l": "ح"}, {"w": "حدود", "h": "دولة", "l": "ح"}, {"w": "خريطة", "h": "طريق", "l": "خ"}, {"w": "خيمة", "h": "تخييم", "l": "خ"}, {"w": "خط", "h": "سريع", "l": "خ"}, {"w": "دراجة", "h": "نارية", "l": "د"}, {"w": "دليل", "h": "سياحي", "l": "د"}, {"w": "دوار", "h": "شارع", "l": "د"}, {"w": "رحلة", "h": "سفر", "l": "ر"}, {"w": "ركاب", "h": "طائرة", "l": "ر"}, {"w": "رصيف", "h": "شارع", "l": "ر"}, {"w": "زحمة", "h": "طريق", "l": "ز"}, {"w": "سفر", "h": "مطار", "l": "س"}, {"w": "سيارة", "h": "قيادة", "l": "س"}, {"w": "سفينة", "h": "بحر", "l": "س"}, {"w": "شارع", "h": "أسفلت", "l": "ش"}, {"w": "شنطة", "h": "سفر", "l": "ش"}, {"w": "صورة", "h": "ذكرى", "l": "ص"}, {"w": "ضوء", "h": "سيارة", "l": "ض"}, {"w": "طائرة", "h": "مطار", "l": "ط"}, {"w": "طريق", "h": "سفر", "l": "ط"}, {"w": "طيار", "h": "قيادة", "l": "ط"}, {"w": "عجلة", "h": "إطار", "l": "ع"}, {"w": "فندق", "h": "إقامة", "l": "ف"}, {"w": "فيزا", "h": "دخول", "l": "ف"}, {"w": "قطار", "h": "محطة", "l": "ق"}, {"w": "قيادة", "h": "سيارة", "l": "ق"}, {"w": "قارب", "h": "ماء", "l": "ق"}, {"w": "كفر", "h": "إطار", "l": "ك"}, {"w": "لاندكروزر", "h": "جيب", "l": "ل"}, {"w": "مطار", "h": "طائرات", "l": "م"}, {"w": "محطة", "h": "بنزين", "l": "م"}, {"w": "مرور", "h": "نظام", "l": "م"}, {"w": "نفق", "h": "طريق", "l": "ن"}, {"w": "هواء", "h": "إطار", "l": "هـ"}, {"w": "وقود", "h": "محرك", "l": "و"}, {"w": "يخت", "h": "فاخر", "l": "ي"}], "medium": [{"w": "إقلاع", "h": "طائرة", "l": "أ"}, {"w": "إسعاف", "h": "طوارئ", "l": "أ"}, {"w": "أوتوستراد", "h": "سريع", "l": "أ"}, {"w": "بوصلة", "h": "اتجاه", "l": "ب"}, {"w": "بطارية", "h": "تشغيل", "l": "ب"}, {"w": "برج", "h": "مراقبة", "l": "ب"}, {"w": "تخييم", "h": "بر", "l": "ت"}, {"w": "تظليل", "h": "زجاج", "l": "ت"}, {"w": "ترانزيت", "h": "توقف", "l": "ت"}, {"w": "جمرك", "h": "حدود", "l": "ج"}, {"w": "جنط", "h": "كفر", "l": "ج"}, {"w": "جولة", "h": "سياحية", "l": "ج"}, {"w": "حجز", "h": "فندق", "l": "ح"}, {"w": "حادث", "h": "مرور", "l": "ح"}, {"w": "حرارة", "h": "محرك", "l": "ح"}, {"w": "خزان", "h": "وقود", "l": "خ"}, {"w": "خطوط", "h": "جوية", "l": "خ"}, {"w": "خوذة", "h": "دراجة", "l": "خ"}, {"w": "دفع", "h": "رباعي", "l": "د"}, {"w": "ديزل", "h": "وقود", "l": "د"}, {"w": "درب", "h": "سفر", "l": "د"}, {"w": "رادار", "h": "سرعة", "l": "ر"}, {"w": "رخصة", "h": "قيادة", "l": "ر"}, {"w": "رديتر", "h": "تبريد", "l": "ر"}, {"w": "زيت", "h": "محرك", "l": "ز"}, {"w": "ساهر", "h": "رصد", "l": "س"}, {"w": "سحب", "h": "ونش", "l": "س"}, {"w": "سياحة", "h": "سفر", "l": "س"}, {"w": "شاحنة", "h": "نقل", "l": "ش"}, {"w": "شاصي", "h": "هيكل", "l": "ش"}, {"w": "صدام", "h": "سيارة", "l": "ص"}, {"w": "ضباب", "h": "رؤية", "l": "ض"}, {"w": "طبلون", "h": "عدادات", "l": "ط"}, {"w": "طوارئ", "h": "مخرج", "l": "ط"}, {"w": "عازل", "h": "حراري", "l": "ع"}, {"w": "غيار", "h": "سرعة", "l": "غ"}, {"w": "فرامل", "h": "توقف", "l": "ف"}, {"w": "فلتر", "h": "هواء", "l": "ف"}, {"w": "قير", "h": "سرعات", "l": "ق"}, {"w": "قافلة", "h": "رحلة", "l": "ق"}, {"w": "كشتة", "h": "صحراء", "l": "ك"}, {"w": "كمبرسر", "h": "مكيف", "l": "ك"}, {"w": "لوحة", "h": "سيارة", "l": "ل"}, {"w": "مضيفة", "h": "طيران", "l": "م"}, {"w": "مدرج", "h": "إقلاع", "l": "م"}, {"w": "مقود", "h": "توجيه", "l": "م"}, {"w": "ملاح", "h": "سفينة", "l": "م"}, {"w": "نزول", "h": "هبوط", "l": "ن"}, {"w": "هبوط", "h": "طائرة", "l": "هـ"}, {"w": "ونش", "h": "سحب", "l": "و"}], "hard": [{"w": "إيرباص", "h": "طائرة", "l": "أ"}, {"w": "إنتركولر", "h": "تيربو", "l": "أ"}, {"w": "أيروديناميك", "h": "هواء", "l": "أ"}, {"w": "بوينغ", "h": "طيران", "l": "ب"}, {"w": "بوجي", "h": "شرارة", "l": "ب"}, {"w": "بستم", "h": "محرك", "l": "ب"}, {"w": "تيربو", "h": "عزم", "l": "ت"}, {"w": "تطعيس", "h": "رمال", "l": "ت"}, {"w": "توجيه", "h": "ملاحة", "l": "ت"}, {"w": "جيربوكس", "h": "تروس", "l": "ج"}, {"w": "جغرافي", "h": "إحداثيات", "l": "ج"}, {"w": "جمركة", "h": "استيراد", "l": "ج"}, {"w": "حاقن", "h": "وقود", "l": "ح"}, {"w": "حساس", "h": "أكسجين", "l": "ح"}, {"w": "حوض", "h": "سفن", "l": "ح"}, {"w": "خلوص", "h": "أرضي", "l": "خ"}, {"w": "خانق", "h": "هواء", "l": "خ"}, {"w": "خفر", "h": "سواحل", "l": "خ"}, {"w": "دفرنس", "h": "محور", "l": "د"}, {"w": "دينامو", "h": "شحن", "l": "د"}, {"w": "درفت", "h": "انجراف", "l": "د"}, {"w": "رالي", "h": "صحراء", "l": "ر"}, {"w": "رمان", "h": "بلي", "l": "ر"}, {"w": "رافعة", "h": "إطارات", "l": "ر"}, {"w": "زنبرك", "h": "تعليق", "l": "ز"}, {"w": "سلندر", "h": "أسطوانة", "l": "س"}, {"w": "سوبرتشارج", "h": "قوة", "l": "س"}, {"w": "سيور", "h": "محرك", "l": "س"}, {"w": "شكمان", "h": "عادم", "l": "ش"}, {"w": "شراع", "h": "ملاحة", "l": "ش"}, {"w": "صمام", "h": "محرك", "l": "ص"}, {"w": "ضاغط", "h": "هواء", "l": "ض"}, {"w": "طرمبة", "h": "بنزين", "l": "ط"}, {"w": "طوفان", "h": "بحري", "l": "ط"}, {"w": "عزم", "h": "دوران", "l": "ع"}, {"w": "غمارة", "h": "قيادة", "l": "غ"}, {"w": "فرملة", "h": "مانعة", "l": "ف"}, {"w": "فحمة", "h": "فرامل", "l": "ف"}, {"w": "قمرة", "h": "قيادة", "l": "ق"}, {"w": "قرص", "h": "فرامل", "l": "ق"}, {"w": "كلتش", "h": "قابض", "l": "ك"}, {"w": "كربريتر", "h": "وقود", "l": "ك"}, {"w": "لوجستي", "h": "شحن", "l": "ل"}, {"w": "مكبح", "h": "يدوي", "l": "م"}, {"w": "منطاد", "h": "هواء", "l": "م"}, {"w": "مقطورة", "h": "سحب", "l": "م"}, {"w": "ملاحة", "h": "جوية", "l": "م"}, {"w": "ناقل", "h": "حركة", "l": "ن"}, {"w": "هيدروليك", "h": "رفع", "l": "هـ"}, {"w": "وقوف", "h": "ذاتي", "l": "و"}]}}};
+
+    const CATEGORY_LIST = [
+      { id: "religious", name: "ديني", subtitle: "قرآن وسيرة وفقه وتاريخ", emoji: "🕌", bg: "from-emerald-50 to-teal-100/70", border: "border-emerald-200", badge: "bg-emerald-100 text-emerald-800", count: 150 },
+      { id: "sports", name: "رياضي", subtitle: "كرة قدم وبطولات وألعاب", emoji: "⚽", bg: "from-sky-50 to-blue-100/70", border: "border-sky-200", badge: "bg-sky-100 text-sky-800", count: 150 },
+      { id: "kitchen", name: "مطبخ", subtitle: "أكلات وبهارات وأدوات", emoji: "🍽️", bg: "from-amber-50 to-orange-100/70", border: "border-amber-200", badge: "bg-amber-100 text-amber-800", count: 150 },
+      { id: "general", name: "عامي ومنوّع", subtitle: "ثقافة عامة وحياة يومية", emoji: "✨", bg: "from-violet-50 to-purple-100/70", border: "border-violet-200", badge: "bg-violet-100 text-violet-800", count: 150 },
+      { id: "geography", name: "دول ومعالم", subtitle: "عواصم وبلدان ومعالم", emoji: "🌍", bg: "from-pink-50 to-rose-100/70", border: "border-pink-200", badge: "bg-pink-100 text-pink-800", count: 150 },
+      { id: "heritage", name: "تراث ومجالس", subtitle: "سوالف خليجية وقهوة وبادية", emoji: "⛺", bg: "from-orange-50 to-amber-100/70", border: "border-orange-200", badge: "bg-orange-100 text-orange-800", count: 150 },
+      { id: "science", name: "علوم وفضاء", subtitle: "كواكب واختراعات وطب", emoji: "🚀", bg: "from-indigo-50 to-blue-100/70", border: "border-indigo-200", badge: "bg-indigo-100 text-indigo-800", count: 150 },
+      { id: "animals", name: "حيوانات وطبيعة", subtitle: "كائنات برية وبحرية وطيور", emoji: "🦁", bg: "from-green-50 to-emerald-100/70", border: "border-green-200", badge: "bg-green-100 text-green-800", count: 150 },
+      { id: "history", name: "تاريخ وحضارة", subtitle: "معارك وشخصيات وحضارات", emoji: "🏛️", bg: "from-fuchsia-50 to-purple-100/70", border: "border-fuchsia-200", badge: "bg-fuchsia-100 text-fuchsia-800", count: 150 },
+      { id: "tech", name: "تقنية ومهن", subtitle: "أجهزة وتطبيقات ووظائف", emoji: "💻", bg: "from-teal-50 to-cyan-100/70", border: "border-teal-200", badge: "bg-teal-100 text-teal-800", count: 150 },
+      { id: "literature", name: "أدب وشعر ولغة", subtitle: "شعراء وفصاحة وأمثال وبلاغة", emoji: "📚", bg: "from-rose-50 to-pink-100/70", border: "border-rose-200", badge: "bg-rose-100 text-rose-800", count: 150 },
+      { id: "travel", name: "سيارات وسفر", subtitle: "مركبات وكشتات وطيران ومغامرات", emoji: "🚗", bg: "from-cyan-50 to-sky-100/70", border: "border-cyan-200", badge: "bg-cyan-100 text-cyan-800", count: 150 },
+      { id: "random", name: "عشوائي مشكل", subtitle: "كوكتيل من كل الـ ١٢ تصنيف!", emoji: "🎲", bg: "from-yellow-50 via-amber-50 to-orange-100", border: "border-amber-300", badge: "bg-amber-400 text-slate-950", count: 1800 }
+    ];
+
+    const DIFF_LABELS = {
+      easy: "سهل 🟢",
+      medium: "متوسط 🟡",
+      hard: "صعب 🔴",
+      mixed: "مشكل الصعوبات 🎲"
+    };
+
+    const ROLE_META = {
+      host: {
+        badge: "🎛️ الهوست",
+        summary: "🎛️ واجهة الهوست (تحكم كامل بالحروف والكلمة وأزرار صح/تجاوز/مخالفة مع مزامنة فورية لباقي الجوالات)"
+      },
+      reader: {
+        badge: "📖 قارئ الكلمات",
+        summary: "📖 واجهة قارئ الكلمات (الكلمة والعداد فقط بدون حروف أو أزرار — تتحدث تلقائياً مع الهوست)"
+      },
+      audience: {
+        badge: "📺 شاشة الجمهور",
+        summary: "📺 شاشة الجمهور والمتخمّن (الحروف العشر العشوائية والعداد فقط بدون كشف الكلمة السرية)"
+      }
+    };
+
+    // ==================== WEB AUDIO ENGINE ====================
+    class GameAudio {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+      toggleMute() {
+        this.muted = !this.muted;
+        return this.muted;
+      }
+      playTick(secondsLeft) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const playPulse = (time, freq, dur, gainVal, type = "triangle") => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, time);
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.exponentialRampToValueAtTime(gainVal, time + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(time);
+          osc.stop(time + dur + 0.02);
+        };
+        if (secondsLeft > 15) {
+          const isEven = secondsLeft % 2 === 0;
+          playPulse(now, isEven ? 880 : 740, 0.065, 0.16, "triangle");
+          playPulse(now, isEven ? 1760 : 1480, 0.03, 0.05, "sine");
+        } else if (secondsLeft > 5) {
+          const boost = (15 - secondsLeft) * 24;
+          playPulse(now, 960 + boost, 0.075, 0.22, "sawtooth");
+          playPulse(now + 0.22, 680 + boost * 0.6, 0.05, 0.11, "triangle");
+        } else {
+          const pitch = 1150 + (5 - secondsLeft) * 110;
+          playPulse(now, pitch, 0.12, 0.28, "square");
+          playPulse(now, 140, 0.14, 0.22, "sine");
+          playPulse(now + 0.32, pitch * 0.85, 0.08, 0.16, "triangle");
+        }
+      }
+      playReadyBeep(finalGo = false) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = finalGo ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(finalGo ? 1046.5 : 587.3, now);
+        if (finalGo) osc.frequency.exponentialRampToValueAtTime(1318.5, now + 0.16);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(finalGo ? 0.28 : 0.2, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + (finalGo ? 0.35 : 0.18));
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.4);
+      }
+      playCorrect() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [1046.5, 1318.5, 1567.98].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          const start = now + idx * 0.045;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.24, start + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.36);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.4);
+        });
+      }
+      playPass() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(290, now + 0.14);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      }
+      playFoul() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [155, 162].forEach((freq) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        });
+      }
+      playTimeUp() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [130, 138, 195].forEach((freq) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.linearRampToValueAtTime(freq * 0.92, now + 1.1);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + 0.03);
+          gain.gain.setValueAtTime(0.16, now + 0.85);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 1.3);
+        });
+      }
+      playVictory() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [[523.25,0,0.14],[659.25,0.12,0.14],[783.99,0.24,0.14],[1046.5,0.36,0.55],[783.99,0.52,0.14],[1046.5,0.66,0.7]].forEach(([freq, offset, dur]) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          const t = now + offset;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.24, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.05);
+        });
+      }
+    }
+
+    const audio = new GameAudio();
+
+    // ==================== SEEDED PRNG (FOR 4-DIGIT ROUND CODE SYNC) ====================
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    // ==================== FIREBASE REALTIME DATABASE LIVE SYNC (4-DIGIT ROOM CODE) ====================
+    const FIREBASE_DB_URL = "https://q-146da-default-rtdb.europe-west1.firebasedatabase.app";
+
+    let syncChannel = null;
+    try {
+      if (typeof BroadcastChannel !== "undefined") {
+        syncChannel = new BroadcastChannel("tahaddi_huroof_fb_v1");
+      }
+    } catch (e) {}
+
+    const state = {
+      role: "host", // "host" | "reader" | "audience"
+      roomCode: String(Math.floor(1000 + Math.random() * 9000)),
+      fbReady: false,
+      fbConnecting: false,
+      clientRoomCode: "",
+      clientPollId: null,
+      clientClockId: null,
+      syncSeq: 0,
+      lastSyncSeq: 0,
+      lastPacketAt: 0,
+      selectedCategory: "religious",
+      selectedDifficulty: "easy",
+      mode: "solo",
+      teams: {
+        A: { name: "فريق الصقور", score: 0 },
+        B: { name: "فريق النجوم", score: 0 }
+      },
+      activeTeam: "A",
+      usedWords: new Set(),
+      lastRoundKeys: new Set(),
+      roundDuration: 60,
+      roundItems: [],
+      currentIdx: 0,
+      timeLeft: 60,
+      timerId: null,
+      readyTimerId: null,
+      readyGoTimeoutId: null,
+      isPlaying: false,
+      isPaused: false,
+      isBlurred: false,
+      hintVisible: false,
+      loopedBack: false
+    };
+
+    try {
+      const saved = localStorage.getItem("tahaddi_used_words_v2");
+      if (saved) JSON.parse(saved).forEach(w => state.usedWords.add(w));
+      const savedDur = parseInt(localStorage.getItem("tahaddi_round_duration_v1"), 10);
+      if (Number.isFinite(savedDur) && savedDur >= 5 && savedDur <= 999) {
+        state.roundDuration = savedDur;
+        state.timeLeft = savedDur;
+      }
+    } catch (e) {}
+
+    function persistUsedWords() {
+      try {
+        localStorage.setItem("tahaddi_used_words_v2", JSON.stringify([...state.usedWords]));
+      } catch (e) {}
+    }
+
+    function persistRoundDuration() {
+      try {
+        localStorage.setItem("tahaddi_round_duration_v1", String(state.roundDuration));
+      } catch (e) {}
+    }
+
+    function normalizeDigits(str) {
+      return String(str || "")
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+        .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        .replace(/[^0-9]/g, "")
+        .trim();
+    }
+
+    function roomUrl(code) {
+      return `${FIREBASE_DB_URL}/rooms/${code}.json`;
+    }
+
+    function buildSyncPayload(type) {
+      state.syncSeq++;
+      return {
+        type,
+        syncSeq: state.syncSeq,
+        ts: Date.now(),
+        roomCode: state.roomCode,
+        selectedCategory: state.selectedCategory,
+        selectedDifficulty: state.selectedDifficulty,
+        mode: state.mode,
+        teams: state.teams,
+        activeTeam: state.activeTeam,
+        roundItems: state.roundItems,
+        currentIdx: state.currentIdx,
+        roundDuration: state.roundDuration,
+        timeLeft: state.timeLeft,
+        isPlaying: state.isPlaying,
+        isPaused: state.isPaused,
+        loopedBack: state.loopedBack
+      };
+    }
+
+    function pushFirebaseState(payload, isTick = false) {
+      if (!state.roomCode) return;
+      if (isTick) {
+        fetch(roomUrl(state.roomCode), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "TICK",
+            syncSeq: payload.syncSeq,
+            timeLeft: payload.timeLeft,
+            roundDuration: payload.roundDuration,
+            isPlaying: payload.isPlaying,
+            isPaused: payload.isPaused
+          })
+        }).catch(() => {});
+      } else {
+        fetch(roomUrl(state.roomCode), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      }
+    }
+
+    function broadcastSync(type) {
+      if (state.role !== "host") return;
+      const payload = buildSyncPayload(type);
+      if (syncChannel) {
+        try { syncChannel.postMessage(payload); } catch (e) {}
+      }
+      pushFirebaseState(payload, type === "TICK");
+    }
+
+    async function initFirebaseHostRoom() {
+      if (state.fbReady || state.fbConnecting) return;
+      state.fbConnecting = true;
+      el.hostRoomCodeDisplay.textContent = state.roomCode;
+      el.hostSyncBadge.textContent = "🟡 جاري فتح الغرفة على Firebase...";
+      el.hostSyncBadge.className = "px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-bold";
+      el.retryRoomBtn.classList.add("hidden");
+
+      try {
+        const res = await fetch(roomUrl(state.roomCode), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(buildSyncPayload("ROOM_OPEN"))
+        });
+        if (!res.ok) throw new Error("HTTP_" + res.status);
+        state.fbReady = true;
+        state.fbConnecting = false;
+        el.hostSyncBadge.textContent = "🟢 الغرفة متصلة وجاهزة! أعطِ الكود لقارئ الكلمات";
+        el.hostSyncBadge.className = "px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold";
+        const canShare = window.location.protocol.startsWith("http");
+        el.shareReaderWaBtn.classList.toggle("hidden", !canShare);
+        el.shareAudienceWaBtn.classList.toggle("hidden", !canShare);
+      } catch (e) {
+        state.fbConnecting = false;
+        el.hostSyncBadge.textContent = "⚠️ افتح اللعبة في سفاري/كروم لتفعيل الاتصال بين الجوالات";
+        el.hostSyncBadge.className = "px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-bold";
+        el.retryRoomBtn.classList.remove("hidden");
+      }
+    }
+
+    function stopClientPolling() {
+      if (state.clientPollId) { clearInterval(state.clientPollId); state.clientPollId = null; }
+      if (state.clientClockId) { clearInterval(state.clientClockId); state.clientClockId = null; }
+    }
+
+    function startClientLocalClock() {
+      if (state.clientClockId) clearInterval(state.clientClockId);
+      state.clientClockId = setInterval(() => {
+        if (state.role === "host" || !state.isPlaying || state.isPaused || state.timerId) return;
+        // Only tick locally as a fallback if no fresh Host tick arrived in the last 1.8s
+        if (Date.now() - state.lastPacketAt < 1800) return;
+        if (state.timeLeft > 0) {
+          state.timeLeft--;
+          updateTimerVisuals(state.timeLeft, true);
+        }
+      }, 1000);
+    }
+
+    async function connectClientToFirebase(rawCode) {
+      const code = normalizeDigits(rawCode);
+      el.waitErrorMsg.classList.add("hidden");
+
+      if (code.length !== 4) {
+        el.waitErrorMsg.textContent = "أدخل كود الغرفة المكون من ٤ أرقام (مثال: 4821)";
+        el.waitErrorMsg.classList.remove("hidden");
+        return;
+      }
+
+      stopClientPolling();
+      el.clientSyncBadge.textContent = `🟡 جاري الاتصال بالغرفة (${code})...`;
+      el.clientSyncBadge.className = "px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-bold";
+
+      try {
+        const res = await fetch(roomUrl(code) + "?_t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP_" + res.status);
+        const data = await res.json();
+        if (!data || !data.type) {
+          el.waitErrorMsg.textContent = `لم يتم العثور على غرفة بالكود (${code}) — تأكد أن الهوست فاتح اللعبة!`;
+          el.waitErrorMsg.classList.remove("hidden");
+          el.clientSyncBadge.textContent = "🔴 الكود غير موجود — تحقق من شاشة الهوست";
+          return;
+        }
+
+        state.clientRoomCode = code;
+        state.lastSyncSeq = 0;
+        state.lastPacketAt = 0;
+        el.clientSyncBadge.textContent = `🟢 متصل بغرفة الهوست (${code}) — مزامنة لحظية!`;
+        el.clientSyncBadge.className = "px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold";
+        el.changeRoomBtn.classList.remove("hidden");
+        el.waitConnectedBanner.classList.remove("hidden");
+        el.waitConnectedCode.textContent = code;
+        el.waitConnectForm.classList.add("hidden");
+        showToast(`🟢 تم الاتصال بغرفة الهوست (${code}) بنجاح!`);
+
+        handleIncomingSync(data);
+
+        // Fast 250ms live polling against Firebase Realtime Database!
+        let busy = false;
+        state.clientPollId = setInterval(async () => {
+          if (state.role === "host" || busy) return;
+          busy = true;
+          try {
+            const r = await fetch(roomUrl(code) + "?_t=" + Date.now(), { cache: "no-store" });
+            if (r.ok) {
+              const d = await r.json();
+              if (d && d.type) handleIncomingSync(d);
+            }
+          } catch (e) {}
+          busy = false;
+        }, 250);
+      } catch (e) {
+        el.waitErrorMsg.textContent = "تعذّر الاتصال بالسيرفر — تأكد أنك فاتح اللعبة في سفاري/كروم مع وجود إنترنت.";
+        el.waitErrorMsg.classList.remove("hidden");
+        el.clientSyncBadge.textContent = "🔴 تعذّر الاتصال بـ Firebase";
+      }
+    }
+
+    // ==================== DOM REFS ====================
+    const el = {
+      roleSwitcher: document.getElementById("roleSwitcher"),
+      hostRoomBar: document.getElementById("hostRoomBar"),
+      clientRoomBar: document.getElementById("clientRoomBar"),
+      copyRoomCodeBtn: document.getElementById("copyRoomCodeBtn"),
+      hostRoomCodeDisplay: document.getElementById("hostRoomCodeDisplay"),
+      hostSyncBadge: document.getElementById("hostSyncBadge"),
+      retryRoomBtn: document.getElementById("retryRoomBtn"),
+      shareReaderWaBtn: document.getElementById("shareReaderWaBtn"),
+      shareAudienceWaBtn: document.getElementById("shareAudienceWaBtn"),
+      clientSyncBadge: document.getElementById("clientSyncBadge"),
+      changeRoomBtn: document.getElementById("changeRoomBtn"),
+      viewClientWait: document.getElementById("viewClientWait"),
+      waitRoleIcon: document.getElementById("waitRoleIcon"),
+      waitRoleTitle: document.getElementById("waitRoleTitle"),
+      waitRoleDesc: document.getElementById("waitRoleDesc"),
+      waitConnectedBanner: document.getElementById("waitConnectedBanner"),
+      waitConnectedCode: document.getElementById("waitConnectedCode"),
+      waitConnectForm: document.getElementById("waitConnectForm"),
+      directRoomInput: document.getElementById("directRoomInput"),
+      directConnectBtn: document.getElementById("directConnectBtn"),
+      waitErrorMsg: document.getElementById("waitErrorMsg"),
+      viewLobby: document.getElementById("viewLobby"),
+      viewCategoryDetail: document.getElementById("viewCategoryDetail"),
+      viewGame: document.getElementById("viewGame"),
+      viewSummary: document.getElementById("viewSummary"),
+      categoryGrid: document.getElementById("categoryGrid"),
+      backToCatsBtn: document.getElementById("backToCatsBtn"),
+      detailCatEmoji: document.getElementById("detailCatEmoji"),
+      detailCatCount: document.getElementById("detailCatCount"),
+      detailCatName: document.getElementById("detailCatName"),
+      detailCatSub: document.getElementById("detailCatSub"),
+      detailRoleSummary: document.getElementById("detailRoleSummary"),
+      durationPresets: document.getElementById("durationPresets"),
+      customDurationInput: document.getElementById("customDurationInput"),
+      summaryDurationInput: document.getElementById("summaryDurationInput"),
+      durMinusBtn: document.getElementById("durMinusBtn"),
+      durPlusBtn: document.getElementById("durPlusBtn"),
+      startGameBtnLabel: document.getElementById("startGameBtnLabel"),
+      difficultyGrid: document.getElementById("difficultyGrid"),
+      poolStatusBadge: document.getElementById("poolStatusBadge"),
+      modeSoloBtn: document.getElementById("modeSoloBtn"),
+      modeTeamsBtn: document.getElementById("modeTeamsBtn"),
+      teamSetupPanel: document.getElementById("teamSetupPanel"),
+      teamAInput: document.getElementById("teamAInput"),
+      teamBInput: document.getElementById("teamBInput"),
+      lobbyScoreA: document.getElementById("lobbyScoreA"),
+      lobbyScoreB: document.getElementById("lobbyScoreB"),
+      startGameBtn: document.getElementById("startGameBtn"),
+      resetPoolBtn: document.getElementById("resetPoolBtn"),
+      homeLogoBtn: document.getElementById("homeLogoBtn"),
+      rulesBtn: document.getElementById("rulesBtn"),
+      rulesModal: document.getElementById("rulesModal"),
+      closeRulesBtn: document.getElementById("closeRulesBtn"),
+      rulesGotItBtn: document.getElementById("rulesGotItBtn"),
+      soundToggleBtn: document.getElementById("soundToggleBtn"),
+      soundIcon: document.getElementById("soundIcon"),
+      soundLabel: document.getElementById("soundLabel"),
+      fullscreenBtn: document.getElementById("fullscreenBtn"),
+      // Stage
+      stageRoleBadge: document.getElementById("stageRoleBadge"),
+      stageTeamBadge: document.getElementById("stageTeamBadge"),
+      stageCatBadge: document.getElementById("stageCatBadge"),
+      stageDiffBadge: document.getElementById("stageDiffBadge"),
+      stageScoreChip: document.getElementById("stageScoreChip"),
+      stageSolvedCount: document.getElementById("stageSolvedCount"),
+      pauseBtn: document.getElementById("pauseBtn"),
+      quitRoundBtn: document.getElementById("quitRoundBtn"),
+      timerRing: document.getElementById("timerRing"),
+      timerNumber: document.getElementById("timerNumber"),
+      wordPanel: document.getElementById("wordPanel"),
+      currentLetterPill: document.getElementById("currentLetterPill"),
+      readerModePill: document.getElementById("readerModePill"),
+      currentLetterBadge: document.getElementById("currentLetterBadge"),
+      wordDisplay: document.getElementById("wordDisplay"),
+      toggleHintBtn: document.getElementById("toggleHintBtn"),
+      privacyBlurBtn: document.getElementById("privacyBlurBtn"),
+      hintBox: document.getElementById("hintBox"),
+      hintText: document.getElementById("hintText"),
+      loopNotice: document.getElementById("loopNotice"),
+      readerSyncFooter: document.getElementById("readerSyncFooter"),
+      audiencePanel: document.getElementById("audiencePanel"),
+      audienceBigLetter: document.getElementById("audienceBigLetter"),
+      lettersSection: document.getElementById("lettersSection"),
+      lettersBar: document.getElementById("lettersBar"),
+      remainingLettersInfo: document.getElementById("remainingLettersInfo"),
+      hostControlsSection: document.getElementById("hostControlsSection"),
+      btnCorrect: document.getElementById("btnCorrect"),
+      btnPass: document.getElementById("btnPass"),
+      btnFoul: document.getElementById("btnFoul"),
+      readyOverlay: document.getElementById("readyOverlay"),
+      readyTeamLabel: document.getElementById("readyTeamLabel"),
+      readyCountNum: document.getElementById("readyCountNum"),
+      pauseOverlay: document.getElementById("pauseOverlay"),
+      resumeBtn: document.getElementById("resumeBtn"),
+      panicOverlay: document.getElementById("panicOverlay"),
+      actionFlash: document.getElementById("actionFlash"),
+      // Summary
+      summaryEmoji: document.getElementById("summaryEmoji"),
+      summaryTitle: document.getElementById("summaryTitle"),
+      summarySubtitle: document.getElementById("summarySubtitle"),
+      sumSolved: document.getElementById("sumSolved"),
+      sumTimeLeft: document.getElementById("sumTimeLeft"),
+      sumPoints: document.getElementById("sumPoints"),
+      summaryTeamBoard: document.getElementById("summaryTeamBoard"),
+      sumTeamAName: document.getElementById("sumTeamAName"),
+      sumTeamAScore: document.getElementById("sumTeamAScore"),
+      sumTeamBName: document.getElementById("sumTeamBName"),
+      sumTeamBScore: document.getElementById("sumTeamBScore"),
+      summaryWordsGrid: document.getElementById("summaryWordsGrid"),
+      nextRoundBtn: document.getElementById("nextRoundBtn"),
+      backLobbyBtn: document.getElementById("backLobbyBtn"),
+      toast: document.getElementById("toast")
+    };
+
+    function toArabicDigits(n) {
+      return String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.style.opacity = "1";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.toast.style.opacity = "0"; }, 2600);
+    }
+
+    function flashScreen(color) {
+      el.actionFlash.style.background = color;
+      el.actionFlash.style.opacity = "0.18";
+      setTimeout(() => { el.actionFlash.style.opacity = "0"; }, 180);
+    }
+
+    // ==================== RANDOM 10-LETTER PICKER (NON-ALPHABETICAL!) ====================
+    function getPool(catId, diff) {
+      const catIds = catId === "random" ? Object.keys(CATEGORIES) : [catId];
+      const diffs = diff === "mixed" ? ["easy", "medium", "hard"] : [diff];
+      const list = [];
+      catIds.forEach(cid => {
+        const cat = CATEGORIES[cid];
+        diffs.forEach(d => {
+          cat.levels[d].forEach(item => {
+            list.push({ ...item, catName: cat.name, diff: d, key: cid + ":" + item.w });
+          });
+        });
+      });
+      return list;
+    }
+
+    function pickTenRandomWords(catId, diff, explicitSeed = null) {
+      const fullPool = getPool(catId, diff);
+      let poolToUse;
+      let rng;
+
+      if (explicitSeed !== null) {
+        // Deterministic pick from fullPool so 2 devices with same code get IDENTICAL 10 words in IDENTICAL random order!
+        rng = mulberry32(explicitSeed);
+        poolToUse = fullPool.slice();
+      } else {
+        let unused = fullPool.filter(item => !state.usedWords.has(item.key) && !state.lastRoundKeys.has(item.key));
+        const distinctUnusedLetters = new Set(unused.map(i => i.l));
+        if (distinctUnusedLetters.size < 10) {
+          // Reset pool for this category/difficulty EXCEPT the immediately previous round's 10 words
+          fullPool.forEach(item => {
+            if (!state.lastRoundKeys.has(item.key)) state.usedWords.delete(item.key);
+          });
+          persistUsedWords();
+          unused = fullPool.filter(item => !state.lastRoundKeys.has(item.key));
+          if (new Set(unused.map(i => i.l)).size < 10) {
+            unused = fullPool.slice();
+          }
+          showToast("🔄 اكتملت أسئلة هذا القسم! تم تجديد الأسئلة مع استبعاد كلمات الجولة السابقة");
+        }
+        state.roundCode = Math.floor(1000 + Math.random() * 9000);
+        rng = mulberry32(state.roundCode + Date.now() % 100000);
+        poolToUse = unused;
+      }
+
+      // Group by first letter
+      const byLetter = {};
+      poolToUse.forEach(item => {
+        if (!byLetter[item.l]) byLetter[item.l] = [];
+        byLetter[item.l].push(item);
+      });
+
+      const shuffleWithRng = arr => {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      };
+
+      const letterEntries = Object.keys(byLetter).map(l => ({
+        letter: l,
+        items: shuffleWithRng(byLetter[l]),
+        rand: rng()
+      }));
+
+      // Prioritize letters with highest count when drawing from unplayed pool, else pure random
+      if (explicitSeed === null) {
+        letterEntries.sort((a, b) => (b.items.length - a.items.length) || (a.rand - b.rand));
+      } else {
+        letterEntries.sort((a, b) => a.rand - b.rand);
+      }
+
+      const chosen = letterEntries.slice(0, 10);
+      // SHUFFLE the 10 chosen letters into RANDOM order (NOT alphabetical!)
+      shuffleWithRng(chosen);
+
+      const newLastKeys = new Set();
+      const round = chosen.map(entry => {
+        const picked = entry.items[0];
+        newLastKeys.add(picked.key);
+        if (explicitSeed === null) state.usedWords.add(picked.key);
+        return {
+          w: picked.w,
+          h: picked.h,
+          l: picked.l,
+          catName: picked.catName,
+          status: "pending"
+        };
+      });
+      if (explicitSeed === null) {
+        state.lastRoundKeys = newLastKeys;
+        persistUsedWords();
+      }
+      return round;
+    }
+
+    // ==================== 3-INTERFACE APPLICATION (HOST / READER / AUDIENCE) ====================
+    function applyRoleUI() {
+      el.roleSwitcher.querySelectorAll("button[data-role]").forEach(btn => {
+        const r = btn.getAttribute("data-role");
+        btn.classList.remove("active-host", "active-reader", "active-audience");
+        if (r === state.role) btn.classList.add("active-" + r);
+      });
+
+      el.hostRoomBar.classList.toggle("hidden", state.role !== "host");
+      el.clientRoomBar.classList.toggle("hidden", state.role === "host");
+      el.pauseBtn.classList.toggle("hidden", state.role !== "host");
+      el.detailRoleSummary.textContent = ROLE_META[state.role].summary;
+      el.stageRoleBadge.textContent = ROLE_META[state.role].badge;
+      const sumDurBox = document.getElementById("summaryDurationBox");
+      if (sumDurBox) sumDurBox.classList.toggle("hidden", state.role !== "host");
+      if (el.nextRoundBtn) el.nextRoundBtn.classList.toggle("hidden", state.role !== "host");
+
+      if (state.role === "host") {
+        el.stageRoleBadge.className = "px-3 py-1 rounded-xl bg-blue-600 text-white text-xs font-extrabold";
+        el.wordPanel.classList.remove("hidden");
+        el.currentLetterPill.classList.remove("hidden");
+        el.readerModePill.classList.add("hidden");
+        el.readerSyncFooter.classList.add("hidden");
+        el.audiencePanel.classList.add("hidden");
+        el.lettersSection.classList.remove("hidden");
+        el.hostControlsSection.classList.remove("hidden");
+        el.stageScoreChip.classList.remove("hidden");
+        initFirebaseHostRoom();
+      } else if (state.role === "reader") {
+        // VIEW 2: Reader — ONLY word + timer (ZERO letters, ZERO صح/تجاوز/مخالفة, ZERO التالي/السابق!)
+        el.stageRoleBadge.className = "px-3 py-1 rounded-xl bg-amber-500 text-white text-xs font-extrabold";
+        el.wordPanel.classList.remove("hidden");
+        el.currentLetterPill.classList.add("hidden");
+        el.readerModePill.classList.remove("hidden");
+        el.readerSyncFooter.classList.remove("hidden");
+        el.audiencePanel.classList.add("hidden");
+        el.lettersSection.classList.add("hidden");
+        el.hostControlsSection.classList.add("hidden");
+        el.stageScoreChip.classList.add("hidden");
+        el.waitRoleIcon.textContent = "📖";
+        el.waitRoleTitle.textContent = "واجهة قارئ الكلمات";
+        el.waitRoleDesc.textContent = "أدخل كود الغرفة (٤ أرقام) الظاهر على جوال الهوست؛ وستظهر لك الكلمة تلقائياً وتنتقل للتالية فور ضغط الهوست «صح!» أو «تجاوز».";
+      } else {
+        // VIEW 3: Audience / TV — ONLY 10 random letters + active letter + timer (ZERO secret word!)
+        el.stageRoleBadge.className = "px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-extrabold";
+        el.wordPanel.classList.add("hidden");
+        el.audiencePanel.classList.remove("hidden");
+        el.lettersSection.classList.remove("hidden");
+        el.hostControlsSection.classList.add("hidden");
+        el.stageScoreChip.classList.remove("hidden");
+        el.waitRoleIcon.textContent = "📺";
+        el.waitRoleTitle.textContent = "شاشة الجمهور والمتخمّن";
+        el.waitRoleDesc.textContent = "أدخل كود الغرفة (٤ أرقام) الظاهر على جوال الهوست لتظهر الحروف العشرة العشوائية والعداد لحظياً بدون كشف الكلمة السرية.";
+      }
+    }
+
+    function switchView(name) {
+      el.viewClientWait.classList.toggle("hidden", name !== "wait");
+      el.viewLobby.classList.toggle("hidden", name !== "lobby");
+      el.viewCategoryDetail.classList.toggle("hidden", name !== "detail");
+      el.viewGame.classList.toggle("hidden", name !== "game");
+      el.viewSummary.classList.toggle("hidden", name !== "summary");
+      if (name !== "game") el.panicOverlay.className = "";
+    }
+
+    function renderCategories() {
+      el.categoryGrid.innerHTML = "";
+
+      CATEGORY_LIST.forEach(cat => {
+        // Lobby card
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-card rounded-2xl p-4 text-right bg-gradient-to-br ${cat.bg} border-2 ${cat.border} flex flex-col justify-between gap-3 shadow-sm`;
+        btn.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-12 h-12 rounded-2xl bg-white/90 border border-white shadow-sm flex items-center justify-center text-2xl">
+              ${cat.emoji}
+            </div>
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full ${cat.badge}">
+              ${toArabicDigits(cat.count)} سؤال
+            </span>
+          </div>
+          <div>
+            <div class="font-black text-base sm:text-lg text-slate-900">${cat.name}</div>
+            <div class="text-xs text-slate-600 font-medium mt-0.5 leading-snug">${cat.subtitle}</div>
+          </div>
+          <div class="text-[11px] font-extrabold text-blue-700 flex items-center justify-between pt-1 border-t border-black/5">
+            <span>اختر الصعوبة</span>
+            <span>←</span>
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          audio.init();
+          openCategoryDetail(cat.id);
+        });
+        el.categoryGrid.appendChild(btn);
+
+
+      });
+    }
+
+    function openCategoryDetail(catId) {
+      state.selectedCategory = catId;
+      const cat = CATEGORY_LIST.find(c => c.id === catId);
+      el.detailCatEmoji.textContent = cat.emoji;
+      el.detailCatName.textContent = cat.name;
+      el.detailCatSub.textContent = cat.subtitle;
+      el.detailCatCount.textContent = `${toArabicDigits(cat.count)} سؤال`;
+      renderDifficulties();
+      applyRoleUI();
+      switchView("detail");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderDifficulties() {
+      el.difficultyGrid.querySelectorAll("button[data-diff]").forEach(btn => {
+        const d = btn.getAttribute("data-diff");
+        btn.classList.remove("selected-easy", "selected-medium", "selected-hard", "selected-mixed");
+        if (d === state.selectedDifficulty) btn.classList.add("selected-" + d);
+      });
+      updatePoolBadge();
+    }
+
+    function updatePoolBadge() {
+      const fullPool = getPool(state.selectedCategory, state.selectedDifficulty);
+      const unusedCount = fullPool.filter(i => !state.usedWords.has(i.key)).length;
+      el.poolStatusBadge.textContent = `${toArabicDigits(unusedCount)} من ${toArabicDigits(fullPool.length)} سؤال`;
+    }
+
+    function updateTeamLobbyUI() {
+      el.lobbyScoreA.textContent = `${toArabicDigits(state.teams.A.score)} نقطة`;
+      el.lobbyScoreB.textContent = `${toArabicDigits(state.teams.B.score)} نقطة`;
+      if (state.mode === "teams") {
+        el.teamSetupPanel.classList.remove("hidden");
+        el.modeTeamsBtn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-400 text-slate-950 shadow";
+        el.modeSoloBtn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white/15 text-white hover:bg-white/25";
+      } else {
+        el.teamSetupPanel.classList.add("hidden");
+        el.modeSoloBtn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-400 text-slate-950 shadow";
+        el.modeTeamsBtn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white/15 text-white hover:bg-white/25";
+      }
+    }
+
+    // ==================== GAMEPLAY ENGINE ====================
+    function stopAllTimers() {
+      if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+      if (state.readyTimerId) { clearInterval(state.readyTimerId); state.readyTimerId = null; }
+      if (state.readyGoTimeoutId) { clearTimeout(state.readyGoTimeoutId); state.readyGoTimeoutId = null; }
+    }
+
+    function startNewRound(explicitSeed = null) {
+      audio.init();
+      stopAllTimers();
+
+      state.teams.A.name = el.teamAInput.value.trim() || "فريق الصقور";
+      state.teams.B.name = el.teamBInput.value.trim() || "فريق النجوم";
+
+      if (explicitSeed !== null) state.roundCode = explicitSeed;
+      state.roundItems = pickTenRandomWords(state.selectedCategory, state.selectedDifficulty, explicitSeed);
+      updatePoolBadge();
+      state.currentIdx = 0;
+      state.timeLeft = state.roundDuration;
+      state.isPlaying = false;
+      state.isPaused = false;
+      state.isBlurred = false;
+      state.hintVisible = false;
+      state.loopedBack = false;
+
+      const catMeta = CATEGORY_LIST.find(c => c.id === state.selectedCategory);
+      el.stageCatBadge.textContent = `${catMeta.emoji} ${catMeta.name}`;
+      el.stageDiffBadge.textContent = DIFF_LABELS[state.selectedDifficulty];
+
+      if (state.mode === "teams") {
+        const t = state.teams[state.activeTeam];
+        el.stageTeamBadge.textContent = `دور: ${t.name}`;
+        el.stageTeamBadge.classList.remove("hidden");
+        el.readyTeamLabel.textContent = `دور ${t.name}`;
+      } else {
+        el.stageTeamBadge.classList.add("hidden");
+        el.readyTeamLabel.textContent = "";
+      }
+
+      el.pauseOverlay.classList.add("hidden");
+      el.loopNotice.classList.add("hidden");
+      el.wordDisplay.classList.remove("word-blur");
+      el.privacyBlurBtn.textContent = "👁 إخفاء";
+
+      applyRoleUI();
+      switchView("game");
+      renderStage();
+      updateTimerVisuals(state.timeLeft, false);
+      broadcastSync("ROUND_START");
+
+      // 3-2-1 Ready Countdown
+      let count = 3;
+      el.readyOverlay.classList.remove("hidden");
+      el.readyCountNum.textContent = toArabicDigits(count);
+      audio.playReadyBeep(false);
+
+      state.readyTimerId = setInterval(() => {
+        count--;
+        if (count > 0) {
+          el.readyCountNum.textContent = toArabicDigits(count);
+          el.readyCountNum.classList.remove("count-zoom");
+          void el.readyCountNum.offsetWidth;
+          el.readyCountNum.classList.add("count-zoom");
+          audio.playReadyBeep(false);
+        } else {
+          clearInterval(state.readyTimerId);
+          state.readyTimerId = null;
+          el.readyCountNum.textContent = "انطلق!";
+          audio.playReadyBeep(true);
+          state.readyGoTimeoutId = setTimeout(() => {
+            state.readyGoTimeoutId = null;
+            el.readyOverlay.classList.add("hidden");
+            beginClock();
+          }, 350);
+        }
+      }, 750);
+    }
+
+    function beginClock() {
+      stopAllTimers();
+      state.isPlaying = true;
+      state.isPaused = false;
+      audio.playTick(state.timeLeft);
+      broadcastSync("STATE_UPDATE");
+
+      state.timerId = setInterval(() => {
+        if (!state.isPlaying || state.isPaused) return;
+        state.timeLeft--;
+        if (state.timeLeft <= 0) {
+          state.timeLeft = 0;
+          updateTimerVisuals(0, true);
+          audio.playTimeUp();
+          finishRound(false);
+        } else {
+          updateTimerVisuals(state.timeLeft, true);
+          audio.playTick(state.timeLeft);
+          broadcastSync("TICK");
+        }
+      }, 1000);
+    }
+
+    function updateDurationUI() {
+      const dur = state.roundDuration;
+      if (el.customDurationInput && document.activeElement !== el.customDurationInput) {
+        el.customDurationInput.value = String(dur);
+      }
+      if (el.summaryDurationInput && document.activeElement !== el.summaryDurationInput) {
+        el.summaryDurationInput.value = String(dur);
+      }
+      if (el.startGameBtnLabel) {
+        el.startGameBtnLabel.textContent = `ابدأ الجولة الآن (${toArabicDigits(dur)} ثانية)`;
+      }
+      if (el.durationPresets) {
+        el.durationPresets.querySelectorAll("button[data-dur]").forEach(btn => {
+          const v = parseInt(btn.getAttribute("data-dur"), 10);
+          if (v === dur) {
+            btn.className = "dur-preset-btn px-3 py-1.5 rounded-xl bg-blue-600 border border-blue-600 text-white text-xs font-extrabold transition";
+          } else {
+            btn.className = "dur-preset-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:border-blue-400 transition";
+          }
+        });
+      }
+    }
+
+    function setRoundDuration(rawVal, clampNow = true) {
+      const cleaned = normalizeDigits(rawVal);
+      if (!cleaned) return;
+      let num = parseInt(cleaned, 10);
+      if (!Number.isFinite(num)) return;
+      if (clampNow) num = Math.max(5, Math.min(999, num));
+      else if (num > 999) num = 999;
+      if (num >= 5) {
+        state.roundDuration = num;
+        persistRoundDuration();
+      }
+      updateDurationUI();
+    }
+
+    function updateTimerVisuals(sec, animate) {
+      el.timerNumber.textContent = sec;
+      const totalDur = Math.max(1, state.roundDuration || 60);
+      const ratio = Math.max(0, Math.min(1, sec / totalDur));
+      const circumference = 326.72;
+      el.timerRing.style.strokeDashoffset = circumference * (1 - ratio);
+
+      if (animate) {
+        el.timerNumber.classList.remove("tick-bounce");
+        void el.timerNumber.offsetWidth;
+        el.timerNumber.classList.add("tick-bounce");
+      }
+
+      const sizeClass = sec >= 100 ? "text-4xl sm:text-5xl" : "text-5xl sm:text-6xl";
+      if (sec <= 5 && sec > 0) {
+        el.timerRing.style.stroke = "#E11D48";
+        el.timerNumber.className = `${sizeClass} font-black text-rose-600 tabular-nums leading-none`;
+        el.panicOverlay.className = "critical";
+      } else if (sec <= 15 && sec > 5) {
+        el.timerRing.style.stroke = "#F59E0B";
+        el.timerNumber.className = `${sizeClass} font-black text-amber-600 tabular-nums leading-none`;
+        el.panicOverlay.className = "warn";
+      } else {
+        el.timerRing.style.stroke = "#2563EB";
+        el.timerNumber.className = `${sizeClass} font-black text-blue-700 tabular-nums leading-none`;
+        el.panicOverlay.className = "";
+      }
+    }
+
+    function renderStage() {
+      const current = state.roundItems[state.currentIdx];
+      const solvedCount = state.roundItems.filter(i => i.status === "solved").length;
+      const openCount = state.roundItems.filter(i => i.status === "pending" || i.status === "skipped").length;
+
+      el.stageSolvedCount.textContent = toArabicDigits(solvedCount);
+      el.remainingLettersInfo.textContent = `المتبقي: ${toArabicDigits(openCount)} حروف`;
+
+      if (current) {
+        el.currentLetterBadge.textContent = current.l;
+        el.audienceBigLetter.textContent = current.l;
+        el.wordDisplay.textContent = current.w;
+        el.wordDisplay.classList.remove("word-pop");
+        void el.wordDisplay.offsetWidth;
+        el.wordDisplay.classList.add("word-pop");
+
+        el.hintText.textContent = current.h;
+        el.hintBox.classList.toggle("hidden", !state.hintVisible);
+
+      }
+
+      // Render 10 random letter tiles (used in Host & Audience)
+      el.lettersBar.innerHTML = "";
+      state.roundItems.forEach((item, idx) => {
+        const tile = document.createElement("div");
+        let cls = "letter-tile h-12 sm:h-14 text-xl sm:text-2xl";
+        if (idx === state.currentIdx && (item.status === "pending" || item.status === "skipped")) {
+          cls += " active";
+        } else if (item.status === "solved") {
+          cls += " solved";
+        } else if (item.status === "skipped") {
+          cls += " skipped";
+        } else if (item.status === "forfeited") {
+          cls += " forfeited";
+        }
+        tile.className = cls;
+        tile.textContent = item.l;
+
+        if (item.status === "solved") {
+          const m = document.createElement("span");
+          m.className = "absolute top-0.5 right-1 text-[10px] font-black";
+          m.textContent = "✓";
+          tile.appendChild(m);
+        } else if (item.status === "skipped") {
+          const m = document.createElement("span");
+          m.className = "absolute top-0.5 right-1 text-[10px] font-black";
+          m.textContent = "↺";
+          tile.appendChild(m);
+        } else if (item.status === "forfeited") {
+          const m = document.createElement("span");
+          m.className = "absolute top-0.5 right-1 text-[10px] font-black";
+          m.textContent = "✕";
+          tile.appendChild(m);
+        }
+        el.lettersBar.appendChild(tile);
+      });
+
+    }
+
+    function advanceToNextLetter() {
+      state.hintVisible = false;
+      const items = state.roundItems;
+      for (let i = state.currentIdx + 1; i < items.length; i++) {
+        if (items[i].status === "pending") {
+          state.currentIdx = i;
+          renderStage();
+          broadcastSync("STATE_UPDATE");
+          return;
+        }
+      }
+      for (let i = state.currentIdx + 1; i < items.length; i++) {
+        if (items[i].status === "skipped") {
+          state.currentIdx = i;
+          renderStage();
+          broadcastSync("STATE_UPDATE");
+          return;
+        }
+      }
+      for (let i = 0; i <= state.currentIdx; i++) {
+        if (items[i].status === "skipped" || items[i].status === "pending") {
+          state.currentIdx = i;
+          if (!state.loopedBack) {
+            state.loopedBack = true;
+            el.loopNotice.classList.remove("hidden");
+          }
+          renderStage();
+          broadcastSync("STATE_UPDATE");
+          return;
+        }
+      }
+      finishRound(items.every(i => i.status === "solved"));
+    }
+
+    function handleCorrect() {
+      if (!state.isPlaying || state.isPaused || state.role !== "host") return;
+      state.roundItems[state.currentIdx].status = "solved";
+      audio.playCorrect();
+      flashScreen("#10B981");
+      advanceToNextLetter();
+    }
+
+    function handlePass() {
+      if (!state.isPlaying || state.isPaused || state.role !== "host") return;
+      state.roundItems[state.currentIdx].status = "skipped";
+      audio.playPass();
+      flashScreen("#F59E0B");
+      advanceToNextLetter();
+    }
+
+    function handleFoul() {
+      if (!state.isPlaying || state.isPaused || state.role !== "host") return;
+      state.roundItems[state.currentIdx].status = "forfeited";
+      audio.playFoul();
+      flashScreen("#E11D48");
+      advanceToNextLetter();
+    }
+
+    function finishRound(perfectWin) {
+      state.isPlaying = false;
+      stopAllTimers();
+      el.panicOverlay.className = "";
+
+      const solved = state.roundItems.filter(i => i.status === "solved").length;
+      const totalPoints = solved * 100 + (perfectWin ? state.timeLeft * 10 + 500 : 0);
+
+      if (state.mode === "teams" && state.role !== "audience") {
+        state.teams[state.activeTeam].score += totalPoints;
+      }
+
+      broadcastSync("ROUND_END");
+
+      if (perfectWin) {
+        audio.playVictory();
+        el.summaryEmoji.textContent = "👑";
+        el.summaryTitle.textContent = "أبطال! خلّصتوا الحروف العشرة!";
+        el.summarySubtitle.textContent = `أداء خرافي! بقي ${toArabicDigits(state.timeLeft)} ثانية مع بونص الفوز الكامل (+٥٠٠ نقطة).`;
+        if (typeof confetti === "function") {
+          confetti({ particleCount: 110, spread: 80, origin: { y: 0.6 }, colors: ["#2563EB", "#F59E0B", "#10B981", "#EC4899"] });
+        }
+      } else if (solved >= 7) {
+        el.summaryEmoji.textContent = "🔥";
+        el.summaryTitle.textContent = "أداء ناري وقريب جداً!";
+        el.summarySubtitle.textContent = `جبتوا ${toArabicDigits(solved)} من ١٠ كلمات!`;
+      } else {
+        el.summaryEmoji.textContent = "⏱️";
+        el.summaryTitle.textContent = "انتهى الوقت!";
+        el.summarySubtitle.textContent = `تم تخمين ${toArabicDigits(solved)} من أصل ١٠ كلمات في ${toArabicDigits(state.roundDuration)} ثانية.`;
+      }
+
+      el.sumSolved.textContent = `${toArabicDigits(solved)} / ١٠`;
+      el.sumTimeLeft.textContent = toArabicDigits(state.timeLeft);
+      el.sumPoints.textContent = toArabicDigits(totalPoints);
+
+      if (state.mode === "teams") {
+        el.summaryTeamBoard.classList.remove("hidden");
+        el.sumTeamAName.textContent = state.teams.A.name;
+        el.sumTeamAScore.textContent = `${toArabicDigits(state.teams.A.score)} نقطة`;
+        el.sumTeamBName.textContent = state.teams.B.name;
+        el.sumTeamBScore.textContent = `${toArabicDigits(state.teams.B.score)} نقطة`;
+        state.activeTeam = state.activeTeam === "A" ? "B" : "A";
+        el.nextRoundBtn.textContent = `⚡ الجولة التالية (دور ${state.teams[state.activeTeam].name})`;
+      } else {
+        el.summaryTeamBoard.classList.add("hidden");
+        el.nextRoundBtn.textContent = "⚡ الجولة التالية (١٠ كلمات جديدة)";
+      }
+
+      el.summaryWordsGrid.innerHTML = "";
+      state.roundItems.forEach(item => {
+        const card = document.createElement("div");
+        let cls = "border-slate-200 bg-slate-50";
+        let badge = "⏱ لم يُحل";
+        let bCls = "text-slate-500";
+        if (item.status === "solved") {
+          cls = "border-emerald-300 bg-emerald-50";
+          badge = "✓ صح";
+          bCls = "text-emerald-700";
+        } else if (item.status === "forfeited") {
+          cls = "border-rose-300 bg-rose-50";
+          badge = "✕ مخالفة";
+          bCls = "text-rose-700";
+        } else if (item.status === "skipped") {
+          cls = "border-amber-300 bg-amber-50";
+          badge = "⏭ متجاوز";
+          bCls = "text-amber-700";
+        }
+        card.className = `rounded-xl p-2.5 border ${cls} text-center space-y-1`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-black">${item.l}</span>
+            <span class="${bCls}">${badge}</span>
+          </div>
+          <div class="font-black text-base text-slate-900">${item.w}</div>
+        `;
+        el.summaryWordsGrid.appendChild(card);
+      });
+
+      updatePoolBadge();
+      updateTeamLobbyUI();
+      switchView("summary");
+    }
+
+    // ==================== UNIFIED LIVE SYNC HANDLER (FIREBASE + BROADCASTCHANNEL) ====================
+    function handleIncomingSync(msg) {
+      if (state.role === "host" || !msg || !msg.type) return;
+      const incomingSeq = typeof msg.syncSeq === "number" ? msg.syncSeq : 0;
+      if (incomingSeq && incomingSeq <= state.lastSyncSeq && msg.type !== "ROUND_START") return;
+      if (incomingSeq) state.lastSyncSeq = incomingSeq;
+      state.lastPacketAt = Date.now();
+
+      if (msg.type === "ROOM_OPEN" || msg.type === "LOBBY_RETURN") {
+        state.isPlaying = false;
+        if (state.clientClockId) { clearInterval(state.clientClockId); state.clientClockId = null; }
+        switchView("wait");
+        return;
+      }
+
+      stopAllTimers();
+      const prevIdx = state.currentIdx;
+      if (msg.selectedCategory) state.selectedCategory = msg.selectedCategory;
+      if (msg.selectedDifficulty) state.selectedDifficulty = msg.selectedDifficulty;
+      if (msg.mode) state.mode = msg.mode;
+      if (msg.teams) state.teams = msg.teams;
+      if (msg.activeTeam) state.activeTeam = msg.activeTeam;
+      if (Array.isArray(msg.roundItems)) state.roundItems = msg.roundItems;
+      if (typeof msg.currentIdx === "number") state.currentIdx = msg.currentIdx;
+
+      state.roundDuration = msg.roundDuration || state.roundDuration || 60;
+      // Use exact Host timeLeft directly — ZERO cross-device Date.now() clock-skew!
+      state.timeLeft = Math.max(0, typeof msg.timeLeft === "number" ? msg.timeLeft : state.roundDuration);
+      state.isPlaying = !!msg.isPlaying;
+      state.isPaused = !!msg.isPaused;
+      state.loopedBack = !!msg.loopedBack;
+      if (prevIdx !== state.currentIdx) state.hintVisible = false;
+
+      const catMeta = CATEGORY_LIST.find(c => c.id === state.selectedCategory);
+      if (catMeta) el.stageCatBadge.textContent = `${catMeta.emoji} ${catMeta.name}`;
+      el.stageDiffBadge.textContent = DIFF_LABELS[state.selectedDifficulty] || "";
+      el.pauseOverlay.classList.toggle("hidden", !state.isPaused);
+      el.readyOverlay.classList.add("hidden");
+
+      applyRoleUI();
+      if (msg.type === "ROUND_END") {
+        if (state.clientClockId) { clearInterval(state.clientClockId); state.clientClockId = null; }
+        finishRound(state.roundItems.every(i => i.status === "solved"));
+      } else {
+        switchView("game");
+        renderStage();
+        updateTimerVisuals(state.timeLeft, true);
+        if (state.isPlaying && !state.isPaused) startClientLocalClock();
+        else if (state.clientClockId) { clearInterval(state.clientClockId); state.clientClockId = null; }
+      }
+    }
+
+    if (syncChannel) {
+      syncChannel.onmessage = (ev) => handleIncomingSync(ev.data);
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    function copyTextSafe(text) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    }
+
+    function shareRoleViaWhatsApp(targetRole) {
+      const base = window.location.origin + window.location.pathname;
+      const joinUrl = `${base}?role=${targetRole}&room=${state.roomCode}`;
+      const label = targetRole === "reader" ? "قارئ الكلمات 📖" : "شاشة الجمهور 📺";
+      const text = `ادخل معنا لعبة تحدي الحروف العشرة بدور (${label}) — كود الغرفة: ${state.roomCode}\n${joinUrl}`;
+      copyTextSafe(joinUrl);
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      showToast("تم فتح الواتساب ونسخ رابط الدخول التلقائي!");
+    }
+
+    el.shareReaderWaBtn.addEventListener("click", () => shareRoleViaWhatsApp("reader"));
+    el.shareAudienceWaBtn.addEventListener("click", () => shareRoleViaWhatsApp("audience"));
+
+    el.copyRoomCodeBtn.addEventListener("click", () => {
+      copyTextSafe(state.roomCode);
+      showToast(`تم نسخ كود الغرفة (${state.roomCode})! أعطه لجوال قارئ الكلمات.`);
+    });
+
+    el.retryRoomBtn.addEventListener("click", () => {
+      state.fbReady = false;
+      state.fbConnecting = false;
+      initFirebaseHostRoom();
+    });
+
+    el.directConnectBtn.addEventListener("click", () => {
+      connectClientToFirebase(el.directRoomInput.value);
+    });
+
+    el.directRoomInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") connectClientToFirebase(el.directRoomInput.value);
+    });
+
+    el.changeRoomBtn.addEventListener("click", () => {
+      stopClientPolling();
+      state.clientRoomCode = "";
+      el.waitConnectedBanner.classList.add("hidden");
+      el.waitConnectForm.classList.remove("hidden");
+      el.changeRoomBtn.classList.add("hidden");
+      el.directRoomInput.value = "";
+      switchView("wait");
+    });
+
+    el.roleSwitcher.querySelectorAll("button[data-role]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        audio.init();
+        const nextRole = btn.getAttribute("data-role");
+        state.role = nextRole;
+        applyRoleUI();
+        if (state.role === "host") {
+          stopClientPolling();
+          if (el.viewGame.classList.contains("hidden")) switchView("lobby");
+          else renderStage();
+        } else {
+          if (state.isPlaying && state.roundItems.length > 0) {
+            switchView("game");
+            renderStage();
+          } else {
+            switchView("wait");
+          }
+        }
+        showToast(`تم التبديل إلى: ${ROLE_META[state.role].badge}`);
+      });
+    });
+
+    el.backToCatsBtn.addEventListener("click", () => switchView("lobby"));
+
+    el.difficultyGrid.querySelectorAll("button[data-diff]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        audio.init();
+        state.selectedDifficulty = btn.getAttribute("data-diff");
+        renderDifficulties();
+      });
+    });
+
+    el.modeSoloBtn.addEventListener("click", () => { state.mode = "solo"; updateTeamLobbyUI(); });
+    el.modeTeamsBtn.addEventListener("click", () => { state.mode = "teams"; updateTeamLobbyUI(); });
+
+    el.startGameBtn.addEventListener("click", () => startNewRound(null));
+    el.nextRoundBtn.addEventListener("click", () => startNewRound(null));
+
+    el.resetPoolBtn.addEventListener("click", () => {
+      state.usedWords.clear();
+      state.lastRoundKeys.clear();
+      persistUsedWords();
+      updatePoolBadge();
+      showToast("تم تصفير الأسئلة — ١٨٠٠ كلمة جاهزة من جديد!");
+    });
+
+    if (el.durationPresets) {
+      el.durationPresets.querySelectorAll("button[data-dur]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          audio.init();
+          setRoundDuration(btn.getAttribute("data-dur"), true);
+        });
+      });
+    }
+    if (el.durMinusBtn) {
+      el.durMinusBtn.addEventListener("click", () => {
+        setRoundDuration(Math.max(5, state.roundDuration - 5), true);
+      });
+    }
+    if (el.durPlusBtn) {
+      el.durPlusBtn.addEventListener("click", () => {
+        setRoundDuration(Math.min(999, state.roundDuration + 5), true);
+      });
+    }
+    [el.customDurationInput, el.summaryDurationInput].forEach(inp => {
+      if (!inp) return;
+      inp.addEventListener("input", () => setRoundDuration(inp.value, false));
+      inp.addEventListener("blur", () => {
+        const cleaned = normalizeDigits(inp.value);
+        const val = cleaned ? Math.max(5, Math.min(999, parseInt(cleaned, 10))) : 60;
+        state.roundDuration = val;
+        persistRoundDuration();
+        inp.value = String(val);
+        updateDurationUI();
+      });
+    });
+    updateDurationUI();
+
+    el.btnCorrect.addEventListener("click", handleCorrect);
+    el.btnPass.addEventListener("click", handlePass);
+    el.btnFoul.addEventListener("click", handleFoul);
+
+    el.toggleHintBtn.addEventListener("click", () => {
+      state.hintVisible = !state.hintVisible;
+      el.hintBox.classList.toggle("hidden", !state.hintVisible);
+    });
+
+    el.privacyBlurBtn.addEventListener("click", () => {
+      state.isBlurred = !state.isBlurred;
+      el.wordDisplay.classList.toggle("word-blur", state.isBlurred);
+      el.privacyBlurBtn.textContent = state.isBlurred ? "👁 إظهار" : "👁 إخفاء";
+    });
+
+    el.pauseBtn.addEventListener("click", () => {
+      if (!state.isPlaying) return;
+      state.isPaused = true;
+      el.pauseOverlay.classList.remove("hidden");
+      el.panicOverlay.className = "";
+      broadcastSync("STATE_UPDATE");
+    });
+
+    el.resumeBtn.addEventListener("click", () => {
+      if (!state.isPlaying) return;
+      state.isPaused = false;
+      el.pauseOverlay.classList.add("hidden");
+      updateTimerVisuals(state.timeLeft, false);
+      broadcastSync("STATE_UPDATE");
+    });
+
+    el.quitRoundBtn.addEventListener("click", () => {
+      stopAllTimers();
+      state.isPlaying = false;
+      el.panicOverlay.className = "";
+      updatePoolBadge();
+      if (state.role === "host") {
+        broadcastSync("LOBBY_RETURN");
+        switchView("lobby");
+      } else {
+        switchView("wait");
+      }
+    });
+
+    el.backLobbyBtn.addEventListener("click", () => {
+      updatePoolBadge();
+      updateTeamLobbyUI();
+      if (state.role === "host") {
+        broadcastSync("LOBBY_RETURN");
+        switchView("lobby");
+      } else {
+        switchView("wait");
+      }
+    });
+
+    el.homeLogoBtn.addEventListener("click", () => {
+      stopAllTimers();
+      state.isPlaying = false;
+      el.panicOverlay.className = "";
+      if (state.role === "host") {
+        broadcastSync("LOBBY_RETURN");
+        switchView("lobby");
+      } else {
+        switchView("wait");
+      }
+    });
+
+    el.soundToggleBtn.addEventListener("click", () => {
+      const muted = audio.toggleMute();
+      el.soundIcon.textContent = muted ? "🔇" : "🔊";
+      el.soundLabel.textContent = muted ? "الصوت مكتوم" : "الصوت شغال";
+    });
+
+    el.fullscreenBtn.addEventListener("click", () => {
+      try {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      } catch (e) {
+        showToast("وضع ملء الشاشة غير مدعوم في هذا الإطار");
+      }
+    });
+
+    el.rulesBtn.addEventListener("click", () => el.rulesModal.classList.remove("hidden"));
+    el.closeRulesBtn.addEventListener("click", () => el.rulesModal.classList.add("hidden"));
+    el.rulesGotItBtn.addEventListener("click", () => el.rulesModal.classList.add("hidden"));
+    el.rulesModal.addEventListener("click", (e) => {
+      if (e.target === el.rulesModal) el.rulesModal.classList.add("hidden");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!state.isPlaying || state.isPaused || state.role !== "host") return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); handleCorrect(); }
+      else if (e.key === "p" || e.key === "P" || e.code === "ArrowLeft") { e.preventDefault(); handlePass(); }
+      else if (e.key === "x" || e.key === "X") { e.preventDefault(); handleFoul(); }
+    });
+
+    // ==================== INIT & AUTO-JOIN FROM URL ====================
+    renderCategories();
+    renderDifficulties();
+    updateTeamLobbyUI();
+
+    (function checkUrlAutoJoin() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlRole = params.get("role");
+        const urlRoom = params.get("room");
+        if (urlRole === "reader" || urlRole === "audience") {
+          state.role = urlRole;
+          applyRoleUI();
+          switchView("wait");
+          if (urlRoom) {
+            el.directRoomInput.value = urlRoom;
+            connectClientToFirebase(urlRoom);
+          }
+          return;
+        }
+      } catch (e) {}
+      applyRoleUI();
+    })();
+  </script>
+</body>
+</html>
