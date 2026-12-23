@@ -441,7 +441,11 @@
           <p class="text-xs sm:text-sm text-slate-500 font-semibold">١٢ تصنيفاً متنوعاً + العشوائي المشكّل • ١٥٠ سؤالاً في كل تصنيف</p>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="openCustomMixBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-105 text-white text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
+            <span>🎯</span>
+            <span>اختر تصنيفات محددة</span>
+          </button>
           <button id="resetPoolBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs sm:text-sm font-bold transition">
             🔄 تصفير الأسئلة
           </button>
@@ -481,6 +485,23 @@
           </div>
         </div>
 
+        <!-- Multi-Category Selector (shown ONLY in Custom Mix mode!) -->
+        <div id="customCategoriesPanel" class="hidden space-y-3 bg-blue-50/60 border-2 border-blue-200 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-slate-900">🎯 اختر التصنيفات اللي تبيها</h3>
+              <p class="text-xs font-bold text-slate-500">اضغط على أي تصنيف لتفعيله أو استبعاده من الجولة</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="selectAllCatsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition">تحديد الكل</button>
+              <button id="clearAllCatsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-extrabold transition">إلغاء الكل</button>
+            </div>
+          </div>
+          <div id="customCatToggleGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+            <!-- Toggleable category chips rendered by JS -->
+          </div>
+        </div>
+
         <!-- Difficulty Selection INSIDE Category -->
         <div class="space-y-3">
           <h3 class="text-lg font-black text-slate-900">اختر مستوى الصعوبة</h3>
@@ -513,7 +534,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-base sm:text-lg font-black text-slate-900">⏱️ مدة الجولة (بالثواني)</h3>
-              <p class="text-xs font-bold text-slate-500">اختر مدة جاهزة أو اكتب أي رقم ثواني تبيه (مثلاً 45 أو 114 أو 180)</p>
+              <p class="text-xs font-bold text-slate-500">اختر مدة جاهزة أو اكتب أي رقم ثواني تبيه (مثلاً 45 أو 180)</p>
             </div>
             <div class="flex items-center gap-1.5" id="durationPresets">
               <button type="button" data-dur="30" class="dur-preset-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:border-blue-400 transition">٣٠ ث</button>
@@ -525,7 +546,7 @@
           <div class="flex items-center gap-2">
             <button id="durMinusBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-black text-sm transition shrink-0">-٥</button>
             <div class="relative flex-1">
-              <input id="customDurationInput" type="text" inputmode="numeric" value="60" placeholder="مثلاً 114" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-amber-300 focus:border-blue-500 focus:outline-none text-center text-xl font-black text-slate-900 tabular-nums">
+              <input id="customDurationInput" type="text" inputmode="numeric" value="60" placeholder="" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-amber-300 focus:border-blue-500 focus:outline-none text-center text-xl font-black text-slate-900 tabular-nums">
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400 pointer-events-none">ثانية</span>
             </div>
             <button id="durPlusBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-black text-sm transition shrink-0">+٥</button>
@@ -655,7 +676,7 @@
           <!-- ===== 10 RANDOM LETTERS STRIP (SHOWN IN HOST & AUDIENCE ONLY; HIDDEN IN READER!) ===== -->
           <div id="lettersSection" class="w-full pt-1">
             <div class="flex items-center justify-between text-xs text-slate-500 font-bold mb-2 px-1">
-              <span>شريط الحروف العشرة (ترتيب عشوائي 🔀)</span>
+              <span></span>
               <span id="remainingLettersInfo">المتبقي: ١٠ حروف</span>
             </div>
             <div id="lettersBar" class="grid grid-cols-5 sm:grid-cols-10 gap-2 sm:gap-2.5">
@@ -776,7 +797,7 @@
       </div>
       <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 leading-relaxed">
         <li class="flex gap-2.5"><span class="text-blue-600 font-black">١.</span><span>لديكم <strong>٦٠ ثانية</strong> لتخمين <strong>١٠ كلمات</strong> تبدأ بـ ١٠ حروف <strong>عشوائية</strong> (مثل و، ر، م، ق...) غير مرتبة أبجدياً.</span></li>
-        <li class="flex gap-2.5"><span class="text-blue-600 font-black">٢.</span><span><strong>واجهة الهوست (🎛️):</strong> يتحكم بالجولة كاملة، ويرى الكلمة والحروف وأزرار (صح / تجاوز / مخالفة).</span></li>
+        <li class="flex gap-2.5"><span class="text-blue-600 font-black">٢.</span><span><strong>واجهة الهوست (👨🏻‍✈️):</strong> يتحكم بالجولة كاملة، ويرى الكلمة والحروف وأزرار (صح / تجاوز / مخالفة).</span></li>
         <li class="flex gap-2.5"><span class="text-blue-600 font-black">٣.</span><span><strong>واجهة قارئ الكلمات (📖):</strong> مخصصة للشخص الذي يقرأ الكلمة ويلمّح بكلمة واحدة فقط، بدون شريط الحروف وبدون أزرار التحكم.</span></li>
         <li class="flex gap-2.5"><span class="text-blue-600 font-black">٤.</span><span><strong>واجهة الجمهور / التلفزيون (📺):</strong> تعرض العداد والحروف العشرة للضيوف والمتخمّن بدون إظهار الكلمة السرية!</span></li>
         <li class="flex gap-2.5"><span class="text-blue-600 font-black">٥.</span><span>يمكن ربط نافذتين على نفس الجهاز تلقائياً، أو إدخال <strong>كود الجولة</strong> على جوال ثانٍ لفتح نفس الكلمات العشر بالضبط.</span></li>
@@ -807,6 +828,7 @@
       { id: "tech", name: "تقنية ومهن", subtitle: "أجهزة وتطبيقات ووظائف", emoji: "💻", bg: "from-teal-50 to-cyan-100/70", border: "border-teal-200", badge: "bg-teal-100 text-teal-800", count: 150 },
       { id: "literature", name: "أدب وشعر ولغة", subtitle: "شعراء وفصاحة وأمثال وبلاغة", emoji: "📚", bg: "from-rose-50 to-pink-100/70", border: "border-rose-200", badge: "bg-rose-100 text-rose-800", count: 150 },
       { id: "travel", name: "سيارات وسفر", subtitle: "مركبات وكشتات وطيران ومغامرات", emoji: "🚗", bg: "from-cyan-50 to-sky-100/70", border: "border-cyan-200", badge: "bg-cyan-100 text-cyan-800", count: 150 },
+      { id: "custom", name: "تشكيلة مخصصة", subtitle: "اختر التصنيفات اللي تبيها واترك الباقي!", emoji: "🎯", bg: "from-blue-50 via-indigo-50 to-sky-100", border: "border-blue-300", badge: "bg-blue-600 text-white", count: 1800 },
       { id: "random", name: "عشوائي مشكل", subtitle: "كوكتيل من كل الـ ١٢ تصنيف!", emoji: "🎲", bg: "from-yellow-50 via-amber-50 to-orange-100", border: "border-amber-300", badge: "bg-amber-400 text-slate-950", count: 1800 }
     ];
 
@@ -1038,6 +1060,7 @@
       lastPacketAt: 0,
       selectedCategory: "religious",
       selectedDifficulty: "easy",
+      customCategories: ["religious", "sports", "general", "heritage"],
       mode: "solo",
       teams: {
         A: { name: "فريق الصقور", score: 0 },
@@ -1068,6 +1091,11 @@
         state.roundDuration = savedDur;
         state.timeLeft = savedDur;
       }
+      const savedCustom = localStorage.getItem("tahaddi_custom_cats_v1");
+      if (savedCustom) {
+        const parsed = JSON.parse(savedCustom).filter(id => Boolean(CATEGORIES[id]));
+        if (parsed.length > 0) state.customCategories = parsed;
+      }
     } catch (e) {}
 
     function persistUsedWords() {
@@ -1079,6 +1107,12 @@
     function persistRoundDuration() {
       try {
         localStorage.setItem("tahaddi_round_duration_v1", String(state.roundDuration));
+      } catch (e) {}
+    }
+
+    function persistCustomCategories() {
+      try {
+        localStorage.setItem("tahaddi_custom_cats_v1", JSON.stringify(state.customCategories));
       } catch (e) {}
     }
 
@@ -1103,6 +1137,7 @@
         roomCode: state.roomCode,
         selectedCategory: state.selectedCategory,
         selectedDifficulty: state.selectedDifficulty,
+        customCategories: state.customCategories,
         mode: state.mode,
         teams: state.teams,
         activeTeam: state.activeTeam,
@@ -1290,6 +1325,11 @@
       detailCatName: document.getElementById("detailCatName"),
       detailCatSub: document.getElementById("detailCatSub"),
       detailRoleSummary: document.getElementById("detailRoleSummary"),
+      openCustomMixBtn: document.getElementById("openCustomMixBtn"),
+      customCategoriesPanel: document.getElementById("customCategoriesPanel"),
+      customCatToggleGrid: document.getElementById("customCatToggleGrid"),
+      selectAllCatsBtn: document.getElementById("selectAllCatsBtn"),
+      clearAllCatsBtn: document.getElementById("clearAllCatsBtn"),
       durationPresets: document.getElementById("durationPresets"),
       customDurationInput: document.getElementById("customDurationInput"),
       summaryDurationInput: document.getElementById("summaryDurationInput"),
@@ -1392,7 +1432,9 @@
 
     // ==================== RANDOM 10-LETTER PICKER (NON-ALPHABETICAL!) ====================
     function getPool(catId, diff) {
-      const catIds = catId === "random" ? Object.keys(CATEGORIES) : [catId];
+      const catIds = catId === "random"
+        ? Object.keys(CATEGORIES)
+        : (catId === "custom" ? state.customCategories.filter(id => Boolean(CATEGORIES[id])) : [catId]);
       const diffs = diff === "mixed" ? ["easy", "medium", "hard"] : [diff];
       const list = [];
       catIds.forEach(cid => {
@@ -1588,6 +1630,64 @@
       });
     }
 
+    function formatStageCategoryLabel() {
+      if (state.selectedCategory === "custom") {
+        const names = state.customCategories.map(id => CATEGORIES[id]?.name).filter(Boolean);
+        if (names.length === 0) return "🎯 تشكيلة مخصصة";
+        if (names.length <= 2) return `🎯 ${names.join(" + ")}`;
+        return `🎯 تشكيلة مخصصة (${toArabicDigits(names.length)} تصنيفات)`;
+      }
+      const catMeta = CATEGORY_LIST.find(c => c.id === state.selectedCategory);
+      return catMeta ? `${catMeta.emoji} ${catMeta.name}` : "";
+    }
+
+    function updateCustomDetailHeader() {
+      if (state.selectedCategory !== "custom") return;
+      const count = state.customCategories.length;
+      const totalQ = count * 150;
+      el.detailCatCount.textContent = count > 0
+        ? `${toArabicDigits(count)} تصنيفات • ${toArabicDigits(totalQ)} سؤال`
+        : "لم يتم اختيار تصنيف";
+      const names = state.customCategories.map(id => CATEGORIES[id]?.name).filter(Boolean);
+      el.detailCatSub.textContent = count > 0
+        ? `المختارة: ${names.join("، ")}`
+        : "اختر تصنيفاً واحداً على الأقل من القائمة أدناه";
+    }
+
+    function renderCustomCategoryToggles() {
+      if (!el.customCatToggleGrid) return;
+      el.customCatToggleGrid.innerHTML = "";
+      const baseCats = CATEGORY_LIST.filter(c => c.id !== "random" && c.id !== "custom");
+      baseCats.forEach(cat => {
+        const isSelected = state.customCategories.includes(cat.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-blue-600 text-white border-2 border-blue-600 shadow-sm text-right transition"
+          : "flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white text-slate-700 border-2 border-slate-200 hover:border-blue-300 text-right transition";
+        btn.innerHTML = `
+          <span class="flex items-center gap-1.5 min-w-0">
+            <span class="text-lg shrink-0">${cat.emoji}</span>
+            <span class="text-xs sm:text-sm font-extrabold truncate">${cat.name}</span>
+          </span>
+          <span class="text-sm font-black shrink-0">${isSelected ? "✓" : "+"}</span>
+        `;
+        btn.addEventListener("click", () => {
+          audio.init();
+          if (state.customCategories.includes(cat.id)) {
+            state.customCategories = state.customCategories.filter(id => id !== cat.id);
+          } else {
+            state.customCategories = [...state.customCategories, cat.id];
+          }
+          persistCustomCategories();
+          renderCustomCategoryToggles();
+          updateCustomDetailHeader();
+          updatePoolBadge();
+        });
+        el.customCatToggleGrid.appendChild(btn);
+      });
+    }
+
     function openCategoryDetail(catId) {
       state.selectedCategory = catId;
       const cat = CATEGORY_LIST.find(c => c.id === catId);
@@ -1595,6 +1695,13 @@
       el.detailCatName.textContent = cat.name;
       el.detailCatSub.textContent = cat.subtitle;
       el.detailCatCount.textContent = `${toArabicDigits(cat.count)} سؤال`;
+      if (el.customCategoriesPanel) {
+        el.customCategoriesPanel.classList.toggle("hidden", catId !== "custom");
+      }
+      if (catId === "custom") {
+        renderCustomCategoryToggles();
+        updateCustomDetailHeader();
+      }
       renderDifficulties();
       applyRoleUI();
       switchView("detail");
@@ -1638,6 +1745,10 @@
     }
 
     function startNewRound(explicitSeed = null) {
+      if (state.selectedCategory === "custom" && state.customCategories.length === 0) {
+        showToast("⚠️ اختر تصنيفاً واحداً على الأقل من التشكيلة المخصصة!");
+        return;
+      }
       audio.init();
       stopAllTimers();
 
@@ -1655,8 +1766,7 @@
       state.hintVisible = false;
       state.loopedBack = false;
 
-      const catMeta = CATEGORY_LIST.find(c => c.id === state.selectedCategory);
-      el.stageCatBadge.textContent = `${catMeta.emoji} ${catMeta.name}`;
+      el.stageCatBadge.textContent = formatStageCategoryLabel();
       el.stageDiffBadge.textContent = DIFF_LABELS[state.selectedDifficulty];
 
       if (state.mode === "teams") {
@@ -2017,6 +2127,7 @@
       const prevIdx = state.currentIdx;
       if (msg.selectedCategory) state.selectedCategory = msg.selectedCategory;
       if (msg.selectedDifficulty) state.selectedDifficulty = msg.selectedDifficulty;
+      if (Array.isArray(msg.customCategories)) state.customCategories = msg.customCategories;
       if (msg.mode) state.mode = msg.mode;
       if (msg.teams) state.teams = msg.teams;
       if (msg.activeTeam) state.activeTeam = msg.activeTeam;
@@ -2031,8 +2142,7 @@
       state.loopedBack = !!msg.loopedBack;
       if (prevIdx !== state.currentIdx) state.hintVisible = false;
 
-      const catMeta = CATEGORY_LIST.find(c => c.id === state.selectedCategory);
-      if (catMeta) el.stageCatBadge.textContent = `${catMeta.emoji} ${catMeta.name}`;
+      el.stageCatBadge.textContent = formatStageCategoryLabel();
       el.stageDiffBadge.textContent = DIFF_LABELS[state.selectedDifficulty] || "";
       el.pauseOverlay.classList.toggle("hidden", !state.isPaused);
       el.readyOverlay.classList.add("hidden");
@@ -2141,6 +2251,33 @@
     });
 
     el.backToCatsBtn.addEventListener("click", () => switchView("lobby"));
+
+    if (el.openCustomMixBtn) {
+      el.openCustomMixBtn.addEventListener("click", () => {
+        audio.init();
+        openCategoryDetail("custom");
+      });
+    }
+    if (el.selectAllCatsBtn) {
+      el.selectAllCatsBtn.addEventListener("click", () => {
+        audio.init();
+        state.customCategories = Object.keys(CATEGORIES);
+        persistCustomCategories();
+        renderCustomCategoryToggles();
+        updateCustomDetailHeader();
+        updatePoolBadge();
+      });
+    }
+    if (el.clearAllCatsBtn) {
+      el.clearAllCatsBtn.addEventListener("click", () => {
+        audio.init();
+        state.customCategories = [];
+        persistCustomCategories();
+        renderCustomCategoryToggles();
+        updateCustomDetailHeader();
+        updatePoolBadge();
+      });
+    }
 
     el.difficultyGrid.querySelectorAll("button[data-diff]").forEach(btn => {
       btn.addEventListener("click", () => {
